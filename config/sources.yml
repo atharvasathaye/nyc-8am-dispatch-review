@@ -1,0 +1,38 @@
+# Every external source used by the project. Verified 2026-12-11.
+# The pipeline reads URLs from here; nothing is hard-coded elsewhere.
+tlc_hvfhv_trips:
+  publisher: NYC Taxi & Limousine Commission (TLC)
+  landing_page: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+  url_template: https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_{month}.parquet
+  data_dictionary: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf
+  user_guide: https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf
+  open_data_catalog: https://catalog.data.gov/dataset/2024-high-volume-fhv-trip-data
+  terms: >-
+    Public data published by the City of New York (NYC Open Data). TLC states it
+    "cannot guarantee or confirm their accuracy or completeness". NYC Open Data
+    terms of use: https://www.nyc.gov/main/terms-of-use
+  refresh: monthly, typically about two months after the trip month
+taxi_zone_lookup:
+  publisher: NYC TLC
+  url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+taxi_zone_shapes:
+  publisher: NYC TLC
+  url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
+  crs: EPSG:2263 (NY State Plane Long Island, US feet)
+weather_hourly:
+  publisher: Open-Meteo Historical Weather API (ERA5 / ERA5-Land / ECMWF IFS "best match")
+  docs: https://open-meteo.com/en/docs/historical-weather-api
+  url: https://archive-api.open-meteo.com/v1/archive
+  location: {name: Central Park, latitude: 40.7829, longitude: -73.9654}
+  hourly: [temperature_2m, precipitation, rain, snowfall, snow_depth, wind_speed_10m, weather_code, cloud_cover]
+  license: CC BY 4.0 (attribution "Weather data by Open-Meteo.com"); free API is for non-commercial use
+  terms: https://open-meteo.com/en/terms
+weather_daily_station:
+  publisher: NOAA NCEI Global Historical Climatology Network - Daily (station USW00094728, NY Central Park)
+  url: https://www.ncei.noaa.gov/access/services/data/v1
+  license: U.S. Government work, public domain
+  purpose: independent cross-check of the modelled hourly weather
+holidays:
+  publisher: python-holidays package (PyPI "holidays"), country US, subdivision NY
+  docs: https://github.com/vacanza/holidays
+  license: MIT

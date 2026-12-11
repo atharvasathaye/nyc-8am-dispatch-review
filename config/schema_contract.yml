@@ -1,0 +1,31 @@
+# Data contract for the raw HVFHV parquet files.
+# required: the pipeline fails a month if a column is missing or its type family changed.
+# optional: allowed to be absent (added later by TLC); absence is filled with NULL.
+# Any column not listed is reported as "unexpected" (warning, never silently used).
+required:
+  hvfhs_license_num: string
+  dispatching_base_num: string
+  originating_base_num: string
+  request_datetime: timestamp
+  on_scene_datetime: timestamp
+  pickup_datetime: timestamp
+  dropoff_datetime: timestamp
+  PULocationID: integer
+  DOLocationID: integer
+  trip_miles: float
+  trip_time: integer
+  base_passenger_fare: float
+  tolls: float
+  bcf: float
+  sales_tax: float
+  congestion_surcharge: float
+  airport_fee: float
+  tips: float
+  driver_pay: float
+  shared_request_flag: string
+  shared_match_flag: string
+  access_a_ride_flag: string
+  wav_request_flag: string
+  wav_match_flag: string
+optional:
+  cbd_congestion_fee: float   # added January 2025 (congestion pricing)
