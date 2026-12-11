@@ -25,6 +25,10 @@ select
                      and wait_s > {{ var('long_wait_minutes') }} * 60) as n_long_wait,
     count(*) filter (where is_negative_wait)                        as n_negative_wait,
     count(*) filter (where is_over_max_wait)                        as n_over_max_wait,
+    -- waits just past the validity cutoff, kept so the cutoff can be stress-tested on the snapshot
+    count(*) filter (where {{ tail_wait_filter() }})                as n_tail_wait,
+    sum(wait_s) filter (where {{ tail_wait_filter() }})             as sum_tail_wait_s,
+    sum((wait_s / 60.0) * (wait_s / 60.0)) filter (where {{ tail_wait_filter() }}) as sum_tail_wait_sq_min,
     count(*) filter (where is_dst_ambiguous)                        as n_dst_ambiguous,
     count(*) filter (where is_valid_wait and dispatch_s is not null) as n_on_scene,
     sum(dispatch_s) filter (where is_valid_wait)                    as sum_dispatch_s,

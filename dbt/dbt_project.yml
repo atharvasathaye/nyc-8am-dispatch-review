@@ -19,6 +19,7 @@ vars:
   use_snapshot: false
   max_valid_wait_minutes: 45
   long_wait_minutes: 10
+  tail_wait_upper_minutes: 60   # waits in (max_valid, this] are stored separately for sensitivity tests
   baseline_weeks: 4
   min_trips: 30
   top_n: 5

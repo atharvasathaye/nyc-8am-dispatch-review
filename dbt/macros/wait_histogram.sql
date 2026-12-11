@@ -47,3 +47,9 @@
   ) x
   group by {{ key_list }}
 {%- endmacro %}
+
+
+{% macro tail_wait_filter() -%}
+(not is_duplicate and not is_dst_ambiguous and wait_s > {{ var('max_valid_wait_minutes') }} * 60
+ and wait_s <= {{ var('tail_wait_upper_minutes') }} * 60)
+{%- endmacro %}

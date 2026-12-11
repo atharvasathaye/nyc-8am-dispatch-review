@@ -18,6 +18,7 @@ select
     count(*) filter (where is_negative_wait)                     as n_negative_wait,
     count(*) filter (where is_over_max_wait)                     as n_over_max_wait,
     count(*) filter (where wait_s > 30 * 60)                     as n_wait_over_30m,
+    count(*) filter (where wait_s > 45 * 60)                     as n_wait_over_45m,
     count(*) filter (where wait_s > 60 * 60)                     as n_wait_over_60m,
     count(*) filter (where wait_s > 120 * 60)                    as n_wait_over_120m,
     count(*) filter (where is_dst_corrected)                     as n_dst_corrected,
