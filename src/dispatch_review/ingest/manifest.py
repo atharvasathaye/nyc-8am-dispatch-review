@@ -5,13 +5,13 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..config import RAW_DIR
+from .. import config as cfg
 
 MANIFEST = "_manifest.json"
 
 
 def path(raw_dir: Path | None = None) -> Path:
-    return (raw_dir or RAW_DIR) / MANIFEST
+    return (raw_dir or cfg.RAW_DIR) / MANIFEST
 
 
 def load(raw_dir: Path | None = None) -> dict:

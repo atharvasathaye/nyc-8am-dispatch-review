@@ -9,13 +9,29 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = REPO_ROOT / "config"
-DATA_DIR = Path(os.environ.get("DR_DATA_DIR", REPO_ROOT / "data"))
-RAW_DIR = Path(os.environ.get("DR_RAW_DIR", DATA_DIR / "raw"))
-REFERENCE_DIR = Path(os.environ.get("DR_REFERENCE_DIR", DATA_DIR / "reference"))
-SNAPSHOT_DIR = Path(os.environ.get("DR_SNAPSHOT_DIR", DATA_DIR / "snapshot"))
-WAREHOUSE_PATH = Path(os.environ.get("DR_WAREHOUSE", DATA_DIR / "warehouse" / "dispatch.duckdb"))
-EXPORT_DIR = Path(os.environ.get("DR_EXPORT_DIR", DATA_DIR / "exports"))
 DBT_DIR = REPO_ROOT / "dbt"
+
+# Data paths are resolved from the environment on every access (PEP 562), so tests and the
+# CLI can point the whole project at another data folder without re-importing modules.
+_PATHS = {
+    "DATA_DIR": ("DR_DATA_DIR", lambda: REPO_ROOT / "data"),
+    "RAW_DIR": ("DR_RAW_DIR", lambda: _get("DATA_DIR") / "raw"),
+    "REFERENCE_DIR": ("DR_REFERENCE_DIR", lambda: _get("DATA_DIR") / "reference"),
+    "SNAPSHOT_DIR": ("DR_SNAPSHOT_DIR", lambda: _get("DATA_DIR") / "snapshot"),
+    "WAREHOUSE_PATH": ("DR_WAREHOUSE", lambda: _get("DATA_DIR") / "warehouse" / "dispatch.duckdb"),
+    "EXPORT_DIR": ("DR_EXPORT_DIR", lambda: _get("DATA_DIR") / "exports"),
+}
+
+
+def _get(name: str) -> Path:
+    env, default = _PATHS[name]
+    return Path(os.environ[env]) if os.environ.get(env) else default()
+
+
+def __getattr__(name: str) -> Path:
+    if name in _PATHS:
+        return _get(name)
+    raise AttributeError(name)
 
 
 @lru_cache

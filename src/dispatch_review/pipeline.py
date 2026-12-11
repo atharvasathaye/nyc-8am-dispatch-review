@@ -43,7 +43,8 @@ def _env() -> dict:
 
 
 def dbt(*args: str, vars_: dict | None = None) -> None:
-    cmd = ["dbt", *args]
+    exe = Path(sys.executable).parent / "dbt"
+    cmd = [str(exe) if exe.exists() else (shutil.which("dbt") or "dbt"), *args]
     if vars_:
         cmd += ["--vars", json.dumps(vars_)]
     log.info("$ %s", " ".join(cmd))

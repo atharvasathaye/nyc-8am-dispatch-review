@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from ..config import REFERENCE_DIR, sources
+from .. import config as cfg
+from ..config import sources
 from .http import get_json
 
 
@@ -23,7 +24,7 @@ def fetch_hourly(start: date, end: date, reference_dir: Path | None = None) -> P
     ts = pd.to_datetime(df.pop("time"), unit="s", utc=True).dt.tz_convert("America/New_York")
     df.insert(0, "weather_hour_local", ts.dt.tz_localize(None))
     df.insert(1, "weather_hour_utc", ts.dt.tz_convert("UTC").dt.tz_localize(None))
-    out = (reference_dir or REFERENCE_DIR) / "weather_hourly.csv"
+    out = (reference_dir or cfg.REFERENCE_DIR) / "weather_hourly.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
     return out
@@ -36,6 +37,6 @@ def fetch_station_daily(start: date, end: date, reference_dir: Path | None = Non
               "dataTypes": "PRCP,SNOW,SNWD,TMAX,TMIN,AWND", "units": "metric", "format": "json"}
     rows = get_json(cfg["url"], params)
     df = pd.DataFrame(rows)
-    out = (reference_dir or REFERENCE_DIR) / "weather_station_daily.csv"
+    out = (reference_dir or cfg.REFERENCE_DIR) / "weather_station_daily.csv"
     df.to_csv(out, index=False)
     return out

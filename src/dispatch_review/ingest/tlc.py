@@ -4,7 +4,8 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from ..config import RAW_DIR, REFERENCE_DIR, sources
+from .. import config as cfg
+from ..config import sources
 from . import manifest
 from .contract import check_parquet
 from .http import DownloadError, download, head, sha256_of
@@ -13,7 +14,7 @@ log = logging.getLogger(__name__)
 
 
 def trip_path(month: str, raw_dir: Path | None = None) -> Path:
-    return (raw_dir or RAW_DIR) / "trips" / f"fhvhv_tripdata_{month}.parquet"
+    return (raw_dir or cfg.RAW_DIR) / "trips" / f"fhvhv_tripdata_{month}.parquet"
 
 
 def fetch_month(month: str, *, raw_dir: Path | None = None, force: bool = False,
@@ -23,7 +24,7 @@ def fetch_month(month: str, *, raw_dir: Path | None = None, force: bool = False,
     Outcomes: ok | unchanged | failed | contract_violation. A failure keeps the
     previous good file (if any) so downstream models still build on last-good data.
     """
-    raw_dir = raw_dir or RAW_DIR
+    raw_dir = raw_dir or cfg.RAW_DIR
     url = sources()["tlc_hvfhv_trips"]["url_template"].format(month=month)
     dest = trip_path(month, raw_dir)
     man = manifest.load(raw_dir)
@@ -45,6 +46,7 @@ def fetch_month(month: str, *, raw_dir: Path | None = None, force: bool = False,
             log.info("%s unchanged at source (etag %s)", month, h.get("etag"))
             return man["files"][key]
     staging = dest.with_name(dest.name + ".new")
+    dest.parent.mkdir(parents=True, exist_ok=True)
     try:
         remote = downloader(url, staging) or {}
     except DownloadError as exc:
@@ -74,7 +76,7 @@ def fetch_month(month: str, *, raw_dir: Path | None = None, force: bool = False,
 
 
 def fetch_zones(reference_dir: Path | None = None) -> dict[str, Path]:
-    reference_dir = reference_dir or REFERENCE_DIR
+    reference_dir = reference_dir or cfg.REFERENCE_DIR
     src = sources()
     lookup = download(src["taxi_zone_lookup"]["url"], reference_dir / "taxi_zone_lookup.csv")
     shapes = download(src["taxi_zone_shapes"]["url"], reference_dir / "taxi_zones.zip")
