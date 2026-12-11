@@ -69,7 +69,11 @@ def run(question: str, tb: Toolbox, client=None, model: str = MODEL, feedback: s
     client = client or _client()
     messages = history or [{"role": "user", "content": question}]
     if feedback:
-        messages.append({"role": "user", "content": feedback})
+        last = messages[-1]
+        if last["role"] == "user" and isinstance(last["content"], list):
+            last["content"] = list(last["content"]) + [{"type": "text", "text": feedback}]
+        else:
+            messages.append({"role": "user", "content": feedback})
     tools = TOOL_SPECS + [SUBMIT]
     for _ in range(MAX_TURNS):
         try:
@@ -86,7 +90,10 @@ def run(question: str, tb: Toolbox, client=None, model: str = MODEL, feedback: s
             raise LLMUnavailable(f"API error {e.status_code}") from e
         if resp.stop_reason == "refusal":
             return {"answer": "I can't help with that request.", "refused": True, "recommendations": []}, messages
-        messages.append({"role": "assistant", "content": resp.content})
+        messages.append({"role": "assistant", "content": resp.content})  # thinking blocks go back unchanged
+        if resp.stop_reason == "max_tokens":
+            return {"answer": "The answer ran past the length limit, so I stopped.", "refused": True,
+                    "recommendations": []}, messages
         calls = [b for b in resp.content if b.type == "tool_use"]
         if not calls:
             text = "".join(b.text for b in resp.content if b.type == "text").strip()
@@ -107,7 +114,20 @@ def run(question: str, tb: Toolbox, client=None, model: str = MODEL, feedback: s
                 results.append({"type": "tool_result", "tool_use_id": c.id, "content": str(e), "is_error": True})
         messages.append({"role": "user", "content": results})
         if final is not None:
-            final.setdefault("refused", False)
-            final.setdefault("recommendations", [])
-            return final, messages
+            return _clean(final), messages
     return {"answer": "I ran out of steps before finishing that answer.", "refused": True, "recommendations": []}, messages
+
+
+def _clean(final: dict) -> dict:
+    """submit_answer is not schema-enforced by the API here, so check its shape before use."""
+    answer = final.get("answer")
+    recs = final.get("recommendations") or []
+    ok_recs = []
+    for r in recs if isinstance(recs, list) else []:
+        try:
+            ok_recs.append({"review_date": str(r["review_date"])[:10], "location_id": int(r["location_id"]),
+                            "daypart": str(r["daypart"]), "driver": str(r["driver"])})
+        except (KeyError, TypeError, ValueError):
+            ok_recs.append({"review_date": "", "location_id": -1, "daypart": "", "driver": "malformed"})
+    return {"answer": answer if isinstance(answer, str) else "", "refused": bool(final.get("refused", False)),
+            "recommendations": ok_recs}

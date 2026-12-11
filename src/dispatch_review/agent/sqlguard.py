@@ -95,9 +95,18 @@ def validate(sql: str, max_rows: int = MAX_ROWS) -> ValidatedSql:
 
 
 def agent_connection(path: str) -> duckdb.DuckDBPyConnection:
-    con = duckdb.connect(path, read_only=True)
-    con.execute("set enable_external_access = false")
-    con.execute("set lock_configuration = true")
+    """Read-only connection with file and network access switched off and the settings locked.
+
+    DuckDB shares one database instance per file within a process, so a second connection to the
+    same warehouse (the app opens several) finds the settings already locked; that is fine as
+    long as external access is still off, which is checked rather than assumed."""
+    con = duckdb.connect(path, read_only=True, config={"enable_external_access": "false"})
+    try:
+        con.execute("set lock_configuration = true")
+    except duckdb.InvalidInputException:
+        pass
+    if con.execute("select current_setting('enable_external_access')").fetchone()[0] is not False:
+        raise RuntimeError("external access is enabled on the agent's warehouse connection")
     return con
 
 

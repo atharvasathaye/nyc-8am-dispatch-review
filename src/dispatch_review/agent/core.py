@@ -41,6 +41,9 @@ class AgentAnswer:
                 "seconds": round(self.seconds, 3)}
 
 
+WITHHELD = "I couldn't back every figure in my draft with the data, so I'm not showing it. Problems: "
+
+
 class Agent:
     def __init__(self, warehouse: str | None = None, provider: str = "offline", client=None):
         self.path = str(warehouse or cfg.WAREHOUSE_PATH)
@@ -48,6 +51,7 @@ class Agent:
         self.provider = provider
         self.client = client
         self._zone_names = None
+        self.fallback_reason: str | None = None
 
     def zone_names(self) -> list[str]:
         if self._zone_names is None:
@@ -57,14 +61,22 @@ class Agent:
     def ask(self, question: str) -> AgentAnswer:
         t0 = time.perf_counter()
         tb = Toolbox(self.con)
+        ans = None
         if self.provider == "claude":
-            ans = self._ask_claude(question, tb)
-        else:
+            from .llm import LLMUnavailable
+            try:
+                ans = self._ask_claude(question, tb)
+            except LLMUnavailable as e:
+                self.fallback_reason = str(e)
+                tb = Toolbox(self.con)
+        if ans is None:
             d = planner.answer(question, tb)
-            ans = AgentAnswer(question, d.text, "offline", d.refused, d.refusal_reason, d.recommendations, tb.calls)
+            provider = "offline" if self.provider == "offline" else "offline (Claude unavailable)"
+            ans = AgentAnswer(question, d.text, provider, d.refused, d.refusal_reason, d.recommendations, tb.calls)
             ans.verification = verify(ans.text, tb.calls, question, self.zone_names(), ans.recommendations)
             if not ans.verification.ok:
                 ans.withheld = True
+                ans.text = WITHHELD + "; ".join(ans.verification.problems())
         ans.seconds = time.perf_counter() - t0
         return ans
 
@@ -86,8 +98,7 @@ class Agent:
                                                 for r in recs if r.get("driver") in ACTIONS)
         ans = AgentAnswer(question, text, "claude", bool(final.get("refused")), None, recs, tb.calls, v, withheld=not v.ok)
         if not v.ok:
-            ans.text = ("I couldn't back every figure in my draft with the data, so I'm not showing it. "
-                        "Problems: " + "; ".join(v.problems()))
+            ans.text = WITHHELD + "; ".join(v.problems())
         return ans
 
 

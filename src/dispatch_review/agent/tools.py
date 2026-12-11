@@ -140,12 +140,13 @@ class Toolbox:
             select min(request_date) as first_date, max(request_date) as last_date,
                    count(distinct request_date) as n_days,
                    (select count(*) from marts.dim_zone where not is_unknown) as n_zones,
-                   (select max(review_for_date) from reporting.rpt_daily_priorities) as last_review_date
+                   (select max(request_date) from reporting.rpt_zone_daypart_problems) as last_review_date
             from reporting.rpt_city_daily""")[0]
 
     def _in_coverage(self, d: dt.date):
         c = self.coverage()
         if c["first_date"] is None or not (c["first_date"] <= d <= c["last_date"]):
+            self._record("data_coverage", {}, [c])  # the refusal quotes these dates, so they are evidence
             raise ToolError(f"{d} is outside the data, which covers {c['first_date']} to {c['last_date']}")
 
     # ---- tools ---------------------------------------------------------------------------

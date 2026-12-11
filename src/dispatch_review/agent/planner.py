@@ -67,7 +67,10 @@ def _norm(s: str) -> str:
 
 
 def _fmt(x, d=1):
-    return "n/a" if x is None else f"{x:,.{d}f}"
+    if x is None:
+        return "n/a"
+    out = f"{x:,.{d}f}"
+    return out[1:] if out.startswith("-") and float(out.replace(",", "")) == 0 else out  # no "-0.0"
 
 
 def _pct(x):
@@ -109,7 +112,9 @@ def parse(question: str, tb: Toolbox) -> Plan:
             plan.daypart = dp
             break
     for dp in DAYPARTS:
-        if dp in ql:
+        # Only the column-style names (am_peak, pm_peak); plain words are handled above, and a bare
+        # "evening" check here used to override "evening rush" (engineering log #11).
+        if "_" in dp and dp in ql:
             plan.daypart = dp
 
     m = re.search(r"(?:#|number |no\. ?|rank )(\d{1,2})\b", ql)
