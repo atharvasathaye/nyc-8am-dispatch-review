@@ -1,0 +1,22 @@
+version: 2
+seeds:
+  - name: wait_bins
+    description: Edges of the wait-time histogram stored in the zone-hour aggregate.
+    columns:
+      - name: bin_idx
+        tests: [unique, not_null]
+  - name: hour_dayparts
+    description: Hour of day to daypart mapping (local NYC time).
+    columns:
+      - name: hour_of_day
+        tests: [unique, not_null]
+      - name: daypart
+        tests:
+          - accepted_values: {values: [overnight, am_peak, midday, pm_peak, evening]}
+  - name: company_licenses
+    description: HVFHS license numbers from the TLC data dictionary (as of Sept 2019).
+    columns:
+      - name: license_num
+        tests: [unique, not_null]
+  - name: dst_transitions
+    description: US daylight-saving transitions used to correct waits that span a clock change.

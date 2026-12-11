@@ -1,0 +1,9 @@
+transition_date,kind,local_hour
+2024-03-10,spring_forward,2
+2024-11-03,fall_back,1
+2025-03-09,spring_forward,2
+2025-11-02,fall_back,1
+2026-03-08,spring_forward,2
+2026-11-01,fall_back,1
+2027-03-14,spring_forward,2
+2027-11-07,fall_back,1

@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: stg_tlc__hvfhv_trips
+    description: Raw HVFHV trips, typed and renamed. Duplicates are still present here.
+    columns:
+      - name: source_month
+        description: YYYY-MM of the TLC file the record came from (files are split by pickup month).
+        tests: [not_null]
+      - name: license_num
+        tests:
+          - relationships: {to: ref('company_licenses'), field: license_num}
+  - name: stg_reference__zones
+    columns:
+      - name: location_id
+        tests: [unique, not_null]
+  - name: stg_reference__weather_hourly
+    columns:
+      - name: weather_hour_local
+        tests: [unique, not_null]
+      - name: temperature_c
+        tests: [{accepted_range: {min_value: -30, max_value: 45}}]
+      - name: precipitation_mm
+        tests: [{accepted_range: {min_value: 0, max_value: 120}}]
+  - name: stg_reference__holidays
+    columns:
+      - name: holiday_date
+        tests: [unique, not_null]

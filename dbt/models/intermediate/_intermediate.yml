@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: int_trips__validated
+    description: >
+      Trip-level validation. Adds de-duplication rank, DST-corrected wait (wait_s), the
+      Uber-style dispatch/boarding split where on_scene_at is present, and one boolean per
+      data-quality rule. is_valid_wait is the single gate used by every wait metric.
+  - name: int_trips__zone_hour
+    description: Incremental (delete+insert by source_month) zone-hour aggregate with a wait histogram.
+    tests:
+      - unique_combination:
+          columns: [source_month, request_hour, pu_location_id, license_num, is_wav_request]
+    columns:
+      - name: n_valid_wait
+        tests:
+          - expression_is_true: {expression: "n_valid_wait <= n_requests"}
+  - name: int_trips__zone_hour_dropoffs
+    tests:
+      - unique_combination:
+          columns: [source_month, dropoff_hour, do_location_id, license_num]
+  - name: int_dq__monthly
+    description: Data-quality profile per file month and company.
+    tests:
+      - unique_combination: {columns: [source_month, license_num]}
+      - max_share: {numerator: n_duplicate, denominator: n_rows, max_share: 0.01}
+      - max_share: {numerator: n_negative_wait, denominator: n_rows, max_share: 0.01}
+      - max_share:
+          numerator: n_unknown_zone
+          denominator: n_rows
+          max_share: 0.02
+          config: {severity: warn}

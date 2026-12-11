@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: dim_zone
+    description: TLC taxi zones (263 zones plus 264 Unknown and 265 Outside NYC) with centroids.
+    columns:
+      - name: location_id
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+  - name: dim_company
+    columns:
+      - name: license_num
+        tests: [unique, not_null]
+  - name: dim_hour
+    columns:
+      - name: hour_of_day
+        tests: [unique, not_null]
+  - name: fct_weather_hourly
+    columns:
+      - name: weather_hour_local
+        tests: [unique, not_null]
+  - name: fct_zone_hour
+    description: One row per request hour x pickup zone x company x WAV request. All measures additive.
+    columns:
+      - name: zone_hour_key
+        tests: [unique, not_null]
+      - name: location_id
+        tests:
+          - relationships: {to: ref('dim_zone'), field: location_id}
+      - name: license_num
+        tests:
+          - relationships: {to: ref('dim_company'), field: license_num}
+      - name: request_date
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_day}
+  - name: fct_zone_hour_dropoffs
+    columns:
+      - name: zone_dropoff_hour_key
+        tests: [unique, not_null]
+  - name: fct_zone_daypart_daily
+    description: Date x zone x daypart, all companies combined. The grain the morning review ranks.
+    columns:
+      - name: zone_daypart_key
+        tests: [unique, not_null]
+      - name: wait_mean_min
+        tests: [{accepted_range: {min_value: 0, max_value: 45}}]
+      - name: long_wait_share
+        tests: [{accepted_range: {min_value: 0, max_value: 1}}]

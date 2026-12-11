@@ -1,0 +1,38 @@
+version: 2
+sources:
+  - name: tlc
+    description: NYC TLC High Volume For-Hire Vehicle trip records (monthly parquet, raw, untouched).
+    meta:
+      external_location: "read_parquet('{{ env_var('DR_RAW_DIR', '../data/raw') }}/trips/fhvhv_tripdata_*.parquet', union_by_name = true, filename = true)"
+    tables:
+      - name: hvfhv_trips
+        description: One row per HVFHV trip as published by TLC. No natural key exists.
+        loaded_at_field: pickup_datetime
+        freshness:
+          # TLC publishes about two months after the trip month.
+          warn_after: {count: 100, period: day}
+          error_after: {count: 160, period: day}
+  - name: reference
+    description: Reference data downloaded by the ingestion step (see config/sources.yml).
+    tables:
+      - name: taxi_zone_lookup
+        meta: {external_location: "read_csv('{{ env_var('DR_REFERENCE_DIR', '../data/reference') }}/taxi_zone_lookup.csv', header = true)"}
+      - name: taxi_zone_centroids
+        meta: {external_location: "read_csv('{{ env_var('DR_REFERENCE_DIR', '../data/reference') }}/taxi_zone_centroids.csv', header = true)"}
+      - name: weather_hourly
+        meta: {external_location: "read_csv('{{ env_var('DR_REFERENCE_DIR', '../data/reference') }}/weather_hourly.csv', header = true)"}
+      - name: weather_station_daily
+        meta: {external_location: "read_csv('{{ env_var('DR_REFERENCE_DIR', '../data/reference') }}/weather_station_daily.csv', header = true, all_varchar = true)"}
+      - name: holidays
+        meta: {external_location: "read_csv('{{ env_var('DR_REFERENCE_DIR', '../data/reference') }}/holidays.csv', header = true)"}
+  - name: snapshot
+    description: >
+      Exports of the heavy trip-level aggregations, produced by the data-refresh workflow.
+      Used with var use_snapshot=true so the marts build without 6 GB of raw trips.
+    tables:
+      - name: zone_hour_pickups
+        meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/zone_hour_pickups/*.parquet')"}
+      - name: zone_hour_dropoffs
+        meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/zone_hour_dropoffs/*.parquet')"}
+      - name: dq_monthly
+        meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/dq_monthly/*.parquet')"}

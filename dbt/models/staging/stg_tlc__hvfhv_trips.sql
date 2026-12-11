@@ -1,0 +1,30 @@
+-- Type-cast, rename and decode the raw HVFHV file. One row per raw record (duplicates kept here).
+select
+    regexp_extract(filename, 'fhvhv_tripdata_(\d{4}-\d{2})', 1)       as source_month,
+    hvfhs_license_num                                                   as license_num,
+    dispatching_base_num,
+    originating_base_num,
+    cast(request_datetime as timestamp)                                 as request_at,
+    cast(on_scene_datetime as timestamp)                                as on_scene_at,
+    cast(pickup_datetime as timestamp)                                  as pickup_at,
+    cast(dropoff_datetime as timestamp)                                 as dropoff_at,
+    cast(PULocationID as integer)                                       as pu_location_id,
+    cast(DOLocationID as integer)                                       as do_location_id,
+    cast(trip_miles as double)                                          as trip_miles,
+    cast(trip_time as bigint)                                           as trip_time_s,
+    cast(base_passenger_fare as double)                                 as base_passenger_fare,
+    cast(tolls as double)                                               as tolls,
+    cast(bcf as double)                                                 as bcf,
+    cast(sales_tax as double)                                           as sales_tax,
+    cast(congestion_surcharge as double)                                as congestion_surcharge,
+    cast(airport_fee as double)                                         as airport_fee,
+    cast(tips as double)                                                as tips,
+    cast(driver_pay as double)                                          as driver_pay,
+    cast(cbd_congestion_fee as double)                                  as cbd_congestion_fee,
+    shared_request_flag = 'Y'                                           as is_shared_request,
+    shared_match_flag = 'Y'                                             as is_shared_match,
+    access_a_ride_flag = 'Y'                                            as is_access_a_ride,
+    wav_request_flag = 'Y'                                              as is_wav_request,
+    wav_match_flag = 'Y'                                                as is_wav_match
+from {{ source('tlc', 'hvfhv_trips') }}
+where {{ month_filter("regexp_extract(filename, 'fhvhv_tripdata_(\\d{4}-\\d{2})', 1)") }}

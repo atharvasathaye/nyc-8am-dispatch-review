@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: rpt_zone_daypart_problems
+    description: Baseline comparison, shift-share decomposition and problem flag for every zone-daypart-day.
+    columns:
+      - name: zone_daypart_key
+        tests: [unique, not_null]
+  - name: rpt_daily_priorities
+    description: Flagged problems per day with score components, primary driver and recommended action.
+    tests:
+      - unique_combination: {columns: [review_for_date, priority_rank]}
+      - unique_combination: {columns: [review_for_date, location_id, daypart]}
+    columns:
+      - name: priority_score
+        tests: [{accepted_range: {min_value: 0, max_value: 1}}]
+      - name: primary_driver
+        tests:
+          - accepted_values:
+              values: [driver_supply_shortfall, pickup_friction, demand_surge, weather, slow_dispatch, unexplained]
+  - name: rpt_city_daily
+    tests:
+      - unique_combination: {columns: [request_date, daypart]}
+  - name: rpt_weather_crosscheck
+    description: Daily agreement between modelled and station weather (source verification).

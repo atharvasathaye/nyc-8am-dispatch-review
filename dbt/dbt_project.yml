@@ -1,0 +1,62 @@
+name: dispatch_review
+version: "0.1.0"
+config-version: 2
+profile: dispatch_review
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # months to (re)process in the heavy incremental models; empty = every raw file present
+  process_months: []
+  # true = bootstrap the heavy intermediate models from the committed data snapshot
+  # instead of trip-level raw files (used locally, in CI and in the app)
+  use_snapshot: false
+  max_valid_wait_minutes: 45
+  long_wait_minutes: 10
+  baseline_weeks: 4
+  min_trips: 30
+  top_n: 5
+  w_severity: 0.35
+  w_volume: 0.25
+  w_persistence: 0.25
+  w_confidence: 0.15
+  # flag thresholds for a zone-daypart problem
+  flag_min_excess_minutes: 1.0
+  flag_min_z: 2.0
+  # caps that scale each score component to 0-1 (see docs/methodology.md)
+  severity_cap_minutes: 5.0
+  volume_cap_trips: 2000
+  confidence_cap_z: 6.0
+  persistence_window_days: 7
+
+models:
+  dispatch_review:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+    reporting:
+      +materialized: table
+      +schema: reporting
+
+seeds:
+  dispatch_review:
+    +schema: reference
+
+tests:
+  dispatch_review:
+    +severity: error
+
+flags:
+  send_anonymous_usage_stats: false
