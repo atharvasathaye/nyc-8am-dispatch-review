@@ -13,3 +13,4 @@ logs/
 .env
 *.part
 .DS_Store
+*.egg-info/
