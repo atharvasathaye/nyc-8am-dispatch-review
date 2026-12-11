@@ -1,0 +1,98 @@
+name: data-refresh
+
+# Downloads the real TLC / weather / zone data, aggregates it month by month (incremental),
+# builds and tests every dbt model, and commits the aggregated snapshot to the
+# `data-snapshot` branch. Raw trip files (~0.5 GB per month) are never committed.
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Space-separated YYYY-MM list (blank = config/settings.yml)"
+        required: false
+        default: ""
+      full_rebuild:
+        description: "Ignore the previous snapshot and reprocess every month"
+        type: boolean
+        default: false
+  # Monthly incremental refresh (TLC publishes about two months after the trip month).
+  # Left off by default so the repository never spends Actions minutes unasked.
+  # schedule:
+  #   - cron: "0 7 6 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      DR_DATA_DIR: ${{ github.workspace }}/data
+      DR_SNAPSHOT_DIR: ${{ github.workspace }}/snapshot
+      DR_DUCKDB_MEMORY: 5GB
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the previous snapshot (if any)
+        if: ${{ !inputs.full_rebuild }}
+        run: |
+          if git ls-remote --exit-code --heads origin data-snapshot >/dev/null; then
+            git fetch --depth 1 origin data-snapshot
+            git worktree add snapshot origin/data-snapshot
+          else
+            mkdir -p snapshot
+          fi
+
+      - name: Prepare empty snapshot folder
+        if: ${{ inputs.full_rebuild }}
+        run: mkdir -p snapshot
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt -r requirements-geo.txt
+          pip install -e .
+
+      - name: Restore previous state
+        run: python -m dispatch_review.pipeline restore
+
+      - name: Refresh (download -> validate -> incremental aggregate -> marts -> tests -> export)
+        id: refresh
+        run: |
+          set +e
+          python -m dispatch_review.pipeline refresh ${{ inputs.months && format('--months {0}', inputs.months) || '' }}
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          # 3 = partial refresh (some months failed to download): keep going, publish, then fail
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+
+      - name: Data profile for the docs
+        run: python -m dispatch_review.profile_snapshot --out snapshot/profile.json
+
+      - name: Commit snapshot to the data-snapshot branch
+        run: |
+          cd snapshot
+          if [ ! -d .git ] && [ ! -f .git ]; then
+            git init -q -b data-snapshot
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          git config user.name "data-refresh bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data snapshot $(date -u +%Y-%m-%dT%H:%MZ) from ${GITHUB_SHA::7}" || echo "nothing changed"
+          git push origin HEAD:data-snapshot
+
+      - name: Fail if the refresh was partial
+        if: ${{ steps.refresh.outputs.exit_code == '3' }}
+        run: |
+          echo "::error::Some months failed to download; the snapshot was published with the last good data."
+          cat snapshot/refresh_report.json
+          exit 1
