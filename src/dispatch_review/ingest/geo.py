@@ -13,10 +13,11 @@ from pathlib import Path
 
 def shapefile_to_geojson(zip_path: Path, out_geojson: Path, out_centroids: Path,
                          tolerance_ft: float = 60.0) -> int:
+    import numpy as np
     import shapefile  # pyshp
+    import shapely
     from pyproj import Transformer
     from shapely.geometry import mapping, shape
-    from shapely.ops import transform
 
     with zipfile.ZipFile(zip_path) as zf:
         names = zf.namelist()
@@ -24,7 +25,11 @@ def shapefile_to_geojson(zip_path: Path, out_geojson: Path, out_centroids: Path,
         reader = shapefile.Reader(shp=io.BytesIO(zf.read(base + ".shp")),
                                   shx=io.BytesIO(zf.read(base + ".shx")),
                                   dbf=io.BytesIO(zf.read(base + ".dbf")))
-    to_wgs = Transformer.from_crs("EPSG:2263", "EPSG:4326", always_xy=True).transform
+    proj = Transformer.from_crs("EPSG:2263", "EPSG:4326", always_xy=True)
+
+    def transform(fn, geom):
+        return shapely.transform(geom, lambda xy: np.column_stack(fn(xy[:, 0], xy[:, 1])))
+    to_wgs = proj.transform
     fields = [f[0] for f in reader.fields[1:]]
     features, centroids = [], []
     for rec in reader.shapeRecords():

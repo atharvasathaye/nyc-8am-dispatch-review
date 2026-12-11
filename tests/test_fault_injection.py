@@ -6,10 +6,10 @@ import hashlib
 import json
 
 import duckdb
+import make_synthetic
 import pandas as pd
 import pytest
 
-import make_synthetic
 from dispatch_review import pipeline
 from dispatch_review.ingest import manifest
 
