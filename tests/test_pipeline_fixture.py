@@ -68,3 +68,34 @@ def test_snapshot_rebuild_matches_raw_build(built_fixture, tmp_path):
     finally:
         os.environ["DR_WAREHOUSE"] = original
         os.environ["DR_REFERENCE_DIR"] = str(built_fixture["data_dir"] / "reference")
+
+
+def test_histogram_quantiles_match_exact_quantiles(con):
+    """p50/p90 rebuilt from the stored histogram must fall inside the histogram bins that hold the
+    order statistics around the exact quantile. Added after the first version picked the wrong
+    bin and returned negative medians (engineering log #8)."""
+    import numpy as np
+
+    edges = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 30, 35, 40, 45.0])
+    trips = con.sql("""
+        select cast(date_trunc('hour', request_at) as date) as request_date, pu_location_id as location_id,
+               h.daypart, wait_s / 60.0 as w
+        from intermediate.int_trips__validated t join marts.dim_hour h on h.hour_of_day = hour(t.request_at)
+        where is_valid_wait""").df()
+    hist = con.sql("select request_date, location_id, daypart, wait_p50_min, wait_p90_min "
+                   "from marts.fct_zone_daypart_daily").df().set_index(["request_date", "location_id", "daypart"])
+    checked = 0
+    for key, g in trips.groupby(["request_date", "location_id", "daypart"]):
+        w = np.sort(g["w"].to_numpy())
+        n = len(w)
+        if n < 10:
+            continue
+        for q, col in ((0.5, "wait_p50_min"), (0.9, "wait_p90_min")):
+            lo = w[max(int(np.floor(q * n)) - 1, 0)]
+            hi = w[min(int(np.ceil(q * n)), n - 1)]
+            lo_edge = edges[np.searchsorted(edges, lo, side="right") - 1]
+            hi_edge = edges[min(np.searchsorted(edges, hi, side="right"), len(edges) - 1)]
+            value = hist.loc[key, col]
+            assert lo_edge - 1e-9 <= value <= hi_edge + 1e-9, (key, col, value, lo, hi)
+            checked += 1
+    assert checked > 200

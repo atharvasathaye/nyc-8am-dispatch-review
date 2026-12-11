@@ -30,12 +30,13 @@
   {%- set key_list = keys | join(', ') -%}
   select {{ key_list }}
   {%- for q in quantiles %},
-    min(case when cum >= {{ q }} * tot and cnt > 0
-             then lower_min + ({{ q }} * tot - (cum - cnt)) / cnt * (upper_min - lower_min) end)
+    -- the first bin whose running count reaches q, interpolated inside that bin
+    arg_min(lower_min + ({{ q }} * tot - (cum - cnt)) / cnt * (upper_min - lower_min), bin_idx)
+      filter (where cum >= {{ q }} * tot and cnt > 0)
       as wait_p{{ (q * 100) | int }}_min
   {%- endfor %}
   from (
-    select {{ key_list }}, b.lower_min, b.upper_min, u.cnt,
+    select {{ key_list }}, b.bin_idx, b.lower_min, b.upper_min, u.cnt,
            sum(u.cnt) over (partition by {{ key_list }} order by b.bin_idx
                             rows between unbounded preceding and current row) as cum,
            sum(u.cnt) over (partition by {{ key_list }}) as tot
