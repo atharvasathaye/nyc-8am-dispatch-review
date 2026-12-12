@@ -87,3 +87,17 @@ The "challenge this alert" search uses rules fixed in `reliability/challenge.py`
 real data was read: an alert is a rise of at least 2 points; a reversal means the mix-held
 change has the opposite sign; attenuation means it shrinks by at least half. Every result
 reports how many comparisons were searched and is labelled exploratory.
+
+### 13. A second round of rankings, scored on a holdout already seen (Dec 12)
+
+After round one, 14 forecasting rankings were added in `reliability/forecast.py`: smoothed past
+excess, shrinkage toward the city-wide trend, blends of last week's excess with that trend, and
+ridge, LightGBM and LightGBM ranking models refitted every week on earlier weeks only. The one
+carried forward is the best on development weeks, chosen in code (`forecast.choose`), and a test
+checks that changing holdout results cannot change the choice.
+
+**Accepted cost.** The round-one holdout results were seen before this round was built, so the
+holdout is not blind for round two. The report says so. Other methods that did better on the
+holdout are listed but not adopted, because picking one now would be choosing on the holdout.
+**Outcome.** The development winner (last week's excess plus the city trend times volume, 1.02x
+there) captured 0.79x the strongest simple ranking on the holdout. The decision stays hold.

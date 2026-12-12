@@ -16,6 +16,10 @@ line and the five-review limit are assumptions for this project, not any company
 - **Result.** On the 12 locked holdout weeks the mix-adjusted ranking captured 0.91x what the
   strongest simple ranking captured (paired 90% interval 0.69x to 1.14x). Even perfect
   hindsight was only 1.47x the simple ranking, so the 5x stretch target was not reachable on this data.
+- **Second round.** 14 rankings that forecast next week's extra late rides (smoothing, shrinkage,
+  trend blends, and ridge and LightGBM models refitted weekly on earlier weeks only). The best on
+  development weeks was 1.02x last week's excess there, but on the holdout it captured 0.79x the
+  strongest simple ranking and 0.86x last week's excess. The decision stays hold.
 - **Limitation.** Trip records cover completed trips only: no cancellations, driver supply or
   causes. The replay measures where extra late rides showed up next week, not what an
   investigation would have fixed.

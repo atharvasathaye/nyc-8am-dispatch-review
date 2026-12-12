@@ -35,6 +35,30 @@ def table(rows: list[dict], cols: list[tuple[str, str, callable]]) -> str:
                           for r in rows)
 
 
+def forecast_section(fc: dict | None) -> list[str]:
+    if not fc:
+        return []
+    b, bl = fc["bootstrap_vs_strongest"], fc["bootstrap_vs_last_week_excess"]
+    return [
+        "\n## Second round: forecasting rankings\n",
+        f"{fc['methods_searched']} rankings that forecast next week's extra late rides from each zone's history "
+        "(smoothed past excess, shrinkage toward the city-wide trend, blends of last week's excess with that trend, "
+        "and walk-forward ridge, LightGBM and LightGBM ranking models refitted each week on earlier weeks only). "
+        "The one carried forward was chosen on development weeks only. The round-one holdout results had been seen "
+        "before this round was built, so the holdout is no longer blind for it.\n",
+        f"- Chosen on development weeks: {fc['chosen_on_dev']}, {fc['dev_ratio_chosen_vs_last_week_excess']:.2f}x last week's "
+        f"excess and {fc['dev_ratio_chosen_vs_highest_volume']:.2f}x highest volume there.",
+        f"- Holdout: {fc['holdout_ratio_chosen_vs_strongest']:.2f}x the strongest simple ranking ({fc['strongest_baseline_on_holdout']}; "
+        f"paired 90% interval {b['ratio_ci90'][0]:.2f} to {b['ratio_ci90'][1]:.2f}) and {bl['ratio']:.2f}x last week's excess "
+        f"(interval {bl['ratio_ci90'][0]:.2f} to {bl['ratio_ci90'][1]:.2f}). The gain on development weeks did not hold.",
+        f"- Ceiling for comparison: the best possible five captured {fc['holdout_ceiling_vs_strongest']:.2f}x the strongest "
+        "simple ranking on the holdout.\n",
+        table(fc["holdout"], [("Method", "method", str), ("Excess captured", "captured", lambda x: f"{x:,.0f}"),
+                              ("Share of best possible", "capture", pct)]),
+        "\nThe holdout rows other than the chosen method are shown for completeness; picking from them now would be "
+        "choosing on the holdout.\n"]
+
+
 def build(R: dict, results: Path) -> str:
     cov, rep = R["coverage"], R["replay"]
     t = R["reconciliation_total"]
@@ -113,6 +137,7 @@ def build(R: dict, results: Path) -> str:
                   [("Method", "method", str), ("Excess captured", "captured", lambda x: f"{x:,.0f}"), ("Share of best possible", "capture", pct),
                    ("Share of positive excess covered", "covered", pct), ("Precision@5", "precision", pct), ("Wasted picks", "wasted", n),
                    ("Unused slots", "unused", n), ("Turnover", "turnover", pct)]),
+            *forecast_section(R.get("forecast")),
             "\n## Limitations\n",
             "- Trip records hold completed trips only: no cancelled or unfulfilled requests, no driver supply, no cause.",
             "- Pickup weeks are assigned by pickup time; a trip requested late Sunday and picked up Monday counts in Monday's week.",

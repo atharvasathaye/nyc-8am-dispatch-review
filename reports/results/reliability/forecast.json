@@ -1,0 +1,673 @@
+{
+  "weeks": {
+    "dev": [
+      "2025-12-29",
+      "2026-07-20"
+    ],
+    "holdout": [
+      "2026-07-27",
+      "2026-10-12"
+    ]
+  },
+  "holdout_seen_before_round": true,
+  "methods": [
+    "ewm_excess_h1",
+    "ewm_excess_h2",
+    "ewm_excess_h4",
+    "past_target_ewm",
+    "shrink_to_city",
+    "blend_a0.5",
+    "blend_a1",
+    "blend_a2",
+    "ridge",
+    "lgbm",
+    "lgbm_huber",
+    "eff_ridge",
+    "eff_lgbm",
+    "ranker"
+  ],
+  "methods_searched": 14,
+  "chosen_on_dev": "blend_a1",
+  "dev_ratio_chosen_vs_last_week_excess": 1.0223593424003206,
+  "dev_ratio_chosen_vs_highest_volume": 1.0487818041329455,
+  "strongest_baseline_on_holdout": "highest_volume",
+  "holdout_ratio_chosen_vs_strongest": 0.7850416821319987,
+  "holdout_ceiling_vs_strongest": 1.4668206239143278,
+  "holdout_capture_chosen": 0.5351995120146678,
+  "holdout_capture_strongest": 0.6817466182957125,
+  "holdout_capture_last_week_excess": 0.6212171372843184,
+  "holdout_by_capacity": {
+    "3": [
+      {
+        "method": "oracle",
+        "captured": 104173.46473193962,
+        "oracle": 104173.46473193962,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 73978.1534956212,
+        "oracle": 104173.46473193962,
+        "capture": 0.7101439285520804
+      },
+      {
+        "method": "eff_lgbm",
+        "captured": 69588.82196928903,
+        "oracle": 104173.46473193962,
+        "capture": 0.6680090956785953
+      },
+      {
+        "method": "lgbm",
+        "captured": 69195.19437391357,
+        "oracle": 104173.46473193962,
+        "capture": 0.6642305173584028
+      },
+      {
+        "method": "ewm_excess_h1",
+        "captured": 69102.5735441836,
+        "oracle": 104173.46473193962,
+        "capture": 0.663341415417056
+      },
+      {
+        "method": "eff_ridge",
+        "captured": 65216.27126242625,
+        "oracle": 104173.46473193962,
+        "capture": 0.6260353481593564
+      },
+      {
+        "method": "ridge",
+        "captured": 64440.36431865388,
+        "oracle": 104173.46473193962,
+        "capture": 0.6185871275806424
+      },
+      {
+        "method": "blend_a0.5",
+        "captured": 64403.65070503344,
+        "oracle": 104173.46473193962,
+        "capture": 0.61823469988982
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "shrink_to_city",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "blend_a2",
+        "captured": 55962.29214163248,
+        "oracle": 104173.46473193962,
+        "capture": 0.5372029459290358
+      },
+      {
+        "method": "blend_a1",
+        "captured": 55437.13185545578,
+        "oracle": 104173.46473193962,
+        "capture": 0.5321617361782798
+      },
+      {
+        "method": "ewm_excess_h2",
+        "captured": 53014.00651539852,
+        "oracle": 104173.46473193962,
+        "capture": 0.5089012509261814
+      },
+      {
+        "method": "past_target_ewm",
+        "captured": 53014.00651539852,
+        "oracle": 104173.46473193962,
+        "capture": 0.5089012509261814
+      },
+      {
+        "method": "ewm_excess_h4",
+        "captured": 51862.132638439536,
+        "oracle": 104173.46473193962,
+        "capture": 0.4978439833204337
+      },
+      {
+        "method": "ranker",
+        "captured": 44437.56866957207,
+        "oracle": 104173.46473193962,
+        "capture": 0.4265728204770701
+      },
+      {
+        "method": "lgbm_huber",
+        "captured": 18740.03803836651,
+        "oracle": 104173.46473193962,
+        "capture": 0.17989262511896476
+      }
+    ],
+    "5": [
+      {
+        "method": "oracle",
+        "captured": 127896.51341866732,
+        "oracle": 127896.51341866732,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 87193.01551498866,
+        "oracle": 127896.51341866732,
+        "capture": 0.6817466182957125
+      },
+      {
+        "method": "ridge",
+        "captured": 86147.69014073777,
+        "oracle": 127896.51341866732,
+        "capture": 0.6735734058577078
+      },
+      {
+        "method": "eff_ridge",
+        "captured": 84471.97898280958,
+        "oracle": 127896.51341866732,
+        "capture": 0.6604713195448246
+      },
+      {
+        "method": "lgbm",
+        "captured": 79587.68276194295,
+        "oracle": 127896.51341866732,
+        "capture": 0.6222818795803593
+      },
+      {
+        "method": "shrink_to_city",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "ewm_excess_h1",
+        "captured": 78891.95354330487,
+        "oracle": 127896.51341866732,
+        "capture": 0.6168420970558692
+      },
+      {
+        "method": "blend_a0.5",
+        "captured": 78188.78398872295,
+        "oracle": 127896.51341866732,
+        "capture": 0.6113441398732515
+      },
+      {
+        "method": "eff_lgbm",
+        "captured": 76323.17558074302,
+        "oracle": 127896.51341866732,
+        "capture": 0.5967572808720769
+      },
+      {
+        "method": "blend_a1",
+        "captured": 68450.15157004815,
+        "oracle": 127896.51341866732,
+        "capture": 0.5351995120146678
+      },
+      {
+        "method": "blend_a2",
+        "captured": 67551.06178312672,
+        "oracle": 127896.51341866732,
+        "capture": 0.5281696895207716
+      },
+      {
+        "method": "ewm_excess_h2",
+        "captured": 63620.37028127872,
+        "oracle": 127896.51341866732,
+        "capture": 0.4974363145695645
+      },
+      {
+        "method": "past_target_ewm",
+        "captured": 63620.37028127872,
+        "oracle": 127896.51341866732,
+        "capture": 0.4974363145695645
+      },
+      {
+        "method": "ewm_excess_h4",
+        "captured": 58573.39166169928,
+        "oracle": 127896.51341866732,
+        "capture": 0.4579748899796835
+      },
+      {
+        "method": "ranker",
+        "captured": 57426.29179684037,
+        "oracle": 127896.51341866732,
+        "capture": 0.44900592097343783
+      },
+      {
+        "method": "lgbm_huber",
+        "captured": 31271.75880988295,
+        "oracle": 127896.51341866732,
+        "capture": 0.24450829795113582
+      }
+    ],
+    "10": [
+      {
+        "method": "oracle",
+        "captured": 171542.29445595117,
+        "oracle": 171542.29445595117,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 112764.9586123753,
+        "oracle": 171542.29445595117,
+        "capture": 0.6573595099098504
+      },
+      {
+        "method": "ridge",
+        "captured": 111514.61913531374,
+        "oracle": 171542.29445595117,
+        "capture": 0.6500706982437419
+      },
+      {
+        "method": "eff_ridge",
+        "captured": 110142.06338383838,
+        "oracle": 171542.29445595117,
+        "capture": 0.6420694309421213
+      },
+      {
+        "method": "ewm_excess_h1",
+        "captured": 106523.23084767262,
+        "oracle": 171542.29445595117,
+        "capture": 0.620973569145222
+      },
+      {
+        "method": "shrink_to_city",
+        "captured": 106444.63697420179,
+        "oracle": 171542.29445595117,
+        "capture": 0.6205154088196877
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 106270.1719242659,
+        "oracle": 171542.29445595117,
+        "capture": 0.6194983707155327
+      },
+      {
+        "method": "eff_lgbm",
+        "captured": 104447.03045196072,
+        "oracle": 171542.29445595117,
+        "capture": 0.6088704292035731
+      },
+      {
+        "method": "blend_a0.5",
+        "captured": 103783.34521732698,
+        "oracle": 171542.29445595117,
+        "capture": 0.6050014985894723
+      },
+      {
+        "method": "blend_a1",
+        "captured": 101935.32380038651,
+        "oracle": 171542.29445595117,
+        "capture": 0.594228520282277
+      },
+      {
+        "method": "lgbm",
+        "captured": 96019.44892467611,
+        "oracle": 171542.29445595117,
+        "capture": 0.5597421279061421
+      },
+      {
+        "method": "ranker",
+        "captured": 94962.2905003528,
+        "oracle": 171542.29445595117,
+        "capture": 0.5535794586491166
+      },
+      {
+        "method": "blend_a2",
+        "captured": 93283.1843485738,
+        "oracle": 171542.29445595117,
+        "capture": 0.543791166163556
+      },
+      {
+        "method": "past_target_ewm",
+        "captured": 86537.74805350027,
+        "oracle": 171542.29445595117,
+        "capture": 0.5044688735682122
+      },
+      {
+        "method": "ewm_excess_h2",
+        "captured": 86537.74805350027,
+        "oracle": 171542.29445595117,
+        "capture": 0.5044688735682122
+      },
+      {
+        "method": "ewm_excess_h4",
+        "captured": 76373.58095034187,
+        "oracle": 171542.29445595117,
+        "capture": 0.4452172054277446
+      },
+      {
+        "method": "lgbm_huber",
+        "captured": 63107.20698547292,
+        "oracle": 171542.29445595117,
+        "capture": 0.367881327375376
+      }
+    ]
+  },
+  "bootstrap_vs_strongest": {
+    "a": "blend_a1",
+    "b": "highest_volume",
+    "weeks": 12,
+    "ratio": 0.7850416821319989,
+    "ratio_ci90": [
+      0.4911501378713176,
+      1.0513498722183656
+    ],
+    "diff_per_week": -1561.9053287450422,
+    "diff_ci90": [
+      -3947.836361943762,
+      332.2222841079981
+    ],
+    "weeks_a_better": 6,
+    "weeks_b_better": 5
+  },
+  "bootstrap_vs_last_week_excess": {
+    "a": "blend_a1",
+    "b": "last_week_excess",
+    "weeks": 12,
+    "ratio": 0.8615337212915909,
+    "ratio_ci90": [
+      0.673641591913346,
+      0.9894686992036604
+    ],
+    "diff_per_week": -916.7795303784804,
+    "diff_ci90": [
+      -2154.8801438258365,
+      -64.33187436785644
+    ],
+    "weeks_a_better": 3,
+    "weeks_b_better": 4
+  },
+  "dev": [
+    {
+      "method": "oracle",
+      "captured": 234896.6119269111,
+      "oracle": 234896.6119269111,
+      "capture": 1.0
+    },
+    {
+      "method": "blend_a1",
+      "captured": 154833.58680401652,
+      "oracle": 234896.6119269111,
+      "capture": 0.659156322153312
+    },
+    {
+      "method": "blend_a0.5",
+      "captured": 154412.96504518928,
+      "oracle": 234896.6119269111,
+      "capture": 0.6573656545256404
+    },
+    {
+      "method": "last_week_excess",
+      "captured": 151447.32422603425,
+      "oracle": 234896.6119269111,
+      "capture": 0.6447403518666229
+    },
+    {
+      "method": "shrink_to_city",
+      "captured": 151134.0160340609,
+      "oracle": 234896.6119269111,
+      "capture": 0.6434065387077051
+    },
+    {
+      "method": "eff_ridge",
+      "captured": 149587.9515849343,
+      "oracle": 234896.6119269111,
+      "capture": 0.6368246453528206
+    },
+    {
+      "method": "ridge",
+      "captured": 149238.36211967122,
+      "oracle": 234896.6119269111,
+      "capture": 0.6353363758439703
+    },
+    {
+      "method": "highest_volume",
+      "captured": 147631.83933384635,
+      "oracle": 234896.6119269111,
+      "capture": 0.6284970997358723
+    },
+    {
+      "method": "past_target_ewm",
+      "captured": 142436.24040610166,
+      "oracle": 234896.6119269111,
+      "capture": 0.606378437039446
+    },
+    {
+      "method": "ewm_excess_h2",
+      "captured": 140973.13036260987,
+      "oracle": 234896.6119269111,
+      "capture": 0.6001496965246742
+    },
+    {
+      "method": "ewm_excess_h1",
+      "captured": 140535.35420583744,
+      "oracle": 234896.6119269111,
+      "capture": 0.5982859993296349
+    },
+    {
+      "method": "ewm_excess_h4",
+      "captured": 139876.40875622033,
+      "oracle": 234896.6119269111,
+      "capture": 0.5954807419689109
+    },
+    {
+      "method": "lgbm",
+      "captured": 138426.94735978864,
+      "oracle": 234896.6119269111,
+      "capture": 0.5893101063665434
+    },
+    {
+      "method": "blend_a2",
+      "captured": 136860.4371357314,
+      "oracle": 234896.6119269111,
+      "capture": 0.5826411714201991
+    },
+    {
+      "method": "eff_lgbm",
+      "captured": 133720.04561698827,
+      "oracle": 234896.6119269111,
+      "capture": 0.569271921463881
+    },
+    {
+      "method": "ranker",
+      "captured": 126084.3382029247,
+      "oracle": 234896.6119269111,
+      "capture": 0.5367652482027125
+    },
+    {
+      "method": "lgbm_huber",
+      "captured": 84971.65958424554,
+      "oracle": 234896.6119269111,
+      "capture": 0.36174067768454987
+    }
+  ],
+  "holdout": [
+    {
+      "method": "oracle",
+      "captured": 127896.51341866732,
+      "oracle": 127896.51341866732,
+      "capture": 1.0
+    },
+    {
+      "method": "highest_volume",
+      "captured": 87193.01551498866,
+      "oracle": 127896.51341866732,
+      "capture": 0.6817466182957125
+    },
+    {
+      "method": "ridge",
+      "captured": 86147.69014073777,
+      "oracle": 127896.51341866732,
+      "capture": 0.6735734058577078
+    },
+    {
+      "method": "eff_ridge",
+      "captured": 84471.97898280958,
+      "oracle": 127896.51341866732,
+      "capture": 0.6604713195448246
+    },
+    {
+      "method": "lgbm",
+      "captured": 79587.68276194295,
+      "oracle": 127896.51341866732,
+      "capture": 0.6222818795803593
+    },
+    {
+      "method": "shrink_to_city",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "last_week_excess",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "ewm_excess_h1",
+      "captured": 78891.95354330487,
+      "oracle": 127896.51341866732,
+      "capture": 0.6168420970558692
+    },
+    {
+      "method": "blend_a0.5",
+      "captured": 78188.78398872295,
+      "oracle": 127896.51341866732,
+      "capture": 0.6113441398732515
+    },
+    {
+      "method": "eff_lgbm",
+      "captured": 76323.17558074302,
+      "oracle": 127896.51341866732,
+      "capture": 0.5967572808720769
+    },
+    {
+      "method": "blend_a1",
+      "captured": 68450.15157004815,
+      "oracle": 127896.51341866732,
+      "capture": 0.5351995120146678
+    },
+    {
+      "method": "blend_a2",
+      "captured": 67551.06178312672,
+      "oracle": 127896.51341866732,
+      "capture": 0.5281696895207716
+    },
+    {
+      "method": "ewm_excess_h2",
+      "captured": 63620.37028127872,
+      "oracle": 127896.51341866732,
+      "capture": 0.4974363145695645
+    },
+    {
+      "method": "past_target_ewm",
+      "captured": 63620.37028127872,
+      "oracle": 127896.51341866732,
+      "capture": 0.4974363145695645
+    },
+    {
+      "method": "ewm_excess_h4",
+      "captured": 58573.39166169928,
+      "oracle": 127896.51341866732,
+      "capture": 0.4579748899796835
+    },
+    {
+      "method": "ranker",
+      "captured": 57426.29179684037,
+      "oracle": 127896.51341866732,
+      "capture": 0.44900592097343783
+    },
+    {
+      "method": "lgbm_huber",
+      "captured": 31271.75880988295,
+      "oracle": 127896.51341866732,
+      "capture": 0.24450829795113582
+    }
+  ],
+  "importance": [
+    {
+      "feature": "city_eff",
+      "gain_share": 0.3945799500302323
+    },
+    {
+      "feature": "past_target1",
+      "gain_share": 0.10945791662368261
+    },
+    {
+      "feature": "excess_late",
+      "gain_share": 0.08822669213300748
+    },
+    {
+      "feature": "lag3",
+      "gain_share": 0.0699394461646431
+    },
+    {
+      "feature": "excess_se",
+      "gain_share": 0.06538901829500846
+    },
+    {
+      "feature": "n0",
+      "gain_share": 0.06493528766645959
+    },
+    {
+      "feature": "n1",
+      "gain_share": 0.03278112225438673
+    },
+    {
+      "feature": "lag1",
+      "gain_share": 0.03169908460592402
+    },
+    {
+      "feature": "within",
+      "gain_share": 0.03161307263012269
+    },
+    {
+      "feature": "lag2",
+      "gain_share": 0.022432315506062433
+    },
+    {
+      "feature": "roll4",
+      "gain_share": 0.019055196628622692
+    },
+    {
+      "feature": "mix",
+      "gain_share": 0.018655260050043046
+    },
+    {
+      "feature": "past_target_ewm",
+      "gain_share": 0.018403843503979046
+    },
+    {
+      "feature": "n_growth",
+      "gain_share": 0.013542287120398845
+    },
+    {
+      "feature": "share0",
+      "gain_share": 0.009623409226801568
+    },
+    {
+      "feature": "share1",
+      "gain_share": 0.003832062549710988
+    },
+    {
+      "feature": "raw_change",
+      "gain_share": 0.002751897937222219
+    },
+    {
+      "feature": "borough_code",
+      "gain_share": 0.0020667643407864147
+    },
+    {
+      "feature": "eff",
+      "gain_share": 0.0010153727329058123
+    }
+  ]
+}

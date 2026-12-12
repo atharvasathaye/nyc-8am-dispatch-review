@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from .. import config as cfg
-from . import challenge, check, replay
+from . import challenge, check, forecast, replay
 from . import contract as C
 from .data import Options, cells, check_months, reconciliation, source_sql, zones
 from .weekly import all_candidates
@@ -171,6 +171,7 @@ def main(argv=None) -> int:
     cov = support_coverage({f"{a}/{b}": all_candidates(wk, (a, b)) for a, b in (C.SUPPORT, *C.SUPPORT_ALTERNATIVES)})
     sens = sensitivity(src, con)
     rep = replay.evaluate(wk, zi, out)
+    fc = forecast.evaluate(wk, cand, out)
 
     results = {
         "generated_in_seconds": None,
@@ -190,6 +191,7 @@ def main(argv=None) -> int:
         "challenge_zone_weeks": search_z,
         "challenge_city_days": search_d,
         "replay": rep,
+        "forecast": fc,
     }
     results["generated_in_seconds"] = round(time.time() - t0, 1)
     (out / "reliability.json").write_text(json.dumps(results, indent=2, default=_jsonable))

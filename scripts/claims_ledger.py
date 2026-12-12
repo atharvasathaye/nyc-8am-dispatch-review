@@ -40,6 +40,17 @@ def claims(r: dict) -> list[tuple[str, str, str]]:
         ("Weeks the ranking beat / lost to the strongest baseline", f"{b['weeks_a_better']} / {b['weeks_b_better']}", "replay.bootstrap_vs_strongest"),
         ("Random five: share of the hindsight best captured", f"{100 * hold['random']['capture']:.0f}%", "replay.holdout[random].capture"),
     ]
+    fc = r.get("forecast")
+    if fc:
+        fb, fl = fc["bootstrap_vs_strongest"], fc["bootstrap_vs_last_week_excess"]
+        out += [
+            ("Forecasting rankings tried in round two", f"{fc['methods_searched']}", "forecast.methods_searched"),
+            ("Round two: chosen on development weeks", fc["chosen_on_dev"], "forecast.chosen_on_dev"),
+            ("Round two: chosen ranking vs last week's excess, development weeks", f"{fc['dev_ratio_chosen_vs_last_week_excess']:.2f}x", "forecast.dev_ratio_chosen_vs_last_week_excess"),
+            ("Round two: chosen ranking vs strongest baseline, holdout", f"{fb['ratio']:.2f}x (90% interval {fb['ratio_ci90'][0]:.2f} to {fb['ratio_ci90'][1]:.2f})", "forecast.bootstrap_vs_strongest"),
+            ("Round two: chosen ranking vs last week's excess, holdout", f"{fl['ratio']:.2f}x (90% interval {fl['ratio_ci90'][0]:.2f} to {fl['ratio_ci90'][1]:.2f})", "forecast.bootstrap_vs_last_week_excess"),
+            ("Round two: chosen ranking, share of the hindsight best captured", f"{100 * fc['holdout_capture_chosen']:.0f}%", "forecast.holdout_capture_chosen"),
+        ]
     for key, label in (("strongest_reversal", "Strongest reversal"), ("strongest_attenuation", "Strongest attenuation")):
         for x in z[key][:1]:
             out.append((f"{label}: {x['zone_name']}, week of {str(x['week'])[:10]}",

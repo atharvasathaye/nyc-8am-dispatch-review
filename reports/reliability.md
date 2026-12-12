@@ -103,6 +103,38 @@ Strongest reversal (exploratory, picked from 1,831 alerts): Brooklyn Navy Yard, 
 | random | 10,849 | 8.5% | 2.1% | 26.7% | 44 | 0 | 96.7% |
 
 
+## Second round: forecasting rankings
+
+14 rankings that forecast next week's extra late rides from each zone's history (smoothed past excess, shrinkage toward the city-wide trend, blends of last week's excess with that trend, and walk-forward ridge, LightGBM and LightGBM ranking models refitted each week on earlier weeks only). The one carried forward was chosen on development weeks only. The round-one holdout results had been seen before this round was built, so the holdout is no longer blind for it.
+
+- Chosen on development weeks: blend_a1, 1.02x last week's excess and 1.05x highest volume there.
+- Holdout: 0.79x the strongest simple ranking (highest_volume; paired 90% interval 0.49 to 1.05) and 0.86x last week's excess (interval 0.67 to 0.99). The gain on development weeks did not hold.
+- Ceiling for comparison: the best possible five captured 1.47x the strongest simple ranking on the holdout.
+
+| Method | Excess captured | Share of best possible |
+|---|---|---|
+| oracle | 127,897 | 100.0% |
+| highest_volume | 87,193 | 68.2% |
+| ridge | 86,148 | 67.4% |
+| eff_ridge | 84,472 | 66.0% |
+| lgbm | 79,588 | 62.2% |
+| shrink_to_city | 79,452 | 62.1% |
+| last_week_excess | 79,452 | 62.1% |
+| ewm_excess_h1 | 78,892 | 61.7% |
+| blend_a0.5 | 78,189 | 61.1% |
+| eff_lgbm | 76,323 | 59.7% |
+| blend_a1 | 68,450 | 53.5% |
+| blend_a2 | 67,551 | 52.8% |
+| ewm_excess_h2 | 63,620 | 49.7% |
+| past_target_ewm | 63,620 | 49.7% |
+| ewm_excess_h4 | 58,573 | 45.8% |
+| ranker | 57,426 | 44.9% |
+| lgbm_huber | 31,272 | 24.5% |
+
+
+The holdout rows other than the chosen method are shown for completeness; picking from them now would be choosing on the holdout.
+
+
 ## Limitations
 
 - Trip records hold completed trips only: no cancelled or unfulfilled requests, no driver supply, no cause.
