@@ -50,11 +50,11 @@ Strongest reversal (exploratory, picked from 1,831 alerts): Brooklyn Navy Yard, 
 
 | Variant | Rides | Late share | Like-for-like correlation with primary | Top-5 overlap with primary |
 |---|---|---|---|---|
-| primary | 245,479,494 | 9.81% | 1.000 | 100% |
-| exclude waits > 120 min | 245,477,889 | 9.81% | 1.000 | 100% |
-| exclude waits > 60 min | 245,465,087 | 9.80% | 0.999 | 100% |
-| exclude clock-change hours | 245,417,175 | 9.81% | 1.000 | 100% |
-| keep duplicates | 245,479,496 | 9.81% | 1.000 | 100% |
+| primary | 245,479,494 | 9.81% | 1.000 | 100.0% |
+| exclude waits > 120 min | 245,477,889 | 9.81% | 1.000 | 100.0% |
+| exclude waits > 60 min | 245,465,087 | 9.80% | 0.999 | 99.5% |
+| exclude clock-change hours | 245,417,175 | 9.81% | 1.000 | 99.5% |
+| keep duplicates | 245,479,496 | 9.81% | 1.000 | 100.0% |
 
 
 ## Checks on the decomposition

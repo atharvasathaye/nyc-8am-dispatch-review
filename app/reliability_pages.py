@@ -18,7 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 from dispatch_review.reliability import challenge  # noqa: E402
 from dispatch_review.reliability import contract as C  # noqa: E402
-from dispatch_review.reliability.brief import render_brief  # noqa: E402
+from dispatch_review.reliability.brief import (  # noqa: E402
+    label,
+    picks_for,
+    recommended,
+    render_brief,
+)
 from dispatch_review.reliability.decompose import decompose  # noqa: E402
 
 BLUE, ORANGE, GRAY, INK, INK2 = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666"
@@ -99,7 +104,6 @@ def page_monday():
     R = load_json()
     days = load("city_days")
     cand = load("weekly_candidates")
-    picks = load("replay_picks")
     sundays = days[days["day"].dt.day_of_week == 6].sort_values("day")
     choice = st.selectbox("Monday morning", [d + pd.Timedelta(days=1) for d in sundays["day"]][::-1],
                           format_func=lambda d: f"{d:%A %d %B %Y}")
@@ -122,8 +126,9 @@ def page_monday():
 
     week = choice - pd.Timedelta(days=7)
     st.subheader(f"This week's five (week of {week:%d %b})")
-    chosen = R["replay"]["chosen_on_dev"]["challenger"]
-    p = picks[(picks["week"] == week) & (picks["k"] == C.REVIEWS_PER_WEEK) & (picks["method"] == chosen)]
+    chosen = recommended(R["replay"])
+    zs = picks_for(chosen, cand, week)
+    p = pd.DataFrame({"rank": range(1, len(zs) + 1), "zone": zs})
     cw = cand[(cand["week"] == week)].set_index("zone")
     if p.empty:
         st.success("The ranking assigned no investigation this week: no zone cleared the 1-point lower bound.")
@@ -142,8 +147,8 @@ def page_monday():
                      column_config={k: st.column_config.NumberColumn(format="%.1f") for k in
                                     ["late share", "raw change (pts)", "mix (pts)", "comparable hours (pts)"]}
                      | {"extra late rides": st.column_config.NumberColumn(format="%.0f")})
-    st.caption(f"Ranking: {chosen}, chosen on the development weeks before the holdout was scored. "
-               "Open Challenge this alert to test any of them.")
+    st.caption(f"Ranking: {label(chosen)}, the one the locked holdout supports (see Replay). The split columns "
+               "check each pick. Open Challenge this alert to test any of them.")
     t = days.copy()
     t["share"] = 100 * t["share1"]
     fig = go.Figure(go.Scatter(x=t["day"], y=t["share"], mode="lines", line=dict(color=BLUE, width=2),
@@ -329,7 +334,7 @@ def page_whatif():
     k = st.select_slider("Reviews per week", options=[int(x) for x in by], value=C.REVIEWS_PER_WEEK)
     minutes = st.number_input("Analyst hours per review", min_value=0.5, max_value=40.0, value=4.0, step=0.5)
     rows = pd.DataFrame(by[str(k)] if str(k) in by else by[k])
-    method = R["chosen_on_dev"]["challenger"]
+    method = recommended(R)
     r = rows.set_index("method").loc[method]
     assigned = k * r["weeks"] - r["unused"]
     c = st.columns(3)

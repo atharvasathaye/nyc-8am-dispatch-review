@@ -3,7 +3,7 @@
   "provider": "template",
   "cases": 53,
   "passed": 53,
-  "numbers_checked": 242,
+  "numbers_checked": 244,
   "adversarial_flagged": "5/5",
   "by_tag": {
     "answer": {
@@ -188,7 +188,7 @@
       "pass": true,
       "problems": [],
       "route": "zone_week",
-      "numbers_checked": 4,
+      "numbers_checked": 6,
       "provider": "template"
     },
     {

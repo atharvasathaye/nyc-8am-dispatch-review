@@ -118,7 +118,9 @@ class Results:
         self.picks = pd.read_parquet(self.dir / "replay_picks.parquet")
         self.picks["week"] = pd.to_datetime(self.picks["week"])
         self.chosen = self.R["replay"]["chosen_on_dev"]["challenger"]
-        self.weeks = sorted(self.picks["week"].unique())
+        from .brief import recommended
+        self.ranking = recommended(self.R["replay"])     # the ranking the Monday list uses
+        self.weeks = sorted(self.cand["week"].unique())
         self.zones = self.cand.drop_duplicates("zone").set_index("zone")[["zone_name", "borough"]]
 
     # ---- allowlisted functions ------------------------------------------------------------
@@ -157,12 +159,12 @@ class Results:
                         {"share0": float(r["n0"]), "share1": float(r["n1"])})
 
     def top_five(self, week) -> Evidence:
-        p = self.picks[(self.picks["week"] == pd.Timestamp(week)) & (self.picks["k"] == C.REVIEWS_PER_WEEK)
-                       & (self.picks["method"] == self.chosen)].sort_values("rank")
-        vals = {f"rank{int(r.rank)}_zone": int(r.zone) for r in p.itertuples()}
-        vals.update({f"rank{int(r.rank)}": int(r.rank) for r in p.itertuples()})   # so "number 2" is backed
-        vals["n_picked"] = len(p)
-        return Evidence(f"P:replay_picks[{pd.Timestamp(week).date()},{self.chosen}]", "top_five",
+        from .brief import picks_for
+        zs = picks_for(self.ranking, self.cand, week)
+        vals = {f"rank{i}_zone": int(z) for i, z in enumerate(zs, 1)}
+        vals.update({f"rank{i}": i for i in range(1, len(zs) + 1)})   # so "number 2" is backed
+        vals["n_picked"] = len(zs)
+        return Evidence(f"P:weekly_candidates[{pd.Timestamp(week).date()},{self.ranking}]", "top_five",
                         {"week": str(pd.Timestamp(week).date())}, vals, {})
 
     def replay(self, k: int = C.REVIEWS_PER_WEEK) -> Evidence:
@@ -198,6 +200,12 @@ class Results:
             if n in ql:
                 return names[n]
         toks = re.findall(r"[a-z][a-z'.]*", ql)
+        first = {}
+        for n, z in names.items():   # "LaGuardia" for "LaGuardia Airport", when only one zone starts so
+            first.setdefault(re.split(r"[ /-]", n)[0], []).append(z)
+        for t in toks:
+            if len(t) >= 6 and len(first.get(t, [])) == 1:
+                return first[t][0]
         grams = [" ".join(toks[i:i + k]) for k in (3, 2, 1) for i in range(len(toks) - k + 1)]
         for w in grams:
             m = difflib.get_close_matches(w, names, n=1, cutoff=0.84)

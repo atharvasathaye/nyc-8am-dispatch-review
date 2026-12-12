@@ -87,7 +87,7 @@ def build(R: dict, results: Path) -> str:
     out += ["## Sensitivity\n",
             table(R["sensitivity"], [("Variant", "variant", str), ("Rides", "rides", n), ("Late share", "late_share", lambda x: pct(x, 2)),
                                      ("Like-for-like correlation with primary", "within_corr_with_primary", lambda x: f"{x:.3f}"),
-                                     ("Top-5 overlap with primary", "top5_overlap_with_primary", lambda x: pct(x, 0))]),
+                                     ("Top-5 overlap with primary", "top5_overlap_with_primary", lambda x: pct(x, 1))]),
             "\n## Checks on the decomposition\n",
             f"- An independent SQL implementation matches the Python one on {n(R['sql_cross_check']['rows_compared'])} zone-weeks "
             f"(largest difference in the like-for-like term: {R['sql_cross_check']['max_abs_diff_within']:.1e}).",

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 
+import numpy as np
 import pandas as pd
 
 from . import challenge
@@ -37,14 +38,16 @@ def _pct(x):
 
 def render_brief(R: dict, cand: pd.DataFrame, picks: pd.DataFrame, week=None) -> str:
     rep = R["replay"]
-    chosen = rep["chosen_on_dev"]["challenger"]
+    challenger = rep["chosen_on_dev"]["challenger"]
+    chosen = recommended(rep)   # the table shows the ranking the decision recommends
     cand = cand.copy()
     cand["week"] = pd.to_datetime(cand["week"])
     picks = picks.copy()
     picks["week"] = pd.to_datetime(picks["week"])
-    week = pd.Timestamp(week) if week is not None else picks["week"].max()
+    week = pd.Timestamp(week) if week is not None else cand["week"].max()
     cw = cand[cand["week"] == week].set_index("zone")
-    p = picks[(picks["week"] == week) & (picks["k"] == C.REVIEWS_PER_WEEK) & (picks["method"] == chosen)]
+    zs = picks_for(chosen, cand, week)
+    p = pd.DataFrame({"rank": range(1, len(zs) + 1), "zone": zs})
     city = next((c for c in R["city_weeks"] if c["week"] == str(week.date())), None)
     rows = []
     for r in p.sort_values("rank").itertuples():
@@ -65,7 +68,7 @@ def render_brief(R: dict, cand: pd.DataFrame, picks: pd.DataFrame, week=None) ->
     kpis = "".join([
         f"<div class='kpi'><b>{_pp(city['raw_change']) if city else 'n/a'}</b><span>city change vs 8 prior weeks (pts)</span></div>",
         f"<div class='kpi'><b>{_pp(city['within']) if city else 'n/a'}</b><span>like-for-like change (pts)</span></div>",
-        f"<div class='kpi'><b>{100 * hold[chosen]['capture']:.0f}%</b><span>holdout capture, ranking used</span></div>",
+        f"<div class='kpi'><b>{100 * hold[chosen]['capture']:.0f}%</b><span>holdout capture, ranking shown</span></div>",
         f"<div class='kpi'><b>{rep['holdout_ratio_challenger_vs_strongest']:.2f}x</b><span>vs strongest simple ranking ({html.escape(strongest)})</span></div>",
     ])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -77,7 +80,7 @@ investigations per week (hypothetical capacity). NYC TLC High Volume FHV trip re
 <div class="kpis">{kpis}</div>
 <h2>This week's investigations</h2>{table}
 <p class="note">Like-for-like = change within the same time band and provider, with ride mix held at its baseline shares.
-Extra late rides = late pickups above each cell's 8-week rate. Ranking: {html.escape(chosen)}, frozen on development weeks.</p>
+Extra late rides = late pickups above each cell's 8-week rate. Ranking shown: {html.escape(label(chosen))}{" (mix-adjusted, settings frozen on development weeks)" if chosen == challenger else " (the simple ranking the decision recommends)"}.</p>
 <h2>Decision</h2><div class="decision">{_decision(rep)}</div>
 <h2>What this cannot tell you</h2>
 <p class="note">Trip records show waits, not causes: no driver supply, no cancelled or unfulfilled requests, no weather or events.
@@ -85,14 +88,51 @@ An investigation's benefit is not measured. Zone-week searches are exploratory.<
 </body></html>"""
 
 
+LABELS = {"last_week_excess": "last week's extra late rides", "highest_volume": "highest ride volume",
+          "highest_late_share": "highest late share", "largest_raw_jump": "largest raw jump"}
+
+
+def label(method: str) -> str:
+    return LABELS.get(method, method.replace("_", " "))
+
+
+def picks_for(method: str, cand: pd.DataFrame, week) -> list[int]:
+    """The five a method assigns for any week, including the latest one, which the replay cannot
+    score yet. Same function and seed as the replay, so a scored week gives the same picks."""
+    from . import replay
+    m = next((g for g in replay.GRID if g.name == method), method)
+    c = cand[pd.to_datetime(cand["week"]) == pd.Timestamp(week)]
+    rng = np.random.default_rng([C.RANDOM_SEED, int(pd.Timestamp(week).strftime("%Y%m%d")), C.REVIEWS_PER_WEEK])
+    return replay.pick(c, m, C.REVIEWS_PER_WEEK, rng)
+
+
+def recommended(rep: dict) -> str:
+    """Which ranking the decision recommends. A ranking wins only when the paired 90% interval of
+    its weekly difference excludes zero; with no credible winner, keep the simple rule that was
+    frozen on development weeks (chosen without looking at the holdout)."""
+    lo, hi = rep["bootstrap_vs_strongest"]["diff_ci90"]
+    if lo > 0:
+        return rep["chosen_on_dev"]["challenger"]
+    if hi < 0:
+        return rep["strongest_credible_baseline_on_holdout"]
+    return rep["chosen_on_dev"]["frozen_baseline"]
+
+
 def _decision(rep: dict) -> str:
     ratio = rep["holdout_ratio_challenger_vs_strongest"]
-    lo = rep["bootstrap_vs_strongest"]["diff_ci90"][0]
-    if ratio > 1 and lo > 0:
-        return (f"Use the mix-adjusted ranking. On the 12 locked holdout weeks it captured {ratio:.2f}x the next-week "
-                "excess of the strongest simple ranking, and the paired 90% interval is above zero.")
-    if ratio >= 1:
-        return (f"Hold. The mix-adjusted ranking captured {ratio:.2f}x the strongest simple ranking on the holdout, "
-                "but the paired interval includes no difference, so the simpler ranking is as defensible.")
-    return (f"Keep the simple ranking ({rep['strongest_credible_baseline_on_holdout']}). The mix-adjusted ranking "
-            f"captured {ratio:.2f}x of it on the holdout.")
+    b = rep["bootstrap_vs_strongest"]
+    strongest = label(rep["strongest_credible_baseline_on_holdout"])
+    frozen = label(rep["chosen_on_dev"]["frozen_baseline"])
+    same = rep.get("holdout_ratio_challenger_vs_frozen") == 1.0
+    rec = recommended(rep)
+    if rec == rep["chosen_on_dev"]["challenger"]:
+        return (f"Use the mix-adjusted ranking. On the {b['weeks']} locked holdout weeks it captured {ratio:.2f}x the next-week "
+                f"excess of the strongest simple ranking ({strongest}), and the paired 90% interval is above zero.")
+    if rec == rep["strongest_credible_baseline_on_holdout"]:
+        return (f"Use the simple ranking ({strongest}). The mix-adjusted ranking captured {ratio:.2f}x of it on the "
+                f"holdout, and the paired 90% interval is below zero.")
+    return (f"Hold: no ranking showed a credible difference. The mix-adjusted ranking captured {ratio:.2f}x the strongest "
+            f"simple ranking ({strongest}) on the {b['weeks']} holdout weeks, with a paired 90% interval of "
+            f"{b['ratio_ci90'][0]:.2f}x to {b['ratio_ci90'][1]:.2f}x. Keep the simple rule picked on development weeks "
+            f"({frozen})" + (", which the mix-adjusted ranking matched on the holdout." if same else ".") +
+            " Use the mix split as a check on each pick, not as the ranking.")

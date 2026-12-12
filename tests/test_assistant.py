@@ -41,3 +41,16 @@ def test_unavailable_claude_falls_back(reliability_fixture):
             raise RuntimeError("no network")
     ans = Assistant(Results(reliability_fixture["out"]), provider="claude", client=Broken()).ask("How many duplicates were dropped?")
     assert ans.provider == "template" and not ans.unsupported and ans.sources
+
+
+def test_zone_found_by_its_distinctive_first_word():
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    from dispatch_review.reliability.assistant import Results
+    zones = pd.DataFrame({"zone_name": ["LaGuardia Airport", "JFK Airport", "Midtown Center", "Midtown East"]},
+                         index=[138, 132, 161, 162])
+    fake = SimpleNamespace(zones=zones)
+    assert Results.find_zone(fake, "How did LaGuardia do last week?") == 138
+    assert Results.find_zone(fake, "How did Midtown do?") is None   # two zones start with it
