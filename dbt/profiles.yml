@@ -5,7 +5,11 @@ dispatch_review:
       type: duckdb
       path: "{{ env_var('DR_WAREHOUSE', '../data/warehouse/dispatch.duckdb') }}"
       threads: 4
+      # Applied once when the database opens. temp_directory must not go under `settings`:
+      # dbt-duckdb re-applies settings on every new cursor, and DuckDB refuses to change the
+      # temp directory once it has spilled to it ("Cannot switch temporary directory ...").
+      config_options:
+        temp_directory: "{{ env_var('DR_DUCKDB_TMP', '../data/warehouse/tmp') }}"
       settings:
         memory_limit: "{{ env_var('DR_DUCKDB_MEMORY', '6GB') }}"
         preserve_insertion_order: false
-        temp_directory: "{{ env_var('DR_DUCKDB_TMP', '../data/warehouse/tmp') }}"
