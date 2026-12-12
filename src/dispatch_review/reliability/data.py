@@ -82,8 +82,28 @@ def cells(opt: Options = Options(), grain: str = "week", src: str | None = None,
 def zones(snapshot_dir: Path | None = None) -> pd.DataFrame:
     snap = Path(snapshot_dir or cfg.SNAPSHOT_DIR)
     z = pd.read_csv(snap / "reference" / "taxi_zone_lookup.csv")
+    dup = z.loc[z["LocationID"].duplicated(), "LocationID"].tolist()
+    if dup:   # a repeated key would multiply every ride in that zone when joined
+        raise ValueError(f"zone lookup repeats LocationID {dup}; refusing to join")
     return z.rename(columns={"LocationID": "zone", "Borough": "borough", "Zone": "zone_name"})[
         ["zone", "borough", "zone_name"]]
+
+
+class MissingMonth(ValueError):
+    pass
+
+
+def check_months(src: str | None = None, con: duckdb.DuckDBPyConnection | None = None) -> list[str]:
+    """File months must be contiguous: a missing month would read as a month with no rides and
+    drag every baseline that spans it. Returns the months, or raises MissingMonth."""
+    src = src or source_sql()
+    con = con or duckdb.connect()
+    months = [r[0] for r in con.sql(f"select distinct source_month from {src} order by 1").fetchall()]
+    want = pd.period_range(months[0], months[-1], freq="M").strftime("%Y-%m").tolist() if months else []
+    gap = sorted(set(want) - set(months))
+    if gap:
+        raise MissingMonth(f"months missing between {months[0]} and {months[-1]}: {gap}")
+    return months
 
 
 def reconciliation(src: str | None = None, con: duckdb.DuckDBPyConnection | None = None) -> pd.DataFrame:

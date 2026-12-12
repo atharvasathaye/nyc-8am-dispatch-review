@@ -19,7 +19,7 @@ import pandas as pd
 from .. import config as cfg
 from . import challenge, check, replay
 from . import contract as C
-from .data import Options, cells, reconciliation, source_sql, zones
+from .data import Options, cells, check_months, reconciliation, source_sql, zones
 from .weekly import all_candidates
 
 
@@ -134,6 +134,7 @@ def main(argv=None) -> int:
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     zi = zones(snap)
+    check_months(src, con)
 
     rec = reconciliation(src, con)
     wk = cells(Options(), "week", src, con)
