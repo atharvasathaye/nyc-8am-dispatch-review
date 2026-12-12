@@ -19,7 +19,7 @@ demand, every fact key resolves to a dimension row, and every dimension key is u
 | DimCompany | one row per HVFHS licence | `company_key` (HV0003 Uber, HV0005 Lyft, ...) |
 | FactZoneDaypartDaily | zone x daypart x day | `date_key`, `zone_key`, `daypart_key` |
 | FactZoneHour | zone x hour x company x WAV flag | `date_key`, `hour_key`, `zone_key`, `company_key` |
-| FactDailyPriorities | top 5 problems per review date | `date_key`, `zone_key`, `daypart_key`, `priority_rank` |
+| FactDailyPriorities | every flagged problem per review date, ranked (the 8 AM list is rank 1-5) | `date_key`, `zone_key`, `daypart_key`, `priority_rank` |
 | FactWeatherHourly | one row per local hour | `date_key`, `hour_key` |
 
 ## Relationships
