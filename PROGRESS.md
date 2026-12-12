@@ -14,8 +14,8 @@ Dev synthetic warehouse (never report its numbers): `DR_WAREHOUSE=/home/user/dev
 - Ingestion: retries, atomic writes, schema contract, manifest (SHA-256, rows, schema hash), ETag change detection, partial refresh keeps last good.
 - dbt: staging -> intermediate -> marts -> reporting; analysis window fixed to the loaded months (coverage_bounds macro).
 - GitHub Actions: ci.yml green; data-refresh.yml downloaded and aggregated Nov 2025 to Oct 2026 (254.8M trips) into data-snapshot.
-- Real-data run: explore, experiments (784.8 s), agent evals (58/58 offline), report -> reports/results.md, README charts.
-- 5x target not met: production recall@5 33.6% vs 16.4% highest wait; rider-minutes 2.2x; best wait model 1.25x (ceiling ~5.6x).
+- Real-data run: explore, experiments, agent evals (58/58 offline), report -> reports/results.md, README charts. Fresh-clone reproducibility check matches (README).
+- 5x target not met: production recall@5 36.4% vs 19.5% highest wait; rider-minutes 2.2x; best wait model 1.22x (ceiling ~5.6x).
 - Agent: 7 tools, SQL guard, verifier, offline planner, Claude manual loop (Claude path not scored).
 - Streamlit app (8 pages, smoke-tested), daily briefing, Power BI export + model doc with DAX, parity tests.
 - Docs: README with real findings, methodology section 13, data dictionary from the real warehouse, engineering log (22 entries).
