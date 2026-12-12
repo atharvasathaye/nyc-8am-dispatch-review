@@ -48,3 +48,56 @@ models:
         tests: [{accepted_range: {min_value: 0, max_value: 45}}]
       - name: long_wait_share
         tests: [{accepted_range: {min_value: 0, max_value: 1}}]
+  - name: fct_pickup_zone_hour
+    description: >
+      Late-pickup fact by pickup hour x zone x provider (docs/metric_contract.md). Late = wait > 600 s.
+    tests:
+      - expression_is_true: {expression: "n_late <= n_included and n_wait_exactly_600 <= n_included"}
+    columns:
+      - name: pickup_zone_hour_key
+        description: Surrogate key of pickup hour, zone and provider.
+        tests: [unique, not_null]
+      - name: pickup_hour
+        description: Hour the pickup happened (NYC local time, clock-change hours corrected).
+      - name: pickup_date
+        description: Calendar date of the pickup.
+      - name: week_start
+        description: Monday of the pickup week.
+      - name: hour_of_day
+        description: Hour of day of the pickup, 0 to 23.
+      - name: time_band
+        description: Weekday or weekend, combined with a daypart (early, am peak, midday, pm peak, evening, night).
+      - name: location_id
+        description: TLC pickup zone.
+        tests:
+          - relationships: {to: ref('dim_zone'), field: location_id}
+      - name: license_num
+        description: TLC high-volume license (HV0003 Uber, HV0005 Lyft).
+        tests:
+          - relationships: {to: ref('dim_company'), field: license_num}
+      - name: n_included
+        description: Completed rides that count toward the late share (no duplicates, both times present, known zone, wait not negative).
+      - name: n_late
+        description: Included rides whose wait from request to pickup was more than 600 seconds. Exactly 600 s is on time.
+      - name: n_wait_exactly_600
+        description: Included rides with a wait of exactly 600 seconds (counted as on time).
+      - name: sum_wait_s
+        description: Total wait in seconds over included rides; divide by n_included for the mean.
+      - name: n_wait_over_60m
+        description: Included rides with a wait over 60 minutes (for the long-wait sensitivity).
+      - name: n_wait_over_120m
+        description: Included rides with a wait over 120 minutes (for the long-wait sensitivity).
+      - name: n_missing_on_scene
+        description: Included rides with no on-scene time (informational only; not used in the wait).
+      - name: n_dst_corrected
+        description: Included rides whose request and pickup straddled a clock change and were corrected by one hour.
+      - name: n_negative_wait
+        description: Rides excluded because pickup came before request.
+      - name: n_dst_ambiguous
+        description: Rides excluded because a time fell in the repeated hour of the autumn clock change.
+      - name: n_duplicate
+        description: Rows excluded as exact duplicates of an earlier row.
+      - name: n_dup_includable
+        description: Duplicate rows that would pass every other rule (for the duplicate sensitivity).
+      - name: n_dup_late
+        description: Duplicate rows that would count as late (for the duplicate sensitivity).

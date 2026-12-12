@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import duckdb
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -157,6 +158,20 @@ for _col in ["n_valid", "sum_wait_s", "sum_wait_sq_min", "n_long", "n_requests",
     D.setdefault(f"base_{_col}", "Baseline total (same weekday, previous 4 weeks): " + _src[0].lower() + _src[1:])
 
 
+def yaml_descriptions() -> dict:
+    """Column descriptions written in the dbt YAML, by (table, column). They take precedence over D,
+    because the same column name can mean different things in different tables."""
+    out = {}
+    for f in (ROOT / "dbt" / "models").glob("*/_*.yml"):
+        for m in (yaml.safe_load(f.read_text()) or {}).get("models", []):
+            if m.get("description"):
+                out[(m["name"], None)] = " ".join(str(m["description"]).split())
+            for c in m.get("columns", []) or []:
+                if c.get("description"):
+                    out[(m["name"], c["name"])] = " ".join(str(c["description"]).split())
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--warehouse", default=os.environ.get("DR_WAREHOUSE") or str(cfg.WAREHOUSE_PATH))
@@ -178,15 +193,16 @@ def main(argv=None) -> int:
                           "marts. The spring-forward hour (2 AM on the March DST date) does not exist in local time,",
                           "so it has no weather row; the source data still holds a few trips stamped inside it (4 in",
                           "the Nov 2025 to Oct 2026 data), which are kept.", ""]
+    ydesc = yaml_descriptions()
     current = None
     for schema, table, col, typ in cols:
         if schema not in DOCUMENTED:
             continue
         if (schema, table) != current:
             current = (schema, table)
-            lines += ["", f"## {schema}.{table}", "", TABLE_NOTES.get(table, ""), "",
+            lines += ["", f"## {schema}.{table}", "", TABLE_NOTES.get(table, ydesc.get((table, None), "")), "",
                       "| Column | Type | Description |", "|---|---|---|"]
-        desc = D.get(col, "")
+        desc = ydesc.get((table, col)) or D.get(col, "")
         if not desc:
             missing.append(f"{schema}.{table}.{col}")
         lines.append(f"| `{col}` | {typ.lower()} | {desc} |")
