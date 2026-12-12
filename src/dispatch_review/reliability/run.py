@@ -147,6 +147,8 @@ def main(argv=None) -> int:
 
     # independent SQL cross-check of every zone-week split
     xcheck = check.compare(cand, check.sql_decomposition(src, con))
+    if xcheck["rows_unexplained"] or max(xcheck[f"max_abs_diff_{k}"] for k in ("raw_change", "mix", "within")) > 1e-9:
+        raise RuntimeError(f"pandas and SQL decompositions disagree: {xcheck}")
 
     # city: weekly split, groupings, daily 8 AM context
     from .weekly import weeks as _weeks

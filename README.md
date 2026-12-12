@@ -1,14 +1,101 @@
 # The 8 AM Dispatch Review
 
-**Every morning, which five pickup-delay problems should an operations manager investigate first, why did they happen, and what should the team do about them?**
+**Decision: hold.** On a year of NYC ride-hail trips, a mix-adjusted ranking of where to send five
+weekly investigations did not beat a simple rule. Keep the simple rule (last week's extra late
+rides, picked before the holdout was scored) and use the mix split to check each pick.
 
-This project answers that question with NYC Taxi & Limousine Commission (TLC) High Volume For-Hire Vehicle (HVFHV) trip records: every Uber and Lyft trip in New York City, with request, driver-arrival and pickup timestamps. It turns about 21 million trips a month into a short, ranked, explained list for one person to act on before the morning stand-up.
+The question it answers: at 8 AM Monday, did the share of completed rides picked up more than
+10 minutes after the request rise because comparable places and hours got worse, or because the
+ride mix changed? And with only five investigations a week, where should they go? The 10 minute
+line and the five-review limit are assumptions for this project, not any company's policy.
 
-It is built like a small internal analytics product: a tested dbt pipeline on DuckDB, an explainable priority score, a chronological model comparison that reports its misses, a Streamlit app, a Power BI-ready star schema, and an AI analytics agent that only answers from validated SQL and checks its own numbers before showing them.
+![Share of the best possible next-week extra late rides captured on the locked holdout](docs/figures/replay_holdout.png)
 
-> **Status.** The results in [reports/results.md](reports/results.md) are computed from real data: twelve months of TLC HVFHV trips, November 2025 to October 2026, 254.8 million trips. The download and aggregation run in this repository's own GitHub Actions workflow (the build sandbox could not reach the TLC download host) and commit only aggregates to the `data-snapshot` branch. CI runs the same pipeline on a synthetic fixture.
+*Chart drawn from the results. App screenshots are not included: the build environment has no browser.*
 
-## What the year of data shows
+- **Result.** On the 12 locked holdout weeks the mix-adjusted ranking captured 0.91x what the
+  strongest simple ranking captured (paired 90% interval 0.69x to 1.14x). Even perfect
+  hindsight was only 1.47x the simple ranking, so the 5x stretch target was not reachable on this data.
+- **Limitation.** Trip records cover completed trips only: no cancellations, driver supply or
+  causes. The replay measures where extra late rides showed up next week, not what an
+  investigation would have fixed.
+
+## Try it
+
+Offline, from a clean clone, no network (synthetic sample, about a minute):
+
+```bash
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt -e .
+python -m dispatch_review.cli demo --serve
+```
+
+```powershell
+python -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements-dev.txt -e .
+python -m dispatch_review.cli demo --serve
+```
+
+Real data end to end (network to the TLC host, about 6 GB of free disk per month; the published
+results were built this way in GitHub Actions):
+
+```bash
+python -m dispatch_review.cli full
+```
+
+The same command works in PowerShell. Paths with spaces work in both (tested). To open the app
+on the published real-data results without downloading anything:
+`streamlit run app/streamlit_app.py` (it reads `reports/results/reliability`).
+
+## Status
+
+| Part | State | Evidence |
+|---|---|---|
+| Real data | 12 months, Nov 2025 to Oct 2026, 254,812,640 records, 251,609,908 included | [source ledger](docs/source_ledger.md), [report](reports/reliability.md) |
+| Metric contract | Late = more than 600 s; 600 s is on time; one reason per excluded record | [metric contract](docs/metric_contract.md) |
+| Mix split | Exact two-factor split; SQL and Python agree to 5.6e-17 | `tests/test_decomposition.py` |
+| Challenge this alert | 1,831 alerts searched; 2 reversed, 24 shrank by half or more (exploratory) | [report](reports/reliability.md) |
+| Weekly replay | 42 decision weeks, 12 locked; ceiling first | [report](reports/reliability.md) |
+| App | Monday, challenge, replay with reveal, data trust, what-if, assistant review, brief | `tests/test_reliability_app.py` |
+| Assistant | 53 versioned evals pass; 5 of 5 planted wrong numbers blocked | `evals/assistant_v1.json` |
+| Fault fixtures | 10 planted data faults caught | [fault fixtures](docs/fault_fixtures.md) |
+| Power BI | CSV kit, relationships, DAX; no .pbix | [kit](docs/powerbi-late-pickups.md) |
+| Screenshots, print test of the brief | Not done: no browser in the build environment | |
+| Claude-backed assistant | Tested with stub clients only; not scored with a real key | `tests/test_assistant.py` |
+
+## How it works
+
+1. **Cohort.** Every completed trip is assigned to its pickup hour and zone. Each record gets one
+   primary reason in a fixed order (duplicate, missing pickup, missing request, unknown zone,
+   ambiguous clock-change hour, pickup before request, included), so the waterfall adds up.
+2. **Split.** Each zone-week is compared with its 8 prior weeks, cell by cell (time band x
+   provider). The change in late share splits exactly into ride mix, like-for-like change, and a
+   residual for cells with no baseline. A coarser grouping and a baseline-weighted version are
+   reported beside it.
+3. **Challenge this alert.** With rules fixed in advance, every rise of 2+ points is tested: does it
+   survive, shrink by half, or reverse once the mix is held constant? The number searched is shown.
+4. **Replay.** Every past Monday, each method picks five zones using only data available then. The
+   outcome is next week's extra late rides against rates frozen at decision time. Baselines:
+   highest volume, highest late share, largest raw jump, last week's excess, a seeded random five,
+   and the best of these frozen on development weeks. The final 12 weeks are a locked holdout.
+5. **Decision.** A ranking replaces the simple rule only if the paired 90% interval of its weekly
+   gain is above zero.
+
+## Documentation
+
+- [Late-pickup report](reports/reliability.md) and [one-page ops brief](reports/ops-brief.html)
+- [Metric contract](docs/metric_contract.md), [requirements and traceability](docs/requirements.md), [claims ledger](docs/claims.md)
+- [Source ledger](docs/source_ledger.md), [sources and terms](docs/sources.md), [fault fixtures](docs/fault_fixtures.md)
+- [Three review passes](docs/reviews.md), [decisions](docs/decisions.md), [engineering log](docs/engineering-log.md)
+- [Power BI kit](docs/powerbi-late-pickups.md), [walkthrough script](docs/walkthrough.md), [sample issue](docs/sample_issue.md)
+
+---
+
+## Earlier version: the daily wait review
+
+The project started as a daily review of mean waits by zone and daypart. Its pipeline, pages and
+evaluation still run and are kept below for reference; the late-pickup analysis above replaces
+it as the main question.
+
+### What the year of data shows
 
 - **Waits got longer.** The citywide mean wait rose from 4.66 minutes in November 2025 to 5.60 in October 2026, and the share of trips waiting more than 10 minutes from 5.9% to 10.7%. Almost all of the rise is slower service, not a different mix of trips: the mix effect never exceeds 0.03 minutes in any month.
 - **Where:** outer-borough edges wait longest (Breezy Point 10.99 min, City Island 9.81, the Rockaways 7.7 to 8.3) and Manhattan least (4.82 min). Wheelchair-accessible requests wait 8.28 minutes against 5.36 for the rest.
@@ -23,7 +110,7 @@ Every figure above is generated in [reports/results.md](reports/results.md); the
 
 ---
 
-## What the manager gets
+### What the manager gets
 
 | Question | Where it is answered |
 |---|---|
@@ -34,7 +121,7 @@ Every figure above is generated in [reports/results.md](reports/results.md); the
 | What happens if we fix it? | Scenario analysis: rider-minutes recovered if a flagged cell returned to its expected wait |
 | Can I just ask? | *Ask the data* page and `python -m dispatch_review.agent "..."` |
 
-## Architecture
+### Architecture
 
 ```mermaid
 flowchart LR
@@ -67,7 +154,7 @@ flowchart LR
 
 Raw trip files (about 0.5 GB per month) are never committed. The refresh workflow downloads them, aggregates each month incrementally to zone-hour level (with a wait histogram, 1-minute bins up to 20 minutes, so percentiles can be recomputed at any roll-up), runs every dbt test, and commits only the aggregates to the `data-snapshot` branch. Local work, CI and the app all build from that snapshot.
 
-## Quickstart
+### Quickstart (earlier version)
 
 Requires Python 3.11+ (CI uses 3.12).
 
@@ -113,13 +200,13 @@ python -m dispatch_review.agent "..." --provider claude
 
 Both providers share the same tools, the same SQL guard and the same answer verifier. The evaluation numbers in this repository are for the offline provider; the Claude path has unit tests with a stubbed client but has not been scored on the 58-case suite.
 
-## The app
+### The app
 
 Eight pages: **Overview**, **Priority list**, **Root cause**, **Geography**, **Trends**, **Ask the data**, **Daily briefing**, **Methods and evaluation**. Every page has a smoke test (`tests/test_app.py`) that renders it against the fixture warehouse.
 
 App screenshots are not included yet: the build environment has no browser to capture them. To see the app on the real data, build from the snapshot and run `streamlit run app/streamlit_app.py` (Quickstart).
 
-## How a problem is found and ranked
+### How a problem is found and ranked
 
 1. **Unit:** one taxi zone, one daypart (overnight, AM peak, midday, PM peak, evening), one service day.
 2. **Wait:** request to pickup, in minutes. Trips with missing or impossible timestamps, or a gap over 45 minutes (likely scheduled), are excluded and counted.
@@ -131,7 +218,7 @@ App screenshots are not included yet: the build environment has no browser to ca
 
 Full detail: [docs/methodology.md](docs/methodology.md).
 
-## Evaluation, and the 5x target
+### Evaluation, and the 5x target
 
 The prioritization is tested by **planting** delay problems of known size into held-out weeks of real data and measuring how many the method finds, how many false alarms it adds, and how close its ranking is to the truth. It is compared against a naive "highest average wait" list, a seasonal baseline, robust z-score, isolation forest, and gradient-boosted expected-wait models, all with chronological train, validation and test windows (8 weeks each) and nothing tuned on the test window.
 
@@ -152,7 +239,7 @@ The stretch target was a 5x improvement over a meaningful baseline. The report c
 
 The noise floor puts the largest possible improvement in expected-wait error at about 5.6x, so 5x was possible in principle; LightGBM closed about a fifth of that gap (22%). The production score is not the best ranker on either recall or rider-minutes. It is kept as the default because every part of it can be read in SQL and on the page, and its decoy rate stayed low (0.5%); the comparison is reported rather than hidden.
 
-## Data quality and failure handling
+### Data quality and failure handling
 
 | Risk | Handling | Test |
 |---|---|---|
@@ -166,7 +253,7 @@ The noise floor puts the largest possible improvement in expected-wait error at 
 
 Real mistakes found while building, with the fix and the lesson, are in [docs/engineering-log.md](docs/engineering-log.md).
 
-## Repository layout
+### Repository layout
 
 ```
 config/        settings, schema contract, source registry
@@ -185,7 +272,7 @@ docs/          methodology, sources, data dictionary, Power BI model, decisions,
 .github/       ci.yml (lint + tests), data-refresh.yml (real data -> snapshot)
 ```
 
-## Documentation
+### Documentation
 
 - [Methodology](docs/methodology.md): definitions, mix adjustment, flag rule, score, models, validation, limitations
 - [Sources and licences](docs/sources.md): every dataset with its URL, terms and how it is fetched
@@ -194,7 +281,7 @@ docs/          methodology, sources, data dictionary, Power BI model, decisions,
 - [Decisions](docs/decisions.md): the architectural choices and what was rejected
 - [Engineering log](docs/engineering-log.md): real failures, diagnoses and fixes
 
-## Limitations
+### Limitations
 
 - **Wait is request to pickup.** TLC's data dictionary describes `on_scene_datetime` (driver arrival) for wheelchair-accessible trips, but in this period it is present for over 99% of trips from both companies, so the dispatch vs boarding split is available almost everywhere. Because driver arrival is about four-fifths of every wait, "slow dispatch" ends up as the label for a slower driver arrival that the supply, demand and weather signals do not explain: 42% of flags carry it.
 - **No supply data.** Driver counts and app-side dispatch decisions are not public. Drop-offs in the zone in the previous hour stand in for available drivers, so a "supply shortfall" is a lead to check, not a measurement. The proxy is weak: mean wait falls from 6.06 to 5.15 minutes across the lower half of supply ratios and stays between 5.15 and 5.33 above it.

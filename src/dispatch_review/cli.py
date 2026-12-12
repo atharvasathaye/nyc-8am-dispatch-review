@@ -8,6 +8,7 @@ with paths that contain spaces (every path goes through pathlib and argument lis
     python -m dispatch_review.cli build       # dbt build (add --snapshot to build from the committed aggregates)
     python -m dispatch_review.cli replay      # late-pickup analysis and the weekly replay
     python -m dispatch_review.cli report      # reports/reliability.md and the one-page ops brief
+    python -m dispatch_review.cli full        # real data end to end: refresh -> analysis -> report (network)
     python -m dispatch_review.cli test        # the test suite
     python -m dispatch_review.cli rerun --month 2026-03   # reprocess one month and compare its aggregates
 """
@@ -125,6 +126,20 @@ def cmd_build(a) -> int:
     return pipeline.main(["build"] + (["--snapshot"] if a.snapshot else []))
 
 
+def cmd_full(a) -> int:
+    """Download, validate and aggregate the real months, then run the analysis and the report.
+    Needs network access to the TLC host and about 6 GB of free disk per month processed."""
+    from . import pipeline
+
+    rc = pipeline.main(["refresh"] + (["--months", *a.months] if a.months else []))
+    if rc not in (0,):
+        print(f"refresh exited {rc}; stopping before the analysis")
+        return rc
+    if cmd_replay(argparse.Namespace(snapshot=None, out=None)) != 0:
+        return 1
+    return cmd_report(argparse.Namespace(results=None, out=None))
+
+
 def cmd_test(a) -> int:
     return subprocess.call([sys.executable, "-m", "pytest", "-q", *a.pytest_args], cwd=ROOT)
 
@@ -157,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("report", help="markdown report and ops brief")
     s.add_argument("--results")
     s.add_argument("--out")
+    s = sub.add_parser("full", help="real data end to end (network)")
+    s.add_argument("--months", nargs="*")
     s = sub.add_parser("test", help="run the tests")
     s.add_argument("pytest_args", nargs="*")
     s = sub.add_parser("rerun", help="reprocess one month and compare its aggregates")
