@@ -477,13 +477,21 @@ def sidebar() -> bool:
 
 def main():
     st.set_page_config(page_title="8 AM Dispatch Review", layout="wide")
-    if not sidebar():
-        return
-    pages = [st.Page(fn, title=title, url_path=key, default=(key == "overview")) for key, (title, fn) in PAGES.items()]
-    st.navigation(pages).run()
+    import reliability_pages as rp
+
+    sections = {"Late pickups": [st.Page(fn, title=title, url_path=key, default=(key == "monday"))
+                                 for key, (title, fn) in rp.PAGES.items()]}
+    if connection() is not None and sidebar():
+        sections["Daily wait review (earlier version)"] = [st.Page(fn, title=title, url_path=key)
+                                                           for key, (title, fn) in PAGES.items()]
+    st.navigation(sections).run()
 
 
 def render(key: str):
     """Render one page without navigation (used by the tests)."""
-    if sidebar():
+    import reliability_pages as rp
+
+    if key in rp.PAGES:
+        rp.PAGES[key][1]()
+    elif sidebar():
         PAGES[key][1]()

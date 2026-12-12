@@ -38,7 +38,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check out the previous snapshot (if any)
-        if: ${{ !inputs.full_rebuild }}
         run: |
           if git ls-remote --exit-code --heads origin data-snapshot >/dev/null; then
             git fetch --depth 1 origin data-snapshot
@@ -47,9 +46,11 @@ jobs:
             mkdir -p snapshot
           fi
 
-      - name: Prepare empty snapshot folder
+      # A full rebuild still commits on top of the branch (a normal push, no history rewrite),
+      # but starts from an empty folder so nothing from the previous snapshot is reused.
+      - name: Empty the snapshot folder for a full rebuild
         if: ${{ inputs.full_rebuild }}
-        run: mkdir -p snapshot
+        run: find snapshot -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 
       - uses: actions/setup-python@v5
         with:

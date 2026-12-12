@@ -100,7 +100,7 @@ def page_monday():
     days = load("city_days")
     cand = load("weekly_candidates")
     picks = load("replay_picks")
-    sundays = days[days["day"].dt.dayofweek == 6].sort_values("day")
+    sundays = days[days["day"].dt.day_of_week == 6].sort_values("day")
     choice = st.selectbox("Monday morning", [d + pd.Timedelta(days=1) for d in sundays["day"]][::-1],
                           format_func=lambda d: f"{d:%A %d %B %Y}")
     y = sundays[sundays["day"] == choice - pd.Timedelta(days=1)].iloc[0]
@@ -272,7 +272,7 @@ def page_replay():
     p = picks[(picks["week"] == week) & (picks["method"] == method) & (picks["k"] == C.REVIEWS_PER_WEEK)]
     key = f"reveal-{method}-{week}"
     st.dataframe(p[["rank", "zone", "borough"]], hide_index=True, width="stretch")
-    if st.button("Reveal next week", key=key):
+    if st.button("Reveal next week", key="btn-" + key):
         st.session_state[key] = True
     if st.session_state.get(key):
         st.dataframe(p[["rank", "zone", "next_excess", "material"]].rename(
@@ -346,7 +346,7 @@ def page_brief():
     html = render_brief(R, load("weekly_candidates"), load("replay_picks"))
     st.title("Operations brief")
     st.download_button("Download the one-page brief (HTML)", html, file_name="ops-brief.html", mime="text/html")
-    st.components.v1.html(html, height=1100, scrolling=True)
+    st.iframe(html, height=1100)
 
 
 PAGES = {

@@ -63,3 +63,32 @@ def con(built_fixture):
     c = duckdb.connect(str(built_fixture["warehouse"]), read_only=True)
     yield c
     c.close()
+
+
+@pytest.fixture(scope="session")
+def reliability_fixture(tmp_path_factory):
+    """Eight synthetic months (long enough for the 8-week baselines, the replay and the 12-week
+    holdout), aggregated by the real pipeline and analysed by the real reliability run."""
+    from dispatch_review import pipeline
+    from dispatch_review.reliability import run as rrun
+
+    data_dir = tmp_path_factory.mktemp("reliability")
+    months = ("2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06")
+    info = make_synthetic.build(data_dir, months=months, per_day=500)
+    saved = {k: os.environ.get(k) for k in ENV_KEYS}
+    point_env_at(data_dir)
+    try:
+        pipeline.dbt("seed")
+        for m in pipeline.months_to_process(list(info["counts"])):
+            pipeline.process_month(m)
+        pipeline.build(from_snapshot=False)
+        pipeline.export_snapshot()
+        out = data_dir / "reliability"
+        assert rrun.main(["--snapshot", str(data_dir / "snapshot"), "--out", str(out)]) == 0
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    yield {"data_dir": data_dir, "snapshot": data_dir / "snapshot", "out": out, "info": info}

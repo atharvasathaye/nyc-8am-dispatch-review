@@ -61,7 +61,7 @@ def sensitivity(src: str, con) -> list[dict]:
     for r in rows:
         c = r.pop("_cand").set_index(["week", "zone"])
         r.pop("_cells")
-        j = base[["within"]].join(c[["within"]], rsuffix="_v", how="inner").dropna()
+        j = base[["within"]].merge(c[["within"]].rename(columns={"within": "within_v"}), left_index=True, right_index=True).dropna()
         r["within_corr_with_primary"] = float(j["within"].corr(j["within_v"])) if len(j) > 2 else None
         r["top5_overlap_with_primary"] = _overlap(base_top, _top5_by_excess(c.reset_index()))
     return rows
@@ -160,7 +160,7 @@ def main(argv=None) -> int:
                            "within_borough_grouping": g.iloc[1]["within"], "within_band_grouping": g.iloc[2]["within"]})
     days = challenge.city_days(day)
     days.to_parquet(out / "city_days.parquet", index=False)
-    last_sunday = days[pd.to_datetime(days["day"]).dt.dayofweek == 6].sort_values("day").iloc[-1].to_dict()
+    last_sunday = days[pd.to_datetime(days["day"]).dt.day_of_week == 6].sort_values("day").iloc[-1].to_dict()
 
     search_z = challenge.search_zone_weeks(cand)
     search_d = challenge.search_city_days(days)
