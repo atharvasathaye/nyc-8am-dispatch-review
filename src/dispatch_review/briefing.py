@@ -23,6 +23,7 @@ from .agent.planner import _dp, _fmt, _pct, _problem_line
 from .agent.tools import Toolbox
 from .agent.verify import verify
 
+TOP_N = 5
 REPEAT_DAYS = 7
 REPEAT_MIN = 3
 
@@ -32,7 +33,7 @@ def build(date: str | None = None, warehouse: str | None = None) -> dict:
     tb = Toolbox(sqlguard.agent_connection(path))
     cov = tb.data_coverage().rows[0]
     d = dt.date.fromisoformat(date) if date else cov["last_review_date"]
-    top = tb.top_priorities(d.isoformat(), 5)
+    top = tb.top_priorities(d.isoformat(), TOP_N)
     city = tb.city_summary(d.isoformat(), d.isoformat())
     allrow = next((r for r in city.rows if r["daypart"] == "all"), None)
     base = tb.run_sql(f"""
@@ -81,7 +82,10 @@ def build(date: str | None = None, warehouse: str | None = None) -> dict:
             lines.append(_problem_line(r["priority_rank"], r)
                          + f" Flagged on {r['flagged_days_in_window']} of the last {REPEAT_DAYS} days.")
         if n > len(top.rows):
-            lines.append(f"\n{n - len(top.rows)} more flagged problems are in the dashboard's priority table.")
+            more = n - len(top.rows)
+            # derived from two logged values; recorded so the evidence check can see it
+            tb._record("derived", {"n_flagged": n, "n_listed": len(top.rows)}, [{"n_more_flagged": more}])
+            lines.append(f"\n{more} more flagged problems are in the dashboard's priority table.")
     else:
         lines += ["## Investigate first", "", "Nothing passed the flag thresholds for this date."]
     lines.append("")

@@ -205,3 +205,18 @@ def test_briefing_on_latest_date_runs(built_fixture):
     b = briefing.build(None, built_fixture["warehouse"])
     assert b["verified"], b["problems"]
     assert b["markdown"].startswith("# 8 AM Dispatch Review")
+
+
+def test_briefing_with_more_flags_than_listed_is_verified(built_fixture, monkeypatch):
+    """The 'N more flagged problems' line is derived (flagged - listed). Found on real data, where a
+    date had 453 flags; the fixture never has more than five, so the list is shortened to one."""
+    from dispatch_review import briefing
+
+    con = sqlguard.agent_connection(str(built_fixture["warehouse"]))
+    d, n = con.execute("""select review_for_date, count(*) as n from reporting.rpt_daily_priorities
+                          group by 1 order by n desc, 1 limit 1""").fetchone()
+    assert n >= 2, "fixture needs a date with at least two flags"
+    monkeypatch.setattr(briefing, "TOP_N", 1)
+    b = briefing.build(str(d), built_fixture["warehouse"])
+    assert b["verified"], b["problems"]
+    assert f"{n - 1} more flagged problems" in b["markdown"]

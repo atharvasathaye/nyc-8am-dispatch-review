@@ -17,7 +17,9 @@ It is built like a small internal analytics product: a tested dbt pipeline on Du
 - **The driver-arrival leg dominates.** Driver-arrival times are present for 99.4% of Uber and 99.7% of Lyft trips. Uber riders spend 4.52 of their 5.46 minutes waiting for the driver to arrive (Lyft 4.20 of 5.13), and under a minute boarding.
 - **Data quality:** 1.2% of Uber rows and 1.5% of Lyft rows have a pickup time before the request time; they are excluded from waits and counted. Duplicates and missing driver-arrival times are below 0.01%.
 
-Every figure above is generated in [reports/results.md](reports/results.md).
+![Citywide mean wait by month](docs/figures/monthly_wait.png)
+
+Every figure above is generated in [reports/results.md](reports/results.md); the charts are drawn from the same saved results by `scripts/figures.py`.
 
 ---
 
@@ -86,6 +88,7 @@ python -m dispatch_review.analytics.explore
 python -m dispatch_review.analytics.experiments          # 5 seeds, 1000 bootstrap resamples
 python -m dispatch_review.agent.evals --out reports/results/agent_eval.json
 python -m dispatch_review.report                         # writes reports/results.md
+python scripts/figures.py                                # README charts from the same results
 
 # 4. Use it
 streamlit run app/streamlit_app.py
@@ -111,7 +114,7 @@ Both providers share the same tools, the same SQL guard and the same answer veri
 
 Eight pages: **Overview**, **Priority list**, **Root cause**, **Geography**, **Trends**, **Ask the data**, **Daily briefing**, **Methods and evaluation**. Every page has a smoke test (`tests/test_app.py`) that renders it against the fixture warehouse.
 
-Screenshots will be added after the first real-data build, so they show real numbers.
+App screenshots are not included yet: the build environment has no browser to capture them. To see the app on the real data, build from the snapshot and run `streamlit run app/streamlit_app.py` (Quickstart).
 
 ## How a problem is found and ranked
 
@@ -139,6 +142,10 @@ The stretch target was a 5x improvement over a meaningful baseline. The report c
 | Planted decoys in the top five | 0.2% | 0.5% | 0.0% (LightGBM residual z) |
 | Excess rider-minutes a day covered by the top five | 10,077 (highest wait) | 21,947 (2.2x) | 29,766 (raw excess rider-minutes) |
 | Expected-wait error, mean absolute (min) | 0.572 (4-week baseline) | 0.570 | 0.456 (LightGBM, 1.25x) |
+
+![Planted problems found in the daily top five](docs/figures/detection_recall.png)
+
+![Excess rider-minutes covered by each list](docs/figures/rider_minutes.png)
 
 The noise floor puts the largest possible improvement in expected-wait error at about 5.6x, so 5x was possible in principle; LightGBM closed a quarter of that gap. The production score is not the best ranker on either recall or rider-minutes. It is kept as the default because every part of it can be read in SQL and on the page, and its decoy rate stayed low (0.5%); the comparison is reported rather than hidden.
 
