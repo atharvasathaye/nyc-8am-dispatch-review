@@ -31,6 +31,7 @@ def components(con, start=None, end=None) -> pd.DataFrame:
                (coalesce(f.n_negative_wait, 0) + coalesce(f.n_over_max_wait, 0)
                 + coalesce(f.n_dst_ambiguous, 0))::double as n_excluded_wait
         from marts.fct_zone_hour f join marts.dim_hour h using (hour_of_day) {w}
+        order by 1, 2, 4, 5, 6  -- fixed row order: seeded sampling must not depend on scan order
     """).df()
     df["request_date"] = pd.to_datetime(df["request_date"])
     return df
@@ -46,6 +47,7 @@ def cell_context(con) -> pd.DataFrame:
                f.dispatch_mean_min, f.boarding_mean_min, f.n_on_scene,
                z.zone_name, z.borough, z.is_airport, z.is_unknown
         from marts.fct_zone_daypart_daily f join marts.dim_zone z using (location_id)
+        order by 1, 2, 3
     """).df()
     df["request_date"] = pd.to_datetime(df["request_date"])
     return df

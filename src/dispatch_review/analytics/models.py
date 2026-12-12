@@ -75,7 +75,7 @@ def fit_lightgbm(train: pd.DataFrame, val: pd.DataFrame, seed: int = 0):
     xv, yv, wv = _xy(val)
     model = lgb.LGBMRegressor(n_estimators=2000, learning_rate=0.03, num_leaves=31, min_child_samples=40,
                               subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,
-                              random_state=seed, verbose=-1)
+                              random_state=seed, deterministic=True, force_row_wise=True, verbose=-1)
     model.fit(xt, yt, sample_weight=wt, eval_X=(xv,), eval_y=(yv,), eval_sample_weight=[wv], eval_metric="l1",
               callbacks=[lgb.early_stopping(100, verbose=False)])
     return model

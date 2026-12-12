@@ -96,10 +96,10 @@ def run(out: Path) -> dict:
     r["wav"] = _q(con, """
         select is_wav_request, sum(n_requests) as requests, sum(sum_wait_s) / sum(n_valid_wait) / 60 as mean_wait_min,
                sum(n_long_wait) / sum(n_valid_wait) as long_wait_share
-        from marts.fct_zone_hour group by 1""")
+        from marts.fct_zone_hour group by 1 order by 1""")
     r["airport"] = _q(con, """
         select z.is_airport, sum(n_requests) as requests, sum(sum_wait_s) / sum(n_valid_wait) / 60 as mean_wait_min
-        from marts.fct_zone_hour f join marts.dim_zone z using (location_id) group by 1""")
+        from marts.fct_zone_hour f join marts.dim_zone z using (location_id) group by 1 order by 1""")
     # weather: compare wet and dry hours within the same zone x hour-of-day x weekday cell
     r["weather_matched"] = _q(con, """
         with h as (
@@ -124,7 +124,7 @@ def run(out: Path) -> dict:
     r["holiday"] = _q(con, """
         select d.day_type, count(distinct f.request_date) as days, sum(n_requests) / count(distinct f.request_date) as requests_per_day,
                sum(sum_wait_s) / sum(n_valid_wait) / 60 as mean_wait_min
-        from marts.fct_zone_hour f join marts.dim_date d on d.date_day = f.request_date group by 1""")
+        from marts.fct_zone_hour f join marts.dim_date d on d.date_day = f.request_date group by 1 order by 1""")
     r["supply_vs_wait"] = _q(con, """
         select ntile_band, avg(supply_ratio) as supply_ratio, sum(n_valid_wait * wait_mean_min) / sum(n_valid_wait) as mean_wait_min,
                count(*) as cells

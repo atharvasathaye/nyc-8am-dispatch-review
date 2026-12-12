@@ -35,7 +35,7 @@ def choose(cells: pd.DataFrame, dates, rng: np.random.Generator, n_pos: int = 2,
            factor: float = 3.0) -> Plan:
     pool = cells[cells["eligible"] & cells["request_date"].isin(dates)]
     pos, dec = [], []
-    for _, day in pool.groupby("request_date"):
+    for _, day in pool.sort_values(CELL).groupby("request_date"):
         if len(day) < n_pos + n_decoy:
             continue
         idx = rng.choice(len(day), size=n_pos + n_decoy, replace=False)
