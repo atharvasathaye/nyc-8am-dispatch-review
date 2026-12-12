@@ -240,10 +240,10 @@ not:
   to z = 5; on the validation window, after the June peak, the city got faster against its
   baseline and the mirror estimate passes 100%, so it is not a usable null there. The top
   five is decided by the ranking, which the planted-case evaluation scores directly.
-- **The production score is not the best ranker.** On the test window it found 33.6% of
-  planted problems against 16.4% for the highest-wait list, and covered 2.2x its excess
-  rider-minutes. A LightGBM residual z-score found 55.7% with no decoys, and ranking by raw
+- **The production score is not the best ranker.** On the test window it found 36.4% of
+  planted problems against 19.5% for the highest-wait list, and covered 2.2x its excess
+  rider-minutes. A LightGBM residual z-score found 54.5% with 0.2% decoys, and ranking by raw
   excess rider-minutes covered the most delay. The production score stays the default because
   it is explainable in SQL; the alternatives are reported next to it.
-- **The 5x target was not met.** The best expected-wait model is 1.25x better than the
+- **The 5x target was not met.** The best expected-wait model is 1.22x better than the
   baseline, against a noise-floor ceiling of about 5.6x.

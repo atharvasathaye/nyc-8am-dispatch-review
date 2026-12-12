@@ -98,6 +98,8 @@ python -m dispatch_review.agent "Why was the AM peak slow in Astoria yesterday?"
 python -m dispatch_review.powerbi --out exports/powerbi
 ```
 
+**Reproducibility check (2026-12-12).** A fresh clone on Python 3.12, following the steps above exactly, rebuilt the warehouse from the snapshot (77 dbt checks passed, 2 warnings, 0 errors), passed the test suite and regenerated `reports/results.md` line for line, apart from the runtime. The JSON outputs differ only in the last digits of a few averages, from the order in which DuckDB adds numbers in parallel. The first attempt did not match; engineering log entries 21 and 22 say why and what changed.
+
 To download and build from the raw files yourself (needs network access to the TLC host and about 6 GB of disk per month processed): `python -m dispatch_review.pipeline refresh --months 2026-03 2026-04`.
 
 ### Optional: the Claude-backed agent
@@ -139,16 +141,16 @@ The stretch target was a 5x improvement over a meaningful baseline. The report c
 
 | Measure | Naive or baseline | Production | Best found |
 |---|---|---|---|
-| Planted problems in the top five (recall@5) | 16.4% (highest wait) | 33.6% | 55.7% (LightGBM residual z) |
-| Planted decoys in the top five | 0.2% | 0.5% | 0.0% (LightGBM residual z) |
+| Planted problems in the top five (recall@5) | 19.5% (highest wait) | 36.4% | 54.5% (LightGBM residual z) |
+| Planted decoys in the top five | 0.7% | 0.5% | 0.2% (LightGBM residual z) |
 | Excess rider-minutes a day covered by the top five | 10,077 (highest wait) | 21,947 (2.2x) | 29,766 (raw excess rider-minutes) |
-| Expected-wait error, mean absolute (min) | 0.572 (4-week baseline) | 0.570 | 0.456 (LightGBM, 1.25x) |
+| Expected-wait error, mean absolute (min) | 0.572 (4-week baseline) | 0.570 | 0.467 (LightGBM, 1.22x) |
 
 ![Planted problems found in the daily top five](docs/figures/detection_recall.png)
 
 ![Excess rider-minutes covered by each list](docs/figures/rider_minutes.png)
 
-The noise floor puts the largest possible improvement in expected-wait error at about 5.6x, so 5x was possible in principle; LightGBM closed a quarter of that gap. The production score is not the best ranker on either recall or rider-minutes. It is kept as the default because every part of it can be read in SQL and on the page, and its decoy rate stayed low (0.5%); the comparison is reported rather than hidden.
+The noise floor puts the largest possible improvement in expected-wait error at about 5.6x, so 5x was possible in principle; LightGBM closed about a fifth of that gap (22%). The production score is not the best ranker on either recall or rider-minutes. It is kept as the default because every part of it can be read in SQL and on the page, and its decoy rate stayed low (0.5%); the comparison is reported rather than hidden.
 
 ## Data quality and failure handling
 

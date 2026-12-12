@@ -1529,16 +1529,16 @@
   ],
   "holiday": [
     {
-      "day_type": "weekend_or_holiday",
-      "days": 118,
-      "requests_per_day": 738346.2203,
-      "mean_wait_min": 5.5549
-    },
-    {
       "day_type": "weekday",
       "days": 247,
       "requests_per_day": 678874.2105,
       "mean_wait_min": 5.2673
+    },
+    {
+      "day_type": "weekend_or_holiday",
+      "days": 118,
+      "requests_per_day": 738346.2203,
+      "mean_wait_min": 5.5549
     }
   ],
   "supply_vs_wait": [
@@ -1587,7 +1587,7 @@
     {
       "ntile_band": 8,
       "supply_ratio": 1.1973,
-      "mean_wait_min": 5.2478,
+      "mean_wait_min": 5.248,
       "cells": 43655
     },
     {
@@ -1599,7 +1599,7 @@
     {
       "ntile_band": 10,
       "supply_ratio": 1.8843,
-      "mean_wait_min": 5.3026,
+      "mean_wait_min": 5.3025,
       "cells": 43655
     }
   ],
@@ -1819,24 +1819,24 @@
     },
     {
       "period": "2025-12-01",
-      "mean_wait_min": 5.230852402762955,
-      "change_vs_first_min": 0.5705023507923528,
+      "mean_wait_min": 5.230852402762954,
+      "change_vs_first_min": 0.5705023507923519,
       "mix_effect_min": -0.009869751321116664,
       "performance_effect_min": 0.5803721021134688,
       "valid_waits": 21814234.0
     },
     {
       "period": "2026-01-01",
-      "mean_wait_min": 5.190285849003026,
-      "change_vs_first_min": 0.5299357970324241,
+      "mean_wait_min": 5.190285849003027,
+      "change_vs_first_min": 0.529935797032425,
       "mix_effect_min": 0.002254617076493791,
       "performance_effect_min": 0.5276811799559302,
       "valid_waits": 20671858.0
     },
     {
       "period": "2026-02-01",
-      "mean_wait_min": 5.581212208063822,
-      "change_vs_first_min": 0.9208621560932198,
+      "mean_wait_min": 5.581212208063823,
+      "change_vs_first_min": 0.9208621560932206,
       "mix_effect_min": -0.020164058720887782,
       "performance_effect_min": 0.9410262148141079,
       "valid_waits": 19591040.0
@@ -1883,8 +1883,8 @@
     },
     {
       "period": "2026-08-01",
-      "mean_wait_min": 5.406111941254211,
-      "change_vs_first_min": 0.7457618892836084,
+      "mean_wait_min": 5.40611194125421,
+      "change_vs_first_min": 0.7457618892836075,
       "mix_effect_min": 0.029766288060634548,
       "performance_effect_min": 0.7159956012229733,
       "valid_waits": 20252867.0

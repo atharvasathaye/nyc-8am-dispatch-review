@@ -18,11 +18,11 @@ Dev synthetic warehouse (never report its numbers): `DR_WAREHOUSE=/home/user/dev
 - 5x target not met: production recall@5 33.6% vs 16.4% highest wait; rider-minutes 2.2x; best wait model 1.25x (ceiling ~5.6x).
 - Agent: 7 tools, SQL guard, verifier, offline planner, Claude manual loop (Claude path not scored).
 - Streamlit app (8 pages, smoke-tested), daily briefing, Power BI export + model doc with DAX, parity tests.
-- Docs: README with real findings, methodology section 13, data dictionary from the real warehouse, engineering log (21 entries).
+- Docs: README with real findings, methodology section 13, data dictionary from the real warehouse, engineering log (22 entries).
 - Presentation drafts filled from reports/results.md (see below).
 
 ## Counts that are true now
-82 pytest tests, 58 dbt tests, 21 dbt models, 58 agent eval cases, 21 engineering-log entries.
+82 pytest tests, 58 dbt tests, 21 dbt models, 58 agent eval cases, 22 engineering-log entries.
 
 ## Presentation drafts (private, outside the repo)
 - /mnt/project-files/dispatch-review-presentation/: case study, LinkedIn post, portfolio blurb, resume entry (LaTeX),
