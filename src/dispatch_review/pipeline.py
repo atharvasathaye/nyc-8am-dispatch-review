@@ -88,8 +88,9 @@ def fetch_reference(months: list[str]) -> None:
     first = date.fromisoformat(min(months) + "-01")
     last_month = date.fromisoformat(max(months) + "-01")
     last = (last_month.replace(day=28) + __import__("datetime").timedelta(days=4)).replace(day=1)
-    # weather one week either side so baselines and day-after briefings have coverage
-    w0, w1 = first.replace(day=1), min(last, date.today())
+    # weather from a week before the first month, so early requests have coverage
+    # (trips whose pickup falls in the first month can be requested the evening before it)
+    w0, w1 = first - __import__("datetime").timedelta(days=7), min(last, date.today())
     tlc.fetch_zones()
     weather.fetch_hourly(w0, w1)
     try:
@@ -186,7 +187,28 @@ def build(from_snapshot: bool) -> None:
     else:
         # heavy models were built month by month; only their tests run here
         dbt("build", "--exclude", *TRIP_LEVEL, *HEAVY_MODELS)
+        log_dq_profile()
         dbt("test", "--select", *HEAVY_MODELS)
+
+
+def log_dq_profile() -> None:
+    """Print the month x company data-quality shares into the run log, so a failing DQ test
+    can be diagnosed from the log alone (the warehouse itself stays on the runner)."""
+    con = duckdb.connect(_env()["DR_WAREHOUSE"], read_only=True)
+    try:
+        rows = con.sql("""
+            select source_month, license_num, n_rows,
+                   round(100.0 * n_negative_wait / n_rows, 3)  as pct_negative,
+                   round(100.0 * n_over_max_wait / n_rows, 3)  as pct_over_45m,
+                   round(100.0 * n_duplicate / n_rows, 3)      as pct_duplicate,
+                   round(100.0 * n_missing_on_scene / n_rows, 1) as pct_no_on_scene,
+                   round(100.0 * n_valid_wait / n_rows, 2)     as pct_valid
+            from intermediate.int_dq__monthly order by 1, 2""").fetchall()
+    finally:
+        con.close()
+    log.info("DQ profile: month | licence | rows | %neg | %>45m | %dup | %no_on_scene | %valid")
+    for r in rows:
+        log.info("DQ %s", " | ".join(str(x) for x in r))
 
 
 def export_snapshot(snapshot_dir: Path | None = None) -> Path:
