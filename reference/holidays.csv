@@ -1,0 +1,30 @@
+holiday_date,holiday_name,is_federal,source
+2025-01-01,New Year's Day,True,python-holidays 0.109
+2025-01-20,Martin Luther King Jr. Day,True,python-holidays 0.109
+2025-02-12,Lincoln's Birthday,False,python-holidays 0.109
+2025-02-15,Susan B. Anthony Day,False,python-holidays 0.109
+2025-02-17,Washington's Birthday,True,python-holidays 0.109
+2025-05-26,Memorial Day,True,python-holidays 0.109
+2025-06-19,Juneteenth National Independence Day,True,python-holidays 0.109
+2025-07-04,Independence Day,True,python-holidays 0.109
+2025-09-01,Labor Day,True,python-holidays 0.109
+2025-10-13,Columbus Day,True,python-holidays 0.109
+2025-11-04,Election Day,False,python-holidays 0.109
+2025-11-11,Veterans Day,True,python-holidays 0.109
+2025-11-27,Thanksgiving Day,True,python-holidays 0.109
+2025-12-25,Christmas Day,True,python-holidays 0.109
+2026-01-01,New Year's Day,True,python-holidays 0.109
+2026-01-19,Martin Luther King Jr. Day,True,python-holidays 0.109
+2026-02-12,Lincoln's Birthday,False,python-holidays 0.109
+2026-02-15,Susan B. Anthony Day,False,python-holidays 0.109
+2026-02-16,Washington's Birthday,True,python-holidays 0.109
+2026-05-25,Memorial Day,True,python-holidays 0.109
+2026-06-19,Juneteenth National Independence Day,True,python-holidays 0.109
+2026-07-03,Independence Day (observed),True,python-holidays 0.109
+2026-07-04,Independence Day,True,python-holidays 0.109
+2026-09-07,Labor Day,True,python-holidays 0.109
+2026-10-12,Columbus Day,True,python-holidays 0.109
+2026-11-03,Election Day,False,python-holidays 0.109
+2026-11-11,Veterans Day,True,python-holidays 0.109
+2026-11-26,Thanksgiving Day,True,python-holidays 0.109
+2026-12-25,Christmas Day,True,python-holidays 0.109

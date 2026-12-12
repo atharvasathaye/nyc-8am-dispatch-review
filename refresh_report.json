@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-12-12T01:29:46+00:00",
+  "months": {
+    "2025-11": {
+      "download": "ok",
+      "processed": true
+    },
+    "2025-12": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-01": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-02": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-03": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-04": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-05": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-06": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-07": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-08": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-09": {
+      "download": "ok",
+      "processed": true
+    },
+    "2026-10": {
+      "download": "ok",
+      "processed": true
+    }
+  },
+  "finished_at": "2026-12-12T01:43:29+00:00",
+  "failed": []
+}
