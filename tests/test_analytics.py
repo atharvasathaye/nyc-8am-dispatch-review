@@ -83,3 +83,10 @@ def test_experiments_run_end_to_end(built_fixture, tmp_path, monkeypatch):
     for m in r["injection"]["test"]:
         assert 0 <= m["problem_recall_at_5"] <= 1
     assert r["expected_wait_models"]["windows"]["test"]["noise_floor_wmae_min"] > 0
+
+    # The results report renders from these files and carries the synthetic-data banner.
+    from dispatch_review import report
+    md = report.build(tmp_path)
+    assert report.BANNER in md
+    assert "## Detection on planted problems" in md and "## Expected-wait models" in md
+    assert "agent_eval.json not found" in md
