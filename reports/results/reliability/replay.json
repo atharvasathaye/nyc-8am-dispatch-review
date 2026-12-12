@@ -1,0 +1,1332 @@
+{
+  "weeks": {
+    "decision_weeks": 42,
+    "dev": [
+      "2025-12-29",
+      "2026-07-20"
+    ],
+    "holdout": [
+      "2026-07-27",
+      "2026-10-12"
+    ]
+  },
+  "chosen_on_dev": {
+    "frozen_baseline": "last_week_excess",
+    "challenger": "challenger(z=1.28,abstain=False,shrink=True)"
+  },
+  "ceiling": {
+    "dev_oracle_over_best_baseline": 1.5510119649016003,
+    "holdout_oracle_over_strongest_baseline": 1.4668206239143278
+  },
+  "strongest_credible_baseline_on_holdout": "highest_volume",
+  "holdout_ratio_challenger_vs_strongest": 0.9112141088976564,
+  "holdout_ratio_challenger_vs_frozen": 1.0,
+  "bootstrap_vs_strongest": {
+    "a": "challenger(z=1.28,abstain=False,shrink=True)",
+    "b": "highest_volume",
+    "weeks": 12,
+    "ratio": 0.9112141088976564,
+    "ratio_ci90": [
+      0.6872795142906569,
+      1.1366242665929764
+    ],
+    "diff_per_week": -645.1257983665615,
+    "diff_ci90": [
+      -2322.651867488011,
+      875.3224995530335
+    ],
+    "weeks_a_better": 7,
+    "weeks_b_better": 5
+  },
+  "bootstrap_vs_frozen": {
+    "a": "challenger(z=1.28,abstain=False,shrink=True)",
+    "b": "last_week_excess",
+    "weeks": 12,
+    "ratio": 1.0,
+    "ratio_ci90": [
+      1.0,
+      1.0
+    ],
+    "diff_per_week": 0.0,
+    "diff_ci90": [
+      0.0,
+      0.0
+    ],
+    "weeks_a_better": 0,
+    "weeks_b_better": 0
+  },
+  "dev": [
+    {
+      "method": "oracle",
+      "captured": 234896.6119269111,
+      "oracle": 234896.6119269111,
+      "covered": 0.4169586788379096,
+      "precision": 0.8,
+      "wasted": 30,
+      "unused": 0,
+      "turnover": 0.7448275862068966,
+      "weeks": 30,
+      "capture": 1.0
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "captured": 152997.1285709428,
+      "oracle": 234896.6119269111,
+      "covered": 0.16791713198039468,
+      "precision": 0.4533333333333333,
+      "wasted": 82,
+      "unused": 0,
+      "turnover": 0.7241379310344828,
+      "weeks": 30,
+      "capture": 0.6513381666762753
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "captured": 152830.20186621908,
+      "oracle": 234896.6119269111,
+      "covered": 0.16679357102497114,
+      "precision": 0.4533333333333333,
+      "wasted": 82,
+      "unused": 0,
+      "turnover": 0.7241379310344828,
+      "weeks": 30,
+      "capture": 0.6506275276280814
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "captured": 151447.32422603425,
+      "oracle": 234896.6119269111,
+      "covered": 0.1665506399037189,
+      "precision": 0.4533333333333333,
+      "wasted": 82,
+      "unused": 0,
+      "turnover": 0.7448275862068966,
+      "weeks": 30,
+      "capture": 0.6447403518666229
+    },
+    {
+      "method": "last_week_excess",
+      "captured": 151447.32422603425,
+      "oracle": 234896.6119269111,
+      "covered": 0.1665506399037189,
+      "precision": 0.4533333333333333,
+      "wasted": 82,
+      "unused": 0,
+      "turnover": 0.7448275862068966,
+      "weeks": 30,
+      "capture": 0.6447403518666229
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "captured": 151261.91434797173,
+      "oracle": 234896.6119269111,
+      "covered": 0.16795047510529718,
+      "precision": 0.44666666666666666,
+      "wasted": 83,
+      "unused": 0,
+      "turnover": 0.7379310344827585,
+      "weeks": 30,
+      "capture": 0.6439510263989563
+    },
+    {
+      "method": "highest_volume",
+      "captured": 147631.83933384635,
+      "oracle": 234896.6119269111,
+      "covered": 0.2439397240437439,
+      "precision": 0.3466666666666667,
+      "wasted": 98,
+      "unused": 0,
+      "turnover": 0.1793103448275862,
+      "weeks": 30,
+      "capture": 0.6284970997358723
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "captured": 142070.37360183898,
+      "oracle": 234896.6119269111,
+      "covered": 0.16619735395014074,
+      "precision": 0.48218390804597705,
+      "wasted": 71,
+      "unused": 14,
+      "turnover": 0.7166666666666667,
+      "weeks": 30,
+      "capture": 0.6048208717716399
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "captured": 139626.83465664688,
+      "oracle": 234896.6119269111,
+      "covered": 0.16647544307882944,
+      "precision": 0.5005747126436781,
+      "wasted": 66,
+      "unused": 22,
+      "turnover": 0.7117283950617285,
+      "weeks": 30,
+      "capture": 0.5944182570844924
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "captured": 137881.42768782916,
+      "oracle": 234896.6119269111,
+      "covered": 0.1589956999004611,
+      "precision": 0.5270114942528735,
+      "wasted": 61,
+      "unused": 28,
+      "turnover": 0.7012345679012346,
+      "weeks": 30,
+      "capture": 0.5869877243301042
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "captured": 137520.5159229875,
+      "oracle": 234896.6119269111,
+      "covered": 0.15968972105541956,
+      "precision": 0.553448275862069,
+      "wasted": 57,
+      "unused": 33,
+      "turnover": 0.6950617283950616,
+      "weeks": 30,
+      "capture": 0.5854512536169636
+    },
+    {
+      "method": "largest_raw_jump",
+      "captured": 58167.84520447535,
+      "oracle": 234896.6119269111,
+      "covered": 0.09809332769525603,
+      "precision": 0.3333333333333333,
+      "wasted": 100,
+      "unused": 0,
+      "turnover": 0.8827586206896553,
+      "weeks": 30,
+      "capture": 0.24763169092696186
+    },
+    {
+      "method": "highest_late_share",
+      "captured": 43864.7267493811,
+      "oracle": 234896.6119269111,
+      "covered": 0.09603497697687677,
+      "precision": 0.22000000000000003,
+      "wasted": 117,
+      "unused": 0,
+      "turnover": 0.22068965517241382,
+      "weeks": 30,
+      "capture": 0.18674056807183648
+    },
+    {
+      "method": "random",
+      "captured": 35241.745533758934,
+      "oracle": 234896.6119269111,
+      "covered": 0.016445109773145034,
+      "precision": 0.28,
+      "wasted": 108,
+      "unused": 0,
+      "turnover": 0.9862068965517242,
+      "weeks": 30,
+      "capture": 0.15003088058470815
+    }
+  ],
+  "holdout": [
+    {
+      "method": "oracle",
+      "captured": 127896.51341866732,
+      "oracle": 127896.51341866732,
+      "covered": 0.47366453478665993,
+      "precision": 0.8333333333333334,
+      "wasted": 10,
+      "unused": 0,
+      "turnover": 0.6833333333333332,
+      "weeks": 12,
+      "capture": 1.0
+    },
+    {
+      "method": "highest_volume",
+      "captured": 87193.01551498866,
+      "oracle": 127896.51341866732,
+      "covered": 0.30289885756617835,
+      "precision": 0.3666666666666667,
+      "wasted": 38,
+      "unused": 0,
+      "turnover": 0.15,
+      "weeks": 12,
+      "capture": 0.6817466182957125
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "covered": 0.26433612385004873,
+      "precision": 0.3833333333333333,
+      "wasted": 37,
+      "unused": 0,
+      "turnover": 0.6833333333333332,
+      "weeks": 12,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "last_week_excess",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "covered": 0.26433612385004873,
+      "precision": 0.3833333333333333,
+      "wasted": 37,
+      "unused": 0,
+      "turnover": 0.6833333333333332,
+      "weeks": 12,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "covered": 0.26433612385004873,
+      "precision": 0.3833333333333333,
+      "wasted": 37,
+      "unused": 0,
+      "turnover": 0.6833333333333332,
+      "weeks": 12,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "captured": 79451.50593458992,
+      "oracle": 127896.51341866732,
+      "covered": 0.26433612385004873,
+      "precision": 0.3833333333333333,
+      "wasted": 37,
+      "unused": 0,
+      "turnover": 0.6833333333333332,
+      "weeks": 12,
+      "capture": 0.6212171372843184
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "captured": 79026.67467732025,
+      "oracle": 127896.51341866732,
+      "covered": 0.2581615441293354,
+      "precision": 0.4055555555555556,
+      "wasted": 35,
+      "unused": 2,
+      "turnover": 0.7222222222222222,
+      "weeks": 12,
+      "capture": 0.6178954575456456
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "captured": 79026.67467732025,
+      "oracle": 127896.51341866732,
+      "covered": 0.2581615441293354,
+      "precision": 0.4055555555555556,
+      "wasted": 35,
+      "unused": 2,
+      "turnover": 0.7222222222222222,
+      "weeks": 12,
+      "capture": 0.6178954575456456
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "captured": 78144.0975669562,
+      "oracle": 127896.51341866732,
+      "covered": 0.2606680107105066,
+      "precision": 0.3666666666666667,
+      "wasted": 38,
+      "unused": 0,
+      "turnover": 0.7000000000000001,
+      "weeks": 12,
+      "capture": 0.6109947447210908
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "captured": 69226.21132021667,
+      "oracle": 127896.51341866732,
+      "covered": 0.24179651005757208,
+      "precision": 0.43194444444444446,
+      "wasted": 28,
+      "unused": 9,
+      "turnover": 0.7541666666666668,
+      "weeks": 12,
+      "capture": 0.5412673846206089
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "captured": 68952.25999020795,
+      "oracle": 127896.51341866732,
+      "covered": 0.2484753017750361,
+      "precision": 0.39999999999999997,
+      "wasted": 34,
+      "unused": 4,
+      "turnover": 0.7888888888888889,
+      "weeks": 12,
+      "capture": 0.5391254080906316
+    },
+    {
+      "method": "largest_raw_jump",
+      "captured": 48179.76672436643,
+      "oracle": 127896.51341866732,
+      "covered": 0.2171588907614077,
+      "precision": 0.45,
+      "wasted": 33,
+      "unused": 0,
+      "turnover": 0.8333333333333334,
+      "weeks": 12,
+      "capture": 0.3767089925794199
+    },
+    {
+      "method": "highest_late_share",
+      "captured": 38786.864066405506,
+      "oracle": 127896.51341866732,
+      "covered": 0.20742801003346548,
+      "precision": 0.25,
+      "wasted": 45,
+      "unused": 0,
+      "turnover": 0.13333333333333333,
+      "weeks": 12,
+      "capture": 0.30326756398305627
+    },
+    {
+      "method": "random",
+      "captured": 10848.607121997517,
+      "oracle": 127896.51341866732,
+      "covered": 0.021422269666057373,
+      "precision": 0.26666666666666666,
+      "wasted": 44,
+      "unused": 0,
+      "turnover": 0.9666666666666667,
+      "weeks": 12,
+      "capture": 0.08482332185620076
+    }
+  ],
+  "holdout_by_capacity": {
+    "3": [
+      {
+        "method": "oracle",
+        "captured": 104173.46473193962,
+        "oracle": 104173.46473193962,
+        "covered": 0.4087005495557537,
+        "precision": 0.9166666666666666,
+        "wasted": 3,
+        "unused": 0,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 73978.1534956212,
+        "oracle": 104173.46473193962,
+        "covered": 0.2817343868434529,
+        "precision": 0.4166666666666667,
+        "wasted": 21,
+        "unused": 0,
+        "turnover": 0.1111111111111111,
+        "weeks": 12,
+        "capture": 0.7101439285520804
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "captured": 64477.15300769669,
+        "oracle": 104173.46473193962,
+        "covered": 0.23756825310958432,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.618940275948487
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "captured": 64477.15300769669,
+        "oracle": 104173.46473193962,
+        "covered": 0.23756825310958432,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.618940275948487
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "covered": 0.23664337206587557,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.75,
+        "weeks": 12,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "covered": 0.23664337206587557,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.75,
+        "weeks": 12,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "covered": 0.23664337206587557,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.75,
+        "weeks": 12,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "covered": 0.23664337206587557,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.75,
+        "weeks": 12,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 63745.02587457313,
+        "oracle": 104173.46473193962,
+        "covered": 0.23664337206587557,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.75,
+        "weeks": 12,
+        "capture": 0.6119123141253158
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "captured": 56495.39337239147,
+        "oracle": 104173.46473193962,
+        "covered": 0.2325219917698573,
+        "precision": 0.38888888888888884,
+        "wasted": 22,
+        "unused": 0,
+        "turnover": 0.7777777777777777,
+        "weeks": 12,
+        "capture": 0.5423203837730278
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "captured": 55596.29645490588,
+        "oracle": 104173.46473193962,
+        "covered": 0.22325982101824224,
+        "precision": 0.40277777777777773,
+        "wasted": 20,
+        "unused": 2,
+        "turnover": 0.7638888888888888,
+        "weeks": 12,
+        "capture": 0.5336896166213433
+      },
+      {
+        "method": "largest_raw_jump",
+        "captured": 40390.449956652796,
+        "oracle": 104173.46473193962,
+        "covered": 0.206267933664523,
+        "precision": 0.4166666666666667,
+        "wasted": 21,
+        "unused": 0,
+        "turnover": 0.8611111111111112,
+        "weeks": 12,
+        "capture": 0.38772301622669436
+      },
+      {
+        "method": "highest_late_share",
+        "captured": 21031.991850157974,
+        "oracle": 104173.46473193962,
+        "covered": 0.12375960936881307,
+        "precision": 0.2222222222222222,
+        "wasted": 28,
+        "unused": 0,
+        "turnover": 0.19444444444444442,
+        "weeks": 12,
+        "capture": 0.20189394587458276
+      },
+      {
+        "method": "random",
+        "captured": 11766.5144719891,
+        "oracle": 104173.46473193962,
+        "covered": 0.014052737393752917,
+        "precision": 0.3055555555555555,
+        "wasted": 25,
+        "unused": 0,
+        "turnover": 1.0,
+        "weeks": 12,
+        "capture": 0.11295116757676087
+      }
+    ],
+    "5": [
+      {
+        "method": "oracle",
+        "captured": 127896.51341866732,
+        "oracle": 127896.51341866732,
+        "covered": 0.47366453478665993,
+        "precision": 0.8333333333333334,
+        "wasted": 10,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 87193.01551498866,
+        "oracle": 127896.51341866732,
+        "covered": 0.30289885756617835,
+        "precision": 0.3666666666666667,
+        "wasted": 38,
+        "unused": 0,
+        "turnover": 0.15,
+        "weeks": 12,
+        "capture": 0.6817466182957125
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "captured": 79026.67467732025,
+        "oracle": 127896.51341866732,
+        "covered": 0.2581615441293354,
+        "precision": 0.4055555555555556,
+        "wasted": 35,
+        "unused": 2,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.6178954575456456
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "captured": 79026.67467732025,
+        "oracle": 127896.51341866732,
+        "covered": 0.2581615441293354,
+        "precision": 0.4055555555555556,
+        "wasted": 35,
+        "unused": 2,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.6178954575456456
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "captured": 78144.0975669562,
+        "oracle": 127896.51341866732,
+        "covered": 0.2606680107105066,
+        "precision": 0.3666666666666667,
+        "wasted": 38,
+        "unused": 0,
+        "turnover": 0.7000000000000001,
+        "weeks": 12,
+        "capture": 0.6109947447210908
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "captured": 69226.21132021667,
+        "oracle": 127896.51341866732,
+        "covered": 0.24179651005757208,
+        "precision": 0.43194444444444446,
+        "wasted": 28,
+        "unused": 9,
+        "turnover": 0.7541666666666668,
+        "weeks": 12,
+        "capture": 0.5412673846206089
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "captured": 68952.25999020795,
+        "oracle": 127896.51341866732,
+        "covered": 0.2484753017750361,
+        "precision": 0.39999999999999997,
+        "wasted": 34,
+        "unused": 4,
+        "turnover": 0.7888888888888889,
+        "weeks": 12,
+        "capture": 0.5391254080906316
+      },
+      {
+        "method": "largest_raw_jump",
+        "captured": 48179.76672436643,
+        "oracle": 127896.51341866732,
+        "covered": 0.2171588907614077,
+        "precision": 0.45,
+        "wasted": 33,
+        "unused": 0,
+        "turnover": 0.8333333333333334,
+        "weeks": 12,
+        "capture": 0.3767089925794199
+      },
+      {
+        "method": "highest_late_share",
+        "captured": 38786.864066405506,
+        "oracle": 127896.51341866732,
+        "covered": 0.20742801003346548,
+        "precision": 0.25,
+        "wasted": 45,
+        "unused": 0,
+        "turnover": 0.13333333333333333,
+        "weeks": 12,
+        "capture": 0.30326756398305627
+      },
+      {
+        "method": "random",
+        "captured": 10848.607121997517,
+        "oracle": 127896.51341866732,
+        "covered": 0.021422269666057373,
+        "precision": 0.26666666666666666,
+        "wasted": 44,
+        "unused": 0,
+        "turnover": 0.9666666666666667,
+        "weeks": 12,
+        "capture": 0.08482332185620076
+      }
+    ],
+    "10": [
+      {
+        "method": "oracle",
+        "captured": 171542.29445595117,
+        "oracle": 171542.29445595117,
+        "covered": 0.5670029677947513,
+        "precision": 0.7083333333333334,
+        "wasted": 35,
+        "unused": 0,
+        "turnover": 0.7083333333333334,
+        "weeks": 12,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 112764.9586123753,
+        "oracle": 171542.29445595117,
+        "covered": 0.32445994485657004,
+        "precision": 0.30833333333333335,
+        "wasted": 83,
+        "unused": 0,
+        "turnover": 0.125,
+        "weeks": 12,
+        "capture": 0.6573595099098504
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "captured": 106444.63697420179,
+        "oracle": 171542.29445595117,
+        "covered": 0.31778880948870497,
+        "precision": 0.3833333333333333,
+        "wasted": 74,
+        "unused": 0,
+        "turnover": 0.7166666666666667,
+        "weeks": 12,
+        "capture": 0.6205154088196877
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 106270.1719242659,
+        "oracle": 171542.29445595117,
+        "covered": 0.3183147871695064,
+        "precision": 0.3833333333333333,
+        "wasted": 74,
+        "unused": 0,
+        "turnover": 0.7083333333333334,
+        "weeks": 12,
+        "capture": 0.6194983707155327
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "captured": 106270.1719242659,
+        "oracle": 171542.29445595117,
+        "covered": 0.3183147871695064,
+        "precision": 0.3833333333333333,
+        "wasted": 74,
+        "unused": 0,
+        "turnover": 0.7083333333333334,
+        "weeks": 12,
+        "capture": 0.6194983707155327
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "captured": 105504.72480038952,
+        "oracle": 171542.29445595117,
+        "covered": 0.3101997565133651,
+        "precision": 0.375,
+        "wasted": 75,
+        "unused": 0,
+        "turnover": 0.7333333333333334,
+        "weeks": 12,
+        "capture": 0.6150362226120343
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "captured": 103937.81155132795,
+        "oracle": 171542.29445595117,
+        "covered": 0.3116442517529165,
+        "precision": 0.3833333333333333,
+        "wasted": 74,
+        "unused": 0,
+        "turnover": 0.7166666666666667,
+        "weeks": 12,
+        "capture": 0.6059019548559041
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "captured": 101846.38095665167,
+        "oracle": 171542.29445595117,
+        "covered": 0.2935846308848555,
+        "precision": 0.43373015873015874,
+        "wasted": 58,
+        "unused": 17,
+        "turnover": 0.776984126984127,
+        "weeks": 12,
+        "capture": 0.5937100309848304
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "captured": 101828.29419832389,
+        "oracle": 171542.29445595117,
+        "covered": 0.2944540501607425,
+        "precision": 0.43412698412698414,
+        "wasted": 63,
+        "unused": 10,
+        "turnover": 0.7722222222222221,
+        "weeks": 12,
+        "capture": 0.5936045948392714
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "captured": 91901.16509385697,
+        "oracle": 171542.29445595117,
+        "covered": 0.28554770654700196,
+        "precision": 0.4364087301587301,
+        "wasted": 51,
+        "unused": 28,
+        "turnover": 0.7860119047619047,
+        "weeks": 12,
+        "capture": 0.535734731690064
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "captured": 90774.7987972186,
+        "oracle": 171542.29445595117,
+        "covered": 0.27375077296410727,
+        "precision": 0.4548611111111111,
+        "wasted": 44,
+        "unused": 36,
+        "turnover": 0.7687499999999999,
+        "weeks": 12,
+        "capture": 0.52916861748359
+      },
+      {
+        "method": "highest_late_share",
+        "captured": 66624.0181354021,
+        "oracle": 171542.29445595117,
+        "covered": 0.30554306821010074,
+        "precision": 0.26666666666666666,
+        "wasted": 88,
+        "unused": 0,
+        "turnover": 0.15833333333333335,
+        "weeks": 12,
+        "capture": 0.3883824589539339
+      },
+      {
+        "method": "largest_raw_jump",
+        "captured": 63006.501043437114,
+        "oracle": 171542.29445595117,
+        "covered": 0.2627456277143186,
+        "precision": 0.425,
+        "wasted": 69,
+        "unused": 0,
+        "turnover": 0.8083333333333332,
+        "weeks": 12,
+        "capture": 0.3672942654944842
+      },
+      {
+        "method": "random",
+        "captured": 13007.511717297259,
+        "oracle": 171542.29445595117,
+        "covered": 0.028316494183401788,
+        "precision": 0.20833333333333334,
+        "wasted": 95,
+        "unused": 0,
+        "turnover": 0.9666666666666667,
+        "weeks": 12,
+        "capture": 0.07582684934086237
+      }
+    ]
+  },
+  "holdout_by_borough": [
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22303.51456368221
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=False)",
+      "borough": "Queens",
+      "picks": 22,
+      "material": 11,
+      "captured": 54662.8168463779
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22303.51456368221
+    },
+    {
+      "method": "challenger(z=0.0,abstain=False,shrink=True)",
+      "borough": "Queens",
+      "picks": 22,
+      "material": 11,
+      "captured": 54662.8168463779
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22387.14441996492
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "borough": "Queens",
+      "picks": 19,
+      "material": 11,
+      "captured": 54154.3557328255
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=False)",
+      "borough": "Staten Island",
+      "picks": 1,
+      "material": 0,
+      "captured": 0.0
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22387.14441996492
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "borough": "Queens",
+      "picks": 19,
+      "material": 11,
+      "captured": 54154.3557328255
+    },
+    {
+      "method": "challenger(z=0.0,abstain=True,shrink=True)",
+      "borough": "Staten Island",
+      "picks": 1,
+      "material": 0,
+      "captured": 0.0
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "borough": "Brooklyn",
+      "picks": 12,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "borough": "Manhattan",
+      "picks": 25,
+      "material": 8,
+      "captured": 20996.10619604849
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=False)",
+      "borough": "Queens",
+      "picks": 22,
+      "material": 11,
+      "captured": 54662.8168463779
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22303.51456368221
+    },
+    {
+      "method": "challenger(z=1.28,abstain=False,shrink=True)",
+      "borough": "Queens",
+      "picks": 22,
+      "material": 11,
+      "captured": 54662.8168463779
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 4,
+      "captured": 3045.744360280774
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "borough": "Manhattan",
+      "picks": 23,
+      "material": 7,
+      "captured": 20094.783704076908
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "borough": "Queens",
+      "picks": 19,
+      "material": 11,
+      "captured": 45743.31838368955
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=False)",
+      "borough": "Staten Island",
+      "picks": 2,
+      "material": 0,
+      "captured": 0.0
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 5,
+      "captured": 3078.7560963745605
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "borough": "Manhattan",
+      "picks": 22,
+      "material": 8,
+      "captured": 21402.192071710626
+    },
+    {
+      "method": "challenger(z=1.28,abstain=True,shrink=True)",
+      "borough": "Queens",
+      "picks": 17,
+      "material": 10,
+      "captured": 44676.84960997074
+    },
+    {
+      "method": "highest_late_share",
+      "borough": "Bronx",
+      "picks": 12,
+      "material": 3,
+      "captured": 114.72870724578854
+    },
+    {
+      "method": "highest_late_share",
+      "borough": "Brooklyn",
+      "picks": 1,
+      "material": 1,
+      "captured": 33.01173609378665
+    },
+    {
+      "method": "highest_late_share",
+      "borough": "Manhattan",
+      "picks": 4,
+      "material": 0,
+      "captured": 0.0
+    },
+    {
+      "method": "highest_late_share",
+      "borough": "Queens",
+      "picks": 43,
+      "material": 11,
+      "captured": 38639.12362306593
+    },
+    {
+      "method": "highest_volume",
+      "borough": "Brooklyn",
+      "picks": 20,
+      "material": 5,
+      "captured": 10725.550134643689
+    },
+    {
+      "method": "highest_volume",
+      "borough": "Manhattan",
+      "picks": 16,
+      "material": 6,
+      "captured": 14680.745843923462
+    },
+    {
+      "method": "highest_volume",
+      "borough": "Queens",
+      "picks": 24,
+      "material": 11,
+      "captured": 61786.719536421515
+    },
+    {
+      "method": "largest_raw_jump",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "largest_raw_jump",
+      "borough": "Brooklyn",
+      "picks": 17,
+      "material": 10,
+      "captured": 4067.750875062534
+    },
+    {
+      "method": "largest_raw_jump",
+      "borough": "Manhattan",
+      "picks": 17,
+      "material": 7,
+      "captured": 5854.478139677093
+    },
+    {
+      "method": "largest_raw_jump",
+      "borough": "Queens",
+      "picks": 21,
+      "material": 9,
+      "captured": 38027.593711682945
+    },
+    {
+      "method": "largest_raw_jump",
+      "borough": "Staten Island",
+      "picks": 4,
+      "material": 1,
+      "captured": 161.5304557831256
+    },
+    {
+      "method": "last_week_excess",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 0,
+      "captured": 68.41354216073933
+    },
+    {
+      "method": "last_week_excess",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 3,
+      "captured": 2416.7609823690923
+    },
+    {
+      "method": "last_week_excess",
+      "borough": "Manhattan",
+      "picks": 26,
+      "material": 9,
+      "captured": 22303.51456368221
+    },
+    {
+      "method": "last_week_excess",
+      "borough": "Queens",
+      "picks": 22,
+      "material": 11,
+      "captured": 54662.8168463779
+    },
+    {
+      "method": "oracle",
+      "borough": "Bronx",
+      "picks": 1,
+      "material": 1,
+      "captured": 1077.5384359332452
+    },
+    {
+      "method": "oracle",
+      "borough": "Brooklyn",
+      "picks": 11,
+      "material": 9,
+      "captured": 14375.148245461125
+    },
+    {
+      "method": "oracle",
+      "borough": "Manhattan",
+      "picks": 27,
+      "material": 23,
+      "captured": 44915.443129322965
+    },
+    {
+      "method": "oracle",
+      "borough": "Queens",
+      "picks": 21,
+      "material": 17,
+      "captured": 67528.38360795
+    },
+    {
+      "method": "random",
+      "borough": "Bronx",
+      "picks": 8,
+      "material": 0,
+      "captured": 17.657197274948203
+    },
+    {
+      "method": "random",
+      "borough": "Brooklyn",
+      "picks": 13,
+      "material": 5,
+      "captured": 2437.6501767343107
+    },
+    {
+      "method": "random",
+      "borough": "Manhattan",
+      "picks": 17,
+      "material": 8,
+      "captured": 7187.88335402412
+    },
+    {
+      "method": "random",
+      "borough": "Queens",
+      "picks": 20,
+      "material": 3,
+      "captured": 1137.9136472164882
+    },
+    {
+      "method": "random",
+      "borough": "Staten Island",
+      "picks": 2,
+      "material": 0,
+      "captured": 67.5027467476491
+    }
+  ]
+}

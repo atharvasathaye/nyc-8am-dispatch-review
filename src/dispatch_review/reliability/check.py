@@ -54,12 +54,19 @@ def sql_decomposition(src: str | None = None, con: duckdb.DuckDBPyConnection | N
 
 
 def compare(candidates: pd.DataFrame, sql: pd.DataFrame) -> dict:
-    a = candidates[["week", "zone", "raw_change", "mix", "within"]].copy()
+    a = candidates[["week", "zone", "raw_change", "mix", "within", "n_common_cells", "eligible"]].copy()
     a["week"] = pd.to_datetime(a["week"])
     b = sql.copy()
     b["week"] = pd.to_datetime(b["week"])
     m = a.merge(b, on=["week", "zone"], suffixes=("_pd", "_sql"), how="inner")
-    out = {"rows_compared": int(len(m)), "rows_pandas": int(len(a))}
+    gone = a.merge(b[["week", "zone"]], on=["week", "zone"], how="left", indicator=True)
+    gone = gone[gone["_merge"] == "left_only"]
+    # the SQL keeps only zone-weeks with at least one cell present in both periods; any other
+    # unmatched row would be a real disagreement
+    out = {"rows_compared": int(len(m)), "rows_pandas": int(len(a)),
+           "rows_without_common_support": int((gone["n_common_cells"] == 0).sum()),
+           "rows_unexplained": int((gone["n_common_cells"] > 0).sum()),
+           "eligible_rows_not_compared": int(gone["eligible"].sum())}
     for k in ("raw_change", "mix", "within"):
         out[f"max_abs_diff_{k}"] = float((m[f"{k}_pd"] - m[f"{k}_sql"]).abs().max())
     return out

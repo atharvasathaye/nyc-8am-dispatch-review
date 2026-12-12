@@ -16,3 +16,5 @@ logs/
 .DS_Store
 *.egg-info/
 exports/
+data/snapshot.*/
+data/sample/

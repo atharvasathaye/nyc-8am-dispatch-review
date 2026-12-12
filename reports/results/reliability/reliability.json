@@ -1,0 +1,2750 @@
+{
+  "generated_in_seconds": 487.0,
+  "coverage": {
+    "first_pickup_week": "2025-11-03",
+    "last_pickup_week": "2026-10-19",
+    "complete_weeks": 51,
+    "days": 365,
+    "file_months": [
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ]
+  },
+  "reconciliation": [
+    {
+      "source_month": "2025-11",
+      "raw_records": 20818240.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 961.0,
+      "dst_ambiguous": 2530.0,
+      "negative_wait": 252649.0,
+      "included": 20562100.0,
+      "late": 1221622.0,
+      "wait_exactly_600": 5952.0,
+      "over_60m": 450.0,
+      "over_120m": 71.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 3662.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2025-12",
+      "raw_records": 22108438.0,
+      "duplicate": 1.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1063.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 289139.0,
+      "included": 21818235.0,
+      "late": 1925871.0,
+      "wait_exactly_600": 8886.0,
+      "over_60m": 2468.0,
+      "over_120m": 745.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-01",
+      "raw_records": 20940373.0,
+      "duplicate": 1.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1030.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 267736.0,
+      "included": 20671606.0,
+      "late": 1929430.0,
+      "wait_exactly_600": 8444.0,
+      "over_60m": 2162.0,
+      "over_120m": 389.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-02",
+      "raw_records": 19875686.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1000.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 280599.0,
+      "included": 19594087.0,
+      "late": 2109552.0,
+      "wait_exactly_600": 8942.0,
+      "over_60m": 1222.0,
+      "over_120m": 75.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-03",
+      "raw_records": 22058358.0,
+      "duplicate": 1.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1091.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 294794.0,
+      "included": 21762472.0,
+      "late": 2283061.0,
+      "wait_exactly_600": 10112.0,
+      "over_60m": 737.0,
+      "over_120m": 26.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 2962.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 1.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-04",
+      "raw_records": 20995953.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1020.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 268928.0,
+      "included": 20726005.0,
+      "late": 1702469.0,
+      "wait_exactly_600": 7985.0,
+      "over_60m": 693.0,
+      "over_120m": 27.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-05",
+      "raw_records": 22125744.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1182.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 275507.0,
+      "included": 21849055.0,
+      "late": 2125972.0,
+      "wait_exactly_600": 9938.0,
+      "over_60m": 962.0,
+      "over_120m": 27.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-06",
+      "raw_records": 20775868.0,
+      "duplicate": 1.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1241.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 260880.0,
+      "included": 20513746.0,
+      "late": 2471314.0,
+      "wait_exactly_600": 10671.0,
+      "over_60m": 954.0,
+      "over_120m": 38.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-07",
+      "raw_records": 20921249.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1245.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 246512.0,
+      "included": 20673492.0,
+      "late": 2075742.0,
+      "wait_exactly_600": 9392.0,
+      "over_60m": 1158.0,
+      "over_120m": 85.0,
+      "missing_on_scene": 0.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-08",
+      "raw_records": 20493480.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1124.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 233535.0,
+      "included": 20258821.0,
+      "late": 2068118.0,
+      "wait_exactly_600": 9589.0,
+      "over_60m": 1580.0,
+      "over_120m": 57.0,
+      "missing_on_scene": 1.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    },
+    {
+      "source_month": "2026-09",
+      "raw_records": 20987681.0,
+      "duplicate": 1.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1045.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 249756.0,
+      "included": 20736879.0,
+      "late": 2399995.0,
+      "wait_exactly_600": 10294.0,
+      "over_60m": 1253.0,
+      "over_120m": 49.0,
+      "missing_on_scene": 2.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 1.0,
+      "dup_late": 1.0
+    },
+    {
+      "source_month": "2026-10",
+      "raw_records": 22711570.0,
+      "duplicate": 0.0,
+      "missing_pickup": 0.0,
+      "missing_request": 0.0,
+      "unknown_zone": 1585.0,
+      "dst_ambiguous": 0.0,
+      "negative_wait": 266575.0,
+      "included": 22443410.0,
+      "late": 2415176.0,
+      "wait_exactly_600": 10765.0,
+      "over_60m": 947.0,
+      "over_120m": 23.0,
+      "missing_on_scene": 4.0,
+      "dst_corrected": 0.0,
+      "pickup_outside_file_month": 0.0,
+      "dup_includable": 0.0,
+      "dup_late": 0.0
+    }
+  ],
+  "reconciliation_total": {
+    "raw_records": 254812640.0,
+    "duplicate": 5.0,
+    "missing_pickup": 0.0,
+    "missing_request": 0.0,
+    "unknown_zone": 13587.0,
+    "dst_ambiguous": 2530.0,
+    "negative_wait": 3186610.0,
+    "included": 251609908.0,
+    "late": 24728322.0,
+    "wait_exactly_600": 110970.0,
+    "over_60m": 14586.0,
+    "over_120m": 1612.0,
+    "missing_on_scene": 7.0,
+    "dst_corrected": 6624.0,
+    "pickup_outside_file_month": 0.0,
+    "dup_includable": 2.0,
+    "dup_late": 1.0
+  },
+  "city_trend": [
+    {
+      "week": "2025-11-03",
+      "rides": 4715165,
+      "late": 244373,
+      "late_share": 0.051827030443261264
+    },
+    {
+      "week": "2025-11-10",
+      "rides": 4897856,
+      "late": 281890,
+      "late_share": 0.05755375413242039
+    },
+    {
+      "week": "2025-11-17",
+      "rides": 4924421,
+      "late": 294680,
+      "late_share": 0.059840537598227286
+    },
+    {
+      "week": "2025-11-24",
+      "rides": 4399208,
+      "late": 264504,
+      "late_share": 0.060125368020789195
+    },
+    {
+      "week": "2025-12-01",
+      "rides": 5195000,
+      "late": 381626,
+      "late_share": 0.07346025024061598
+    },
+    {
+      "week": "2025-12-08",
+      "rides": 5484123,
+      "late": 526973,
+      "late_share": 0.09609066025689067
+    },
+    {
+      "week": "2025-12-15",
+      "rides": 5186114,
+      "late": 517437,
+      "late_share": 0.09977354913524847
+    },
+    {
+      "week": "2025-12-22",
+      "rides": 4038380,
+      "late": 356572,
+      "late_share": 0.08829580178190265
+    },
+    {
+      "week": "2025-12-29",
+      "rides": 4437212,
+      "late": 365807,
+      "late_share": 0.08244073080123285
+    },
+    {
+      "week": "2026-01-05",
+      "rides": 4467988,
+      "late": 285785,
+      "late_share": 0.06396279488664697
+    },
+    {
+      "week": "2026-01-12",
+      "rides": 4782459,
+      "late": 315477,
+      "late_share": 0.06596543744546476
+    },
+    {
+      "week": "2026-01-19",
+      "rides": 4602618,
+      "late": 364988,
+      "late_share": 0.07930008529927968
+    },
+    {
+      "week": "2026-01-26",
+      "rides": 5054651,
+      "late": 838639,
+      "late_share": 0.16591432326386135
+    },
+    {
+      "week": "2026-02-02",
+      "rides": 5246163,
+      "late": 571022,
+      "late_share": 0.10884564585583788
+    },
+    {
+      "week": "2026-02-09",
+      "rides": 5119919,
+      "late": 512651,
+      "late_share": 0.10012873250533846
+    },
+    {
+      "week": "2026-02-16",
+      "rides": 4638320,
+      "late": 387859,
+      "late_share": 0.08362057814036117
+    },
+    {
+      "week": "2026-02-23",
+      "rides": 4525964,
+      "late": 624922,
+      "late_share": 0.1380748940999089
+    },
+    {
+      "week": "2026-03-02",
+      "rides": 5024300,
+      "late": 515500,
+      "late_share": 0.10260135740302131
+    },
+    {
+      "week": "2026-03-09",
+      "rides": 4994485,
+      "late": 534960,
+      "late_share": 0.10711014248716334
+    },
+    {
+      "week": "2026-03-16",
+      "rides": 4946332,
+      "late": 606230,
+      "late_share": 0.12256152639976452
+    },
+    {
+      "week": "2026-03-23",
+      "rides": 4913413,
+      "late": 445105,
+      "late_share": 0.09058977944658834
+    },
+    {
+      "week": "2026-03-30",
+      "rides": 4631494,
+      "late": 378842,
+      "late_share": 0.08179693204827643
+    },
+    {
+      "week": "2026-04-06",
+      "rides": 4671039,
+      "late": 362117,
+      "late_share": 0.07752386567528124
+    },
+    {
+      "week": "2026-04-13",
+      "rides": 4954129,
+      "late": 439621,
+      "late_share": 0.08873830293882133
+    },
+    {
+      "week": "2026-04-20",
+      "rides": 5055459,
+      "late": 432508,
+      "late_share": 0.0855526669289574
+    },
+    {
+      "week": "2026-04-27",
+      "rides": 4863360,
+      "late": 377994,
+      "late_share": 0.0777228089222266
+    },
+    {
+      "week": "2026-05-04",
+      "rides": 5022839,
+      "late": 457704,
+      "late_share": 0.09112456122921718
+    },
+    {
+      "week": "2026-05-11",
+      "rides": 4924707,
+      "late": 480955,
+      "late_share": 0.0976616476878726
+    },
+    {
+      "week": "2026-05-18",
+      "rides": 4931983,
+      "late": 485047,
+      "late_share": 0.09834725707692017
+    },
+    {
+      "week": "2026-05-25",
+      "rides": 4709009,
+      "late": 510014,
+      "late_share": 0.10830601512972263
+    },
+    {
+      "week": "2026-06-01",
+      "rides": 5033052,
+      "late": 615355,
+      "late_share": 0.1222627940263681
+    },
+    {
+      "week": "2026-06-08",
+      "rides": 4653205,
+      "late": 636372,
+      "late_share": 0.1367599321327988
+    },
+    {
+      "week": "2026-06-15",
+      "rides": 4829051,
+      "late": 577662,
+      "late_share": 0.1196222611854793
+    },
+    {
+      "week": "2026-06-22",
+      "rides": 4820808,
+      "late": 545752,
+      "late_share": 0.11320757848061985
+    },
+    {
+      "week": "2026-06-29",
+      "rides": 4515108,
+      "late": 459052,
+      "late_share": 0.10167021475455294
+    },
+    {
+      "week": "2026-07-06",
+      "rides": 4639408,
+      "late": 428862,
+      "late_share": 0.0924389491072999
+    },
+    {
+      "week": "2026-07-13",
+      "rides": 4792311,
+      "late": 520953,
+      "late_share": 0.10870600843726544
+    },
+    {
+      "week": "2026-07-20",
+      "rides": 4640795,
+      "late": 462284,
+      "late_share": 0.09961310508221113
+    },
+    {
+      "week": "2026-07-27",
+      "rides": 4689574,
+      "late": 479886,
+      "late_share": 0.1023304035718383
+    },
+    {
+      "week": "2026-08-03",
+      "rides": 4747800,
+      "late": 555707,
+      "late_share": 0.11704515775727706
+    },
+    {
+      "week": "2026-08-10",
+      "rides": 4534438,
+      "late": 441079,
+      "late_share": 0.09727313506105939
+    },
+    {
+      "week": "2026-08-17",
+      "rides": 4485092,
+      "late": 434105,
+      "late_share": 0.0967884270824322
+    },
+    {
+      "week": "2026-08-24",
+      "rides": 4486246,
+      "late": 405291,
+      "late_share": 0.09034078826707229
+    },
+    {
+      "week": "2026-08-31",
+      "rides": 4625834,
+      "late": 433095,
+      "late_share": 0.09362527924694228
+    },
+    {
+      "week": "2026-09-07",
+      "rides": 4919704,
+      "late": 642029,
+      "late_share": 0.13050155049978618
+    },
+    {
+      "week": "2026-09-14",
+      "rides": 4971538,
+      "late": 623197,
+      "late_share": 0.12535295918486392
+    },
+    {
+      "week": "2026-09-21",
+      "rides": 4875071,
+      "late": 563037,
+      "late_share": 0.11549308717760214
+    },
+    {
+      "week": "2026-09-28",
+      "rides": 4973926,
+      "late": 551889,
+      "late_share": 0.11095641551563092
+    },
+    {
+      "week": "2026-10-05",
+      "rides": 4902796,
+      "late": 503617,
+      "late_share": 0.10272036609314358
+    },
+    {
+      "week": "2026-10-12",
+      "rides": 4938379,
+      "late": 504600,
+      "late_share": 0.10217927785615483
+    },
+    {
+      "week": "2026-10-19",
+      "rides": 5047248,
+      "late": 530742,
+      "late_share": 0.10515472986467081
+    }
+  ],
+  "city_weeks": [
+    {
+      "week": "2025-12-29",
+      "raw_change": 0.008598421735746764,
+      "mix": 0.0054561540571641575,
+      "within": 0.003142607532540296,
+      "residual": -3.39853957689526e-07,
+      "within_std": -0.0002628049321850396,
+      "within_borough_grouping": 0.0038241715966290057,
+      "within_band_grouping": 0.006358108637027071
+    },
+    {
+      "week": "2026-01-05",
+      "raw_change": -0.013560794595042336,
+      "mix": 0.0018252250287679721,
+      "within": -0.015384549565470303,
+      "residual": -1.4700583400046457e-06,
+      "within_std": -0.016383441198090452,
+      "within_borough_grouping": -0.014415011721028692,
+      "within_band_grouping": -0.01413853072888863
+    },
+    {
+      "week": "2026-01-12",
+      "raw_change": -0.012534221349043195,
+      "mix": -0.0004921156122531172,
+      "within": -0.012040940935613805,
+      "residual": -1.164801176272573e-06,
+      "within_std": -0.012542940015582264,
+      "within_borough_grouping": -0.011867008908739108,
+      "within_band_grouping": -0.012742529721892052
+    },
+    {
+      "week": "2026-01-19",
+      "raw_change": -4.0335844078226435e-05,
+      "mix": -0.0025795400406278457,
+      "within": 0.0025404588368042593,
+      "residual": -1.2546402546401159e-06,
+      "within_std": 0.003634029903244304,
+      "within_borough_grouping": 0.002337827923370483,
+      "within_band_grouping": 0.0011820529513719483
+    },
+    {
+      "week": "2026-01-26",
+      "raw_change": 0.08436555528539862,
+      "mix": -0.0009716325456558642,
+      "within": 0.08533799486668955,
+      "residual": -8.07035635069786e-07,
+      "within_std": 0.08545496849257764,
+      "within_borough_grouping": 0.08486581306594557,
+      "within_band_grouping": 0.08705918907842872
+    },
+    {
+      "week": "2026-02-02",
+      "raw_change": 0.014986374663101432,
+      "mix": -0.001460965552113381,
+      "within": 0.016448257955231898,
+      "residual": -9.177400170853889e-07,
+      "within_std": 0.015713041055530976,
+      "within_borough_grouping": 0.015757112692650833,
+      "within_band_grouping": 0.015425020791076084
+    },
+    {
+      "week": "2026-02-09",
+      "raw_change": 0.00451400117168331,
+      "mix": -0.0009074551404658644,
+      "within": 0.0054215057481898565,
+      "residual": -4.9436040682089566e-08,
+      "within_std": 0.005099208623926995,
+      "within_borough_grouping": 0.005244506373585298,
+      "within_band_grouping": 0.004165075489908795
+    },
+    {
+      "week": "2026-02-16",
+      "raw_change": -0.012035033778136056,
+      "mix": -0.003450289344854886,
+      "within": -0.008584333364944696,
+      "residual": -4.1106833647414076e-07,
+      "within_std": -0.008167983652916233,
+      "within_borough_grouping": -0.008571540394200773,
+      "within_band_grouping": -0.010088326785655771
+    },
+    {
+      "week": "2026-02-23",
+      "raw_change": 0.043099884106253206,
+      "mix": 0.0028243983743663657,
+      "within": 0.04027670806822127,
+      "residual": -1.2223363344276983e-06,
+      "within_std": 0.03990609940409008,
+      "within_borough_grouping": 0.0413464484545935,
+      "within_band_grouping": 0.04357880204026673
+    },
+    {
+      "week": "2026-03-02",
+      "raw_change": 0.0011045397418279201,
+      "mix": 0.00019203950324192976,
+      "within": 0.000912758991922408,
+      "residual": -2.5875333641760343e-07,
+      "within_std": 0.000857249718763385,
+      "within_borough_grouping": 0.001635463479730604,
+      "within_band_grouping": 0.0015684933588590354
+    },
+    {
+      "week": "2026-03-09",
+      "raw_change": 0.0011703502185618636,
+      "mix": 0.0006224583621782331,
+      "within": 0.000548129202190242,
+      "residual": -2.3734580661158126e-07,
+      "within_std": 0.0002595861847627815,
+      "within_borough_grouping": 0.0011823020763545517,
+      "within_band_grouping": 0.001363581861360472
+    },
+    {
+      "week": "2026-03-16",
+      "raw_change": 0.011596510976270097,
+      "mix": 0.002653905329329679,
+      "within": 0.0089431990765612,
+      "residual": -5.934296207835144e-07,
+      "within_std": 0.008407072542176772,
+      "within_borough_grouping": 0.009811909216310422,
+      "within_band_grouping": 0.01037160437953525
+    },
+    {
+      "week": "2026-03-23",
+      "raw_change": -0.0255105351566441,
+      "mix": 0.0031219828043863506,
+      "within": -0.028632118450704513,
+      "residual": -3.995103259393784e-07,
+      "within_std": -0.02927420194963625,
+      "within_borough_grouping": -0.02775097382359135,
+      "within_band_grouping": -0.0279256219450591
+    },
+    {
+      "week": "2026-03-30",
+      "raw_change": -0.02473355792028295,
+      "mix": 0.003991987514239114,
+      "within": -0.028725212379098815,
+      "residual": -3.3305542324751913e-07,
+      "within_std": -0.029244565392141555,
+      "within_borough_grouping": -0.027586285556141586,
+      "within_band_grouping": -0.02710692247193651
+    },
+    {
+      "week": "2026-04-06",
+      "raw_change": -0.025740699951970453,
+      "mix": 0.0022374020135853484,
+      "within": -0.02797731522508895,
+      "residual": -7.867404668501776e-07,
+      "within_std": -0.0288309716387527,
+      "within_borough_grouping": -0.027482683315889805,
+      "within_band_grouping": -0.028230607507448772
+    },
+    {
+      "week": "2026-04-13",
+      "raw_change": -0.011809359336864944,
+      "mix": -0.0008683535503867922,
+      "within": -0.010940744389939396,
+      "residual": -2.6139653875635604e-07,
+      "within_std": -0.011512854607510382,
+      "within_borough_grouping": -0.010654066924607098,
+      "within_band_grouping": -0.011254017168654496
+    },
+    {
+      "week": "2026-04-20",
+      "raw_change": -0.015512521085596545,
+      "mix": -0.0017882459107585523,
+      "within": -0.013723658527102604,
+      "residual": -6.16647735388054e-07,
+      "within_std": -0.01449262532898295,
+      "within_borough_grouping": -0.014258029155185826,
+      "within_band_grouping": -0.015394899537029279
+    },
+    {
+      "week": "2026-04-27",
+      "raw_change": -0.01706722148579086,
+      "mix": -0.0007871573767402663,
+      "within": -0.01628006740427649,
+      "residual": 3.295225897703702e-09,
+      "within_std": -0.016605184395010554,
+      "within_borough_grouping": -0.016237902823356444,
+      "within_band_grouping": -0.016849988167121056
+    },
+    {
+      "week": "2026-05-04",
+      "raw_change": -0.0005332273718821195,
+      "mix": -0.0013257023570130205,
+      "within": 0.0007938336512868275,
+      "residual": -1.3586661559265596e-06,
+      "within_std": 0.0003853309233863852,
+      "within_borough_grouping": 0.0006691369402766398,
+      "within_band_grouping": 0.0003035511502094375
+    },
+    {
+      "week": "2026-05-11",
+      "raw_change": 0.008048375755430479,
+      "mix": -0.0029405287550760017,
+      "within": 0.010989902875420565,
+      "residual": -9.983649140853784e-07,
+      "within_std": 0.010088697298406253,
+      "within_borough_grouping": 0.010995294018605105,
+      "within_band_grouping": 0.010278851038936701
+    },
+    {
+      "week": "2026-05-18",
+      "raw_change": 0.01189352307863549,
+      "mix": -0.0018434868556150739,
+      "within": 0.013736966167564046,
+      "residual": 4.3766686518009745e-08,
+      "within_std": 0.012619448986546388,
+      "within_borough_grouping": 0.014168008132292196,
+      "within_band_grouping": 0.014385952347911584
+    },
+    {
+      "week": "2026-05-25",
+      "raw_change": 0.020870677128272883,
+      "mix": 0.00043946628268168867,
+      "within": 0.02043170819372111,
+      "residual": -4.973481299158644e-07,
+      "within_std": 0.020132419913364293,
+      "within_borough_grouping": 0.021095774364904767,
+      "within_band_grouping": 0.021891072845680752
+    },
+    {
+      "week": "2026-06-01",
+      "raw_change": 0.031648656553766974,
+      "mix": 0.0029414930232930098,
+      "within": 0.028707568962718956,
+      "residual": -4.0543224499173247e-07,
+      "within_std": 0.028116656034164897,
+      "within_borough_grouping": 0.02902858717911511,
+      "within_band_grouping": 0.029490582441113647
+    },
+    {
+      "week": "2026-06-08",
+      "raw_change": 0.040564402512981504,
+      "mix": 0.00629093046414146,
+      "within": 0.034274598412882315,
+      "residual": -1.1263640422726207e-06,
+      "within_std": 0.03332614316009469,
+      "within_borough_grouping": 0.03449310961576687,
+      "within_band_grouping": 0.03506347924175866
+    },
+    {
+      "week": "2026-06-15",
+      "raw_change": 0.017668177543179828,
+      "mix": 0.0020736138597276296,
+      "within": 0.01559506588621986,
+      "residual": -5.022027676614832e-07,
+      "within_std": 0.015059840319243534,
+      "within_borough_grouping": 0.01689796817451068,
+      "within_band_grouping": 0.018059846261940262
+    },
+    {
+      "week": "2026-06-22",
+      "raw_change": 0.0069360895778742965,
+      "mix": 0.0007291451477929113,
+      "within": 0.006207667862384858,
+      "residual": -7.2343230347275e-07,
+      "within_std": 0.0057980672129282545,
+      "within_borough_grouping": 0.007238269209317861,
+      "within_band_grouping": 0.0077270877513158955
+    },
+    {
+      "week": "2026-06-29",
+      "raw_change": -0.009027262479284509,
+      "mix": 0.0006729563256595976,
+      "within": -0.009699398343567003,
+      "residual": -8.204613771035235e-07,
+      "within_std": -0.011043857339488277,
+      "within_borough_grouping": -0.008854634319536576,
+      "within_band_grouping": -0.007507037755865183
+    },
+    {
+      "week": "2026-07-06",
+      "raw_change": -0.01975663199116548,
+      "mix": 0.0024539845530733087,
+      "within": -0.022209759715337205,
+      "residual": -8.568289015832564e-07,
+      "within_std": -0.022326879532541775,
+      "within_borough_grouping": -0.02063843063055457,
+      "within_band_grouping": -0.02045526493258637
+    },
+    {
+      "week": "2026-07-13",
+      "raw_change": -0.0029628782589843777,
+      "mix": 0.0006321712242302739,
+      "within": -0.0035939390424443067,
+      "residual": -1.110440770345049e-06,
+      "within_std": -0.004029571247383283,
+      "within_borough_grouping": -0.003395527334513529,
+      "within_band_grouping": -0.004756836008769219
+    },
+    {
+      "week": "2026-07-20",
+      "raw_change": -0.013411411267988504,
+      "mix": 0.0010960843353826715,
+      "within": -0.01450702841904723,
+      "residual": -4.671843239472534e-07,
+      "within_std": -0.0147922600330072,
+      "within_borough_grouping": -0.01340240544546741,
+      "within_band_grouping": -0.013934251129158887
+    },
+    {
+      "week": "2026-07-27",
+      "raw_change": -0.009638833215948814,
+      "mix": -0.001060516045746171,
+      "within": -0.008578097392986844,
+      "residual": -2.197772157978839e-07,
+      "within_std": -0.008767675063585969,
+      "within_borough_grouping": -0.008350908869549782,
+      "within_band_grouping": -0.008904441884146356
+    },
+    {
+      "week": "2026-08-03",
+      "raw_change": 0.007657330211645386,
+      "mix": -7.260874152047522e-06,
+      "within": 0.007665417184785991,
+      "residual": -8.260989885575803e-07,
+      "within_std": 0.0073656979422728405,
+      "within_borough_grouping": 0.008143240450693109,
+      "within_band_grouping": 0.008141071737556176
+    },
+    {
+      "week": "2026-08-10",
+      "raw_change": -0.00969895547518819,
+      "mix": 0.0013411438799975988,
+      "within": -0.011039941533414338,
+      "residual": -1.5782177145012843e-07,
+      "within_std": -0.011331551025802774,
+      "within_borough_grouping": -0.010402695532151465,
+      "within_band_grouping": -0.009942672393929765
+    },
+    {
+      "week": "2026-08-17",
+      "raw_change": -0.007372883590730378,
+      "mix": 0.0009360146622102604,
+      "within": -0.008307663661038816,
+      "residual": -1.2345919018236923e-06,
+      "within_std": -0.008768695154784942,
+      "within_borough_grouping": -0.00783773810119536,
+      "within_band_grouping": -0.007234249305991132
+    },
+    {
+      "week": "2026-08-24",
+      "raw_change": -0.011750624645054053,
+      "mix": 0.0022921462527702337,
+      "within": -0.014042644375352407,
+      "residual": -1.2652247187959487e-07,
+      "within_std": -0.014366529766977101,
+      "within_borough_grouping": -0.012935716043822555,
+      "within_band_grouping": -0.012320101826503099
+    },
+    {
+      "week": "2026-08-31",
+      "raw_change": -0.007093351654829466,
+      "mix": 0.002338240071718852,
+      "within": -0.009430868294500846,
+      "residual": -7.234320474718003e-07,
+      "within_std": -0.010318893960534235,
+      "within_borough_grouping": -0.00759022420812123,
+      "within_band_grouping": -0.006858191162482683
+    },
+    {
+      "week": "2026-09-07",
+      "raw_change": 0.0296315726147532,
+      "mix": -0.000456668384130434,
+      "within": 0.03008993548226373,
+      "residual": -1.6944833800963677e-06,
+      "within_std": 0.029753068173609752,
+      "within_borough_grouping": 0.02997164432747366,
+      "within_band_grouping": 0.028903361216274858
+    },
+    {
+      "week": "2026-09-14",
+      "raw_change": 0.021568158303041776,
+      "mix": -0.0019252102308399128,
+      "within": 0.023494278685776047,
+      "residual": -9.101518943580023e-07,
+      "within_std": 0.022761242516004313,
+      "within_borough_grouping": 0.022204540875969448,
+      "within_band_grouping": 0.02095642723221204
+    },
+    {
+      "week": "2026-09-21",
+      "raw_change": 0.008329051381341851,
+      "mix": -0.003271832633794142,
+      "within": 0.011604525516245521,
+      "residual": -3.64150110952928e-06,
+      "within_std": 0.011472993287425343,
+      "within_borough_grouping": 0.009799015652858989,
+      "within_band_grouping": 0.008454085011984585
+    },
+    {
+      "week": "2026-09-28",
+      "raw_change": 0.002111647147123294,
+      "mix": -0.0015862345284955162,
+      "within": 0.003698591847142878,
+      "residual": -7.101715240680727e-07,
+      "within_std": 0.0030822810278803643,
+      "within_borough_grouping": 0.00293384021670579,
+      "within_band_grouping": 0.0023325364121818924
+    },
+    {
+      "week": "2026-10-05",
+      "raw_change": -0.005373696068965275,
+      "mix": -0.002531092050892026,
+      "within": -0.002842273597373774,
+      "residual": -3.3042069947546507e-07,
+      "within_std": -0.0040510731224258755,
+      "within_borough_grouping": -0.0036916916901116735,
+      "within_band_grouping": -0.004530577374432052
+    },
+    {
+      "week": "2026-10-12",
+      "raw_change": -0.006508941326340709,
+      "mix": -0.0007702642627301567,
+      "within": -0.0057377487870989815,
+      "residual": -9.282765115704514e-07,
+      "within_std": -0.006333317491046866,
+      "within_borough_grouping": -0.006061877889914998,
+      "within_band_grouping": -0.006488571945436739
+    },
+    {
+      "week": "2026-10-19",
+      "raw_change": -0.004082109796280972,
+      "mix": -0.00022886228755507017,
+      "within": -0.0038529240859455946,
+      "residual": -3.234227803072809e-07,
+      "within_std": -0.004459697277113048,
+      "within_borough_grouping": -0.004342986872388589,
+      "within_band_grouping": -0.0042806611088966285
+    }
+  ],
+  "last_sunday": {
+    "day": "2026-10-25",
+    "n0": 5798353,
+    "late0": 761097,
+    "n1": 721095,
+    "late1": 82732,
+    "share0": 0.13126089425738655,
+    "share1": 0.11473106872187437,
+    "raw_change": -0.016529825535512174,
+    "mix": 7.871519149756545e-05,
+    "within": -0.016604540770788698,
+    "residual": -3.999956221040907e-06,
+    "within_std": -0.017741305994036293,
+    "common_share0": 0.9999741305850127,
+    "common_share1": 0.9999986132201721,
+    "n_cells": 2572,
+    "n_common_cells": 2551
+  },
+  "cohort_gap_by_hour": [
+    {
+      "hour": 0,
+      "late_share_pickup_cohort": 0.13624878756499334,
+      "late_share_request_cohort": 0.12379883787443235
+    },
+    {
+      "hour": 1,
+      "late_share_pickup_cohort": 0.1097518974960146,
+      "late_share_request_cohort": 0.10347210694509601
+    },
+    {
+      "hour": 2,
+      "late_share_pickup_cohort": 0.11494139310266956,
+      "late_share_request_cohort": 0.11251233274876049
+    },
+    {
+      "hour": 3,
+      "late_share_pickup_cohort": 0.13388666978482025,
+      "late_share_request_cohort": 0.14388070919510917
+    },
+    {
+      "hour": 4,
+      "late_share_pickup_cohort": 0.17105097835278893,
+      "late_share_request_cohort": 0.16512256486135668
+    },
+    {
+      "hour": 5,
+      "late_share_pickup_cohort": 0.12439154190336274,
+      "late_share_request_cohort": 0.12506976112676588
+    },
+    {
+      "hour": 6,
+      "late_share_pickup_cohort": 0.11390947544583979,
+      "late_share_request_cohort": 0.12378271932179202
+    },
+    {
+      "hour": 7,
+      "late_share_pickup_cohort": 0.13241230145476363,
+      "late_share_request_cohort": 0.13964890367541963
+    },
+    {
+      "hour": 8,
+      "late_share_pickup_cohort": 0.10574828387955683,
+      "late_share_request_cohort": 0.09595235167305212
+    },
+    {
+      "hour": 9,
+      "late_share_pickup_cohort": 0.06639488414628018,
+      "late_share_request_cohort": 0.06000460144791433
+    },
+    {
+      "hour": 10,
+      "late_share_pickup_cohort": 0.05485470189281553,
+      "late_share_request_cohort": 0.05361978214952657
+    },
+    {
+      "hour": 11,
+      "late_share_pickup_cohort": 0.057131646310701986,
+      "late_share_request_cohort": 0.059617603851951875
+    },
+    {
+      "hour": 12,
+      "late_share_pickup_cohort": 0.06949866785648325,
+      "late_share_request_cohort": 0.07180555819840319
+    },
+    {
+      "hour": 13,
+      "late_share_pickup_cohort": 0.08017139215151328,
+      "late_share_request_cohort": 0.08312314466403548
+    },
+    {
+      "hour": 14,
+      "late_share_pickup_cohort": 0.09098422673758715,
+      "late_share_request_cohort": 0.09453463875877859
+    },
+    {
+      "hour": 15,
+      "late_share_pickup_cohort": 0.0918429328925209,
+      "late_share_request_cohort": 0.08924944736811113
+    },
+    {
+      "hour": 16,
+      "late_share_pickup_cohort": 0.08658627471046842,
+      "late_share_request_cohort": 0.08898294509434553
+    },
+    {
+      "hour": 17,
+      "late_share_pickup_cohort": 0.09670697341038259,
+      "late_share_request_cohort": 0.09763318890934201
+    },
+    {
+      "hour": 18,
+      "late_share_pickup_cohort": 0.09249252100083492,
+      "late_share_request_cohort": 0.0911789740528704
+    },
+    {
+      "hour": 19,
+      "late_share_pickup_cohort": 0.08710795675872027,
+      "late_share_request_cohort": 0.08662182870027386
+    },
+    {
+      "hour": 20,
+      "late_share_pickup_cohort": 0.09099917278921896,
+      "late_share_request_cohort": 0.09127460086687042
+    },
+    {
+      "hour": 21,
+      "late_share_pickup_cohort": 0.10085845778829788,
+      "late_share_request_cohort": 0.1059740438612324
+    },
+    {
+      "hour": 22,
+      "late_share_pickup_cohort": 0.1272124646480118,
+      "late_share_request_cohort": 0.1303926154604268
+    },
+    {
+      "hour": 23,
+      "late_share_pickup_cohort": 0.1426674169430944,
+      "late_share_request_cohort": 0.14081090942291996
+    }
+  ],
+  "histogram_error": {
+    "2026-03": {
+      "rides": 107719,
+      "p50_exact_min": 4.416666666666667,
+      "p50_histogram_min": 4.458062252838372,
+      "p90_exact_min": 10.216666666666667,
+      "p90_histogram_min": 10.252015065913373,
+      "abs_error_p50_min": 0.04139558617170547,
+      "abs_error_p90_min": 0.03534839924670585
+    },
+    "2026-10": {
+      "rides": 111071,
+      "p50_exact_min": 4.633333333333334,
+      "p50_histogram_min": 4.6593783426665825,
+      "p90_exact_min": 10.316666666666666,
+      "p90_histogram_min": 10.362933146657335,
+      "abs_error_p50_min": 0.026045009333248714,
+      "abs_error_p90_min": 0.046266479990668685
+    }
+  },
+  "sql_cross_check": {
+    "rows_compared": 11132,
+    "rows_pandas": 11217,
+    "rows_without_common_support": 85,
+    "rows_unexplained": 0,
+    "eligible_rows_not_compared": 0,
+    "max_abs_diff_raw_change": 0.0,
+    "max_abs_diff_mix": 2.7755575615628914e-17,
+    "max_abs_diff_within": 5.551115123125783e-17
+  },
+  "support_coverage": [
+    {
+      "support": "200/800",
+      "eligible_zone_weeks": 10896,
+      "zone_weeks": 11217,
+      "share_of_rides": 0.9999076070875933,
+      "share_of_positive_excess": 0.9998262372008139
+    },
+    {
+      "support": "100/400",
+      "eligible_zone_weeks": 11005,
+      "zone_weeks": 11217,
+      "share_of_rides": 0.9999930748869865,
+      "share_of_positive_excess": 0.9999633403719295
+    },
+    {
+      "support": "500/2000",
+      "eligible_zone_weeks": 10686,
+      "zone_weeks": 11217,
+      "share_of_rides": 0.9995656439423285,
+      "share_of_positive_excess": 0.999336045508863
+    }
+  ],
+  "sensitivity": [
+    {
+      "variant": "primary",
+      "rides": 245479494,
+      "late": 24076368,
+      "late_share": 0.09807893770548509,
+      "within_corr_with_primary": 1.0,
+      "top5_overlap_with_primary": 1.0
+    },
+    {
+      "variant": "exclude waits > 120 min",
+      "rides": 245477889,
+      "late": 24074763,
+      "late_share": 0.09807304070469662,
+      "within_corr_with_primary": 0.9999997372764671,
+      "top5_overlap_with_primary": 1.0
+    },
+    {
+      "variant": "exclude waits > 60 min",
+      "rides": 245465087,
+      "late": 24061961,
+      "late_share": 0.0980260015551621,
+      "within_corr_with_primary": 0.9994397876902198,
+      "top5_overlap_with_primary": 0.9953488372093022
+    },
+    {
+      "variant": "exclude clock-change hours",
+      "rides": 245417175,
+      "late": 24066823,
+      "late_share": 0.09806495001826991,
+      "within_corr_with_primary": 0.9999908786650022,
+      "top5_overlap_with_primary": 0.9953488372093022
+    },
+    {
+      "variant": "keep duplicates",
+      "rides": 245479496,
+      "late": 24076369,
+      "late_share": 0.09807894098006459,
+      "within_corr_with_primary": 0.999999948451965,
+      "top5_overlap_with_primary": 1.0
+    }
+  ],
+  "challenge_zone_weeks": {
+    "eligible_zone_weeks": 10896,
+    "alerts_searched": 1831,
+    "counts": {
+      "survives": 1805,
+      "attenuation": 24,
+      "reversal": 2
+    },
+    "strongest_reversal": [
+      {
+        "week": "2026-05-04",
+        "zone": 34,
+        "n0": 32654,
+        "late0": 5491,
+        "n1": 6603,
+        "late1": 1260,
+        "share0": 0.16815704048508606,
+        "share1": 0.19082235347569287,
+        "raw_change": 0.022665312990606812,
+        "mix": 0.02721415730346104,
+        "within": -0.004548844312854225,
+        "residual": -3.469446951953614e-18,
+        "within_std": -0.007563447819001577,
+        "common_share0": 1.0,
+        "common_share1": 1.0,
+        "n_cells": 20,
+        "n_common_cells": 20,
+        "excess_late": -10.130592046685525,
+        "excess_se": 33.54840110027373,
+        "eligible": true,
+        "borough": "Brooklyn",
+        "zone_name": "Brooklyn Navy Yard",
+        "raw_pp": 2.266531299060681,
+        "within_pp": -0.4548844312854225,
+        "mix_pp": 2.721415730346104,
+        "class": "reversal"
+      }
+    ],
+    "strongest_attenuation": [
+      {
+        "week": "2026-08-03",
+        "zone": 253,
+        "n0": 2443,
+        "late0": 471,
+        "n1": 434,
+        "late1": 133,
+        "share0": 0.19279574293900942,
+        "share1": 0.3064516129032258,
+        "raw_change": 0.1136558699642164,
+        "mix": 0.08088940914281889,
+        "within": 0.032766460821397496,
+        "residual": 6.938893903907228e-18,
+        "within_std": -0.026095351539847024,
+        "common_share0": 1.0,
+        "common_share1": 1.0,
+        "n_cells": 20,
+        "n_common_cells": 20,
+        "excess_late": 39.76667056126663,
+        "excess_se": 9.299106704107832,
+        "eligible": true,
+        "borough": "Queens",
+        "zone_name": "Willets Point",
+        "raw_pp": 11.365586996421639,
+        "within_pp": 3.2766460821397496,
+        "mix_pp": 8.088940914281888,
+        "class": "attenuation"
+      }
+    ],
+    "top_reversals": [
+      {
+        "week": "2026-05-04",
+        "zone": 34,
+        "n0": 32654,
+        "late0": 5491,
+        "n1": 6603,
+        "late1": 1260,
+        "share0": 0.16815704048508606,
+        "share1": 0.19082235347569287,
+        "raw_change": 0.022665312990606812,
+        "mix": 0.02721415730346104,
+        "within": -0.004548844312854225,
+        "residual": -3.469446951953614e-18,
+        "within_std": -0.007563447819001577,
+        "common_share0": 1.0,
+        "common_share1": 1.0,
+        "n_cells": 20,
+        "n_common_cells": 20,
+        "excess_late": -10.130592046685525,
+        "excess_se": 33.54840110027373,
+        "eligible": true,
+        "borough": "Brooklyn",
+        "zone_name": "Brooklyn Navy Yard",
+        "raw_pp": 2.266531299060681,
+        "within_pp": -0.4548844312854225,
+        "mix_pp": 2.721415730346104,
+        "class": "reversal"
+      },
+      {
+        "week": "2026-09-21",
+        "zone": 34,
+        "n0": 34797,
+        "late0": 5460,
+        "n1": 5795,
+        "late1": 1037,
+        "share0": 0.15691007845503924,
+        "share1": 0.17894736842105263,
+        "raw_change": 0.022037289966013396,
+        "mix": 0.023177315812385146,
+        "within": -0.0011400258463717303,
+        "residual": -1.951563910473908e-17,
+        "within_std": -0.02685356535981706,
+        "common_share0": 1.0,
+        "common_share1": 1.0,
+        "n_cells": 20,
+        "n_common_cells": 20,
+        "excess_late": 142.4035117006914,
+        "excess_se": 30.070456772111815,
+        "eligible": true,
+        "borough": "Brooklyn",
+        "zone_name": "Brooklyn Navy Yard",
+        "raw_pp": 2.2037289966013396,
+        "within_pp": -0.11400258463717303,
+        "mix_pp": 2.3177315812385144,
+        "class": "reversal"
+      }
+    ]
+  },
+  "challenge_city_days": {
+    "days_searched": 309,
+    "alert_days": 60,
+    "counts": {
+      "survives": 60
+    },
+    "strongest_reversal": [],
+    "largest_rise": [
+      {
+        "day": "2026-02-23",
+        "n0": 4608479,
+        "late0": 476783,
+        "n1": 157949,
+        "late1": 70318,
+        "share0": 0.10345777858594994,
+        "share1": 0.4451943348802462,
+        "raw_change": 0.3417365562942962,
+        "mix": -0.051581747192986804,
+        "within": 0.39351933009945544,
+        "residual": -0.0002010266121724169,
+        "within_std": 0.43258307347835967,
+        "common_share0": 0.9986958820903816,
+        "common_share1": 1.0,
+        "n_cells": 2569,
+        "n_common_cells": 2463,
+        "raw_pp": 34.173655629429625,
+        "within_pp": 39.35193300994555,
+        "mix_pp": -5.15817471929868,
+        "class": "survives"
+      }
+    ]
+  },
+  "replay": {
+    "weeks": {
+      "decision_weeks": 42,
+      "dev": [
+        "2025-12-29",
+        "2026-07-20"
+      ],
+      "holdout": [
+        "2026-07-27",
+        "2026-10-12"
+      ]
+    },
+    "chosen_on_dev": {
+      "frozen_baseline": "last_week_excess",
+      "challenger": "challenger(z=1.28,abstain=False,shrink=True)"
+    },
+    "ceiling": {
+      "dev_oracle_over_best_baseline": 1.5510119649016003,
+      "holdout_oracle_over_strongest_baseline": 1.4668206239143278
+    },
+    "strongest_credible_baseline_on_holdout": "highest_volume",
+    "holdout_ratio_challenger_vs_strongest": 0.9112141088976564,
+    "holdout_ratio_challenger_vs_frozen": 1.0,
+    "bootstrap_vs_strongest": {
+      "a": "challenger(z=1.28,abstain=False,shrink=True)",
+      "b": "highest_volume",
+      "weeks": 12,
+      "ratio": 0.9112141088976564,
+      "ratio_ci90": [
+        0.6872795142906569,
+        1.1366242665929764
+      ],
+      "diff_per_week": -645.1257983665615,
+      "diff_ci90": [
+        -2322.651867488011,
+        875.3224995530335
+      ],
+      "weeks_a_better": 7,
+      "weeks_b_better": 5
+    },
+    "bootstrap_vs_frozen": {
+      "a": "challenger(z=1.28,abstain=False,shrink=True)",
+      "b": "last_week_excess",
+      "weeks": 12,
+      "ratio": 1.0,
+      "ratio_ci90": [
+        1.0,
+        1.0
+      ],
+      "diff_per_week": 0.0,
+      "diff_ci90": [
+        0.0,
+        0.0
+      ],
+      "weeks_a_better": 0,
+      "weeks_b_better": 0
+    },
+    "dev": [
+      {
+        "method": "oracle",
+        "captured": 234896.6119269111,
+        "oracle": 234896.6119269111,
+        "covered": 0.4169586788379096,
+        "precision": 0.8,
+        "wasted": 30,
+        "unused": 0,
+        "turnover": 0.7448275862068966,
+        "weeks": 30,
+        "capture": 1.0
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "captured": 152997.1285709428,
+        "oracle": 234896.6119269111,
+        "covered": 0.16791713198039468,
+        "precision": 0.4533333333333333,
+        "wasted": 82,
+        "unused": 0,
+        "turnover": 0.7241379310344828,
+        "weeks": 30,
+        "capture": 0.6513381666762753
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "captured": 152830.20186621908,
+        "oracle": 234896.6119269111,
+        "covered": 0.16679357102497114,
+        "precision": 0.4533333333333333,
+        "wasted": 82,
+        "unused": 0,
+        "turnover": 0.7241379310344828,
+        "weeks": 30,
+        "capture": 0.6506275276280814
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "captured": 151447.32422603425,
+        "oracle": 234896.6119269111,
+        "covered": 0.1665506399037189,
+        "precision": 0.4533333333333333,
+        "wasted": 82,
+        "unused": 0,
+        "turnover": 0.7448275862068966,
+        "weeks": 30,
+        "capture": 0.6447403518666229
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 151447.32422603425,
+        "oracle": 234896.6119269111,
+        "covered": 0.1665506399037189,
+        "precision": 0.4533333333333333,
+        "wasted": 82,
+        "unused": 0,
+        "turnover": 0.7448275862068966,
+        "weeks": 30,
+        "capture": 0.6447403518666229
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "captured": 151261.91434797173,
+        "oracle": 234896.6119269111,
+        "covered": 0.16795047510529718,
+        "precision": 0.44666666666666666,
+        "wasted": 83,
+        "unused": 0,
+        "turnover": 0.7379310344827585,
+        "weeks": 30,
+        "capture": 0.6439510263989563
+      },
+      {
+        "method": "highest_volume",
+        "captured": 147631.83933384635,
+        "oracle": 234896.6119269111,
+        "covered": 0.2439397240437439,
+        "precision": 0.3466666666666667,
+        "wasted": 98,
+        "unused": 0,
+        "turnover": 0.1793103448275862,
+        "weeks": 30,
+        "capture": 0.6284970997358723
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "captured": 142070.37360183898,
+        "oracle": 234896.6119269111,
+        "covered": 0.16619735395014074,
+        "precision": 0.48218390804597705,
+        "wasted": 71,
+        "unused": 14,
+        "turnover": 0.7166666666666667,
+        "weeks": 30,
+        "capture": 0.6048208717716399
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "captured": 139626.83465664688,
+        "oracle": 234896.6119269111,
+        "covered": 0.16647544307882944,
+        "precision": 0.5005747126436781,
+        "wasted": 66,
+        "unused": 22,
+        "turnover": 0.7117283950617285,
+        "weeks": 30,
+        "capture": 0.5944182570844924
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "captured": 137881.42768782916,
+        "oracle": 234896.6119269111,
+        "covered": 0.1589956999004611,
+        "precision": 0.5270114942528735,
+        "wasted": 61,
+        "unused": 28,
+        "turnover": 0.7012345679012346,
+        "weeks": 30,
+        "capture": 0.5869877243301042
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "captured": 137520.5159229875,
+        "oracle": 234896.6119269111,
+        "covered": 0.15968972105541956,
+        "precision": 0.553448275862069,
+        "wasted": 57,
+        "unused": 33,
+        "turnover": 0.6950617283950616,
+        "weeks": 30,
+        "capture": 0.5854512536169636
+      },
+      {
+        "method": "largest_raw_jump",
+        "captured": 58167.84520447535,
+        "oracle": 234896.6119269111,
+        "covered": 0.09809332769525603,
+        "precision": 0.3333333333333333,
+        "wasted": 100,
+        "unused": 0,
+        "turnover": 0.8827586206896553,
+        "weeks": 30,
+        "capture": 0.24763169092696186
+      },
+      {
+        "method": "highest_late_share",
+        "captured": 43864.7267493811,
+        "oracle": 234896.6119269111,
+        "covered": 0.09603497697687677,
+        "precision": 0.22000000000000003,
+        "wasted": 117,
+        "unused": 0,
+        "turnover": 0.22068965517241382,
+        "weeks": 30,
+        "capture": 0.18674056807183648
+      },
+      {
+        "method": "random",
+        "captured": 35241.745533758934,
+        "oracle": 234896.6119269111,
+        "covered": 0.016445109773145034,
+        "precision": 0.28,
+        "wasted": 108,
+        "unused": 0,
+        "turnover": 0.9862068965517242,
+        "weeks": 30,
+        "capture": 0.15003088058470815
+      }
+    ],
+    "holdout": [
+      {
+        "method": "oracle",
+        "captured": 127896.51341866732,
+        "oracle": 127896.51341866732,
+        "covered": 0.47366453478665993,
+        "precision": 0.8333333333333334,
+        "wasted": 10,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 1.0
+      },
+      {
+        "method": "highest_volume",
+        "captured": 87193.01551498866,
+        "oracle": 127896.51341866732,
+        "covered": 0.30289885756617835,
+        "precision": 0.3666666666666667,
+        "wasted": 38,
+        "unused": 0,
+        "turnover": 0.15,
+        "weeks": 12,
+        "capture": 0.6817466182957125
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "last_week_excess",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "captured": 79451.50593458992,
+        "oracle": 127896.51341866732,
+        "covered": 0.26433612385004873,
+        "precision": 0.3833333333333333,
+        "wasted": 37,
+        "unused": 0,
+        "turnover": 0.6833333333333332,
+        "weeks": 12,
+        "capture": 0.6212171372843184
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "captured": 79026.67467732025,
+        "oracle": 127896.51341866732,
+        "covered": 0.2581615441293354,
+        "precision": 0.4055555555555556,
+        "wasted": 35,
+        "unused": 2,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.6178954575456456
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "captured": 79026.67467732025,
+        "oracle": 127896.51341866732,
+        "covered": 0.2581615441293354,
+        "precision": 0.4055555555555556,
+        "wasted": 35,
+        "unused": 2,
+        "turnover": 0.7222222222222222,
+        "weeks": 12,
+        "capture": 0.6178954575456456
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "captured": 78144.0975669562,
+        "oracle": 127896.51341866732,
+        "covered": 0.2606680107105066,
+        "precision": 0.3666666666666667,
+        "wasted": 38,
+        "unused": 0,
+        "turnover": 0.7000000000000001,
+        "weeks": 12,
+        "capture": 0.6109947447210908
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "captured": 69226.21132021667,
+        "oracle": 127896.51341866732,
+        "covered": 0.24179651005757208,
+        "precision": 0.43194444444444446,
+        "wasted": 28,
+        "unused": 9,
+        "turnover": 0.7541666666666668,
+        "weeks": 12,
+        "capture": 0.5412673846206089
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "captured": 68952.25999020795,
+        "oracle": 127896.51341866732,
+        "covered": 0.2484753017750361,
+        "precision": 0.39999999999999997,
+        "wasted": 34,
+        "unused": 4,
+        "turnover": 0.7888888888888889,
+        "weeks": 12,
+        "capture": 0.5391254080906316
+      },
+      {
+        "method": "largest_raw_jump",
+        "captured": 48179.76672436643,
+        "oracle": 127896.51341866732,
+        "covered": 0.2171588907614077,
+        "precision": 0.45,
+        "wasted": 33,
+        "unused": 0,
+        "turnover": 0.8333333333333334,
+        "weeks": 12,
+        "capture": 0.3767089925794199
+      },
+      {
+        "method": "highest_late_share",
+        "captured": 38786.864066405506,
+        "oracle": 127896.51341866732,
+        "covered": 0.20742801003346548,
+        "precision": 0.25,
+        "wasted": 45,
+        "unused": 0,
+        "turnover": 0.13333333333333333,
+        "weeks": 12,
+        "capture": 0.30326756398305627
+      },
+      {
+        "method": "random",
+        "captured": 10848.607121997517,
+        "oracle": 127896.51341866732,
+        "covered": 0.021422269666057373,
+        "precision": 0.26666666666666666,
+        "wasted": 44,
+        "unused": 0,
+        "turnover": 0.9666666666666667,
+        "weeks": 12,
+        "capture": 0.08482332185620076
+      }
+    ],
+    "holdout_by_capacity": {
+      "3": [
+        {
+          "method": "oracle",
+          "captured": 104173.46473193962,
+          "oracle": 104173.46473193962,
+          "covered": 0.4087005495557537,
+          "precision": 0.9166666666666666,
+          "wasted": 3,
+          "unused": 0,
+          "turnover": 0.7222222222222222,
+          "weeks": 12,
+          "capture": 1.0
+        },
+        {
+          "method": "highest_volume",
+          "captured": 73978.1534956212,
+          "oracle": 104173.46473193962,
+          "covered": 0.2817343868434529,
+          "precision": 0.4166666666666667,
+          "wasted": 21,
+          "unused": 0,
+          "turnover": 0.1111111111111111,
+          "weeks": 12,
+          "capture": 0.7101439285520804
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=False)",
+          "captured": 64477.15300769669,
+          "oracle": 104173.46473193962,
+          "covered": 0.23756825310958432,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.7222222222222222,
+          "weeks": 12,
+          "capture": 0.618940275948487
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=True)",
+          "captured": 64477.15300769669,
+          "oracle": 104173.46473193962,
+          "covered": 0.23756825310958432,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.7222222222222222,
+          "weeks": 12,
+          "capture": 0.618940275948487
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=True)",
+          "captured": 63745.02587457313,
+          "oracle": 104173.46473193962,
+          "covered": 0.23664337206587557,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.75,
+          "weeks": 12,
+          "capture": 0.6119123141253158
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=False)",
+          "captured": 63745.02587457313,
+          "oracle": 104173.46473193962,
+          "covered": 0.23664337206587557,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.75,
+          "weeks": 12,
+          "capture": 0.6119123141253158
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=False)",
+          "captured": 63745.02587457313,
+          "oracle": 104173.46473193962,
+          "covered": 0.23664337206587557,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.75,
+          "weeks": 12,
+          "capture": 0.6119123141253158
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=True)",
+          "captured": 63745.02587457313,
+          "oracle": 104173.46473193962,
+          "covered": 0.23664337206587557,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.75,
+          "weeks": 12,
+          "capture": 0.6119123141253158
+        },
+        {
+          "method": "last_week_excess",
+          "captured": 63745.02587457313,
+          "oracle": 104173.46473193962,
+          "covered": 0.23664337206587557,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.75,
+          "weeks": 12,
+          "capture": 0.6119123141253158
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=False)",
+          "captured": 56495.39337239147,
+          "oracle": 104173.46473193962,
+          "covered": 0.2325219917698573,
+          "precision": 0.38888888888888884,
+          "wasted": 22,
+          "unused": 0,
+          "turnover": 0.7777777777777777,
+          "weeks": 12,
+          "capture": 0.5423203837730278
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=True)",
+          "captured": 55596.29645490588,
+          "oracle": 104173.46473193962,
+          "covered": 0.22325982101824224,
+          "precision": 0.40277777777777773,
+          "wasted": 20,
+          "unused": 2,
+          "turnover": 0.7638888888888888,
+          "weeks": 12,
+          "capture": 0.5336896166213433
+        },
+        {
+          "method": "largest_raw_jump",
+          "captured": 40390.449956652796,
+          "oracle": 104173.46473193962,
+          "covered": 0.206267933664523,
+          "precision": 0.4166666666666667,
+          "wasted": 21,
+          "unused": 0,
+          "turnover": 0.8611111111111112,
+          "weeks": 12,
+          "capture": 0.38772301622669436
+        },
+        {
+          "method": "highest_late_share",
+          "captured": 21031.991850157974,
+          "oracle": 104173.46473193962,
+          "covered": 0.12375960936881307,
+          "precision": 0.2222222222222222,
+          "wasted": 28,
+          "unused": 0,
+          "turnover": 0.19444444444444442,
+          "weeks": 12,
+          "capture": 0.20189394587458276
+        },
+        {
+          "method": "random",
+          "captured": 11766.5144719891,
+          "oracle": 104173.46473193962,
+          "covered": 0.014052737393752917,
+          "precision": 0.3055555555555555,
+          "wasted": 25,
+          "unused": 0,
+          "turnover": 1.0,
+          "weeks": 12,
+          "capture": 0.11295116757676087
+        }
+      ],
+      "5": [
+        {
+          "method": "oracle",
+          "captured": 127896.51341866732,
+          "oracle": 127896.51341866732,
+          "covered": 0.47366453478665993,
+          "precision": 0.8333333333333334,
+          "wasted": 10,
+          "unused": 0,
+          "turnover": 0.6833333333333332,
+          "weeks": 12,
+          "capture": 1.0
+        },
+        {
+          "method": "highest_volume",
+          "captured": 87193.01551498866,
+          "oracle": 127896.51341866732,
+          "covered": 0.30289885756617835,
+          "precision": 0.3666666666666667,
+          "wasted": 38,
+          "unused": 0,
+          "turnover": 0.15,
+          "weeks": 12,
+          "capture": 0.6817466182957125
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=True)",
+          "captured": 79451.50593458992,
+          "oracle": 127896.51341866732,
+          "covered": 0.26433612385004873,
+          "precision": 0.3833333333333333,
+          "wasted": 37,
+          "unused": 0,
+          "turnover": 0.6833333333333332,
+          "weeks": 12,
+          "capture": 0.6212171372843184
+        },
+        {
+          "method": "last_week_excess",
+          "captured": 79451.50593458992,
+          "oracle": 127896.51341866732,
+          "covered": 0.26433612385004873,
+          "precision": 0.3833333333333333,
+          "wasted": 37,
+          "unused": 0,
+          "turnover": 0.6833333333333332,
+          "weeks": 12,
+          "capture": 0.6212171372843184
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=False)",
+          "captured": 79451.50593458992,
+          "oracle": 127896.51341866732,
+          "covered": 0.26433612385004873,
+          "precision": 0.3833333333333333,
+          "wasted": 37,
+          "unused": 0,
+          "turnover": 0.6833333333333332,
+          "weeks": 12,
+          "capture": 0.6212171372843184
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=True)",
+          "captured": 79451.50593458992,
+          "oracle": 127896.51341866732,
+          "covered": 0.26433612385004873,
+          "precision": 0.3833333333333333,
+          "wasted": 37,
+          "unused": 0,
+          "turnover": 0.6833333333333332,
+          "weeks": 12,
+          "capture": 0.6212171372843184
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=False)",
+          "captured": 79026.67467732025,
+          "oracle": 127896.51341866732,
+          "covered": 0.2581615441293354,
+          "precision": 0.4055555555555556,
+          "wasted": 35,
+          "unused": 2,
+          "turnover": 0.7222222222222222,
+          "weeks": 12,
+          "capture": 0.6178954575456456
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=True)",
+          "captured": 79026.67467732025,
+          "oracle": 127896.51341866732,
+          "covered": 0.2581615441293354,
+          "precision": 0.4055555555555556,
+          "wasted": 35,
+          "unused": 2,
+          "turnover": 0.7222222222222222,
+          "weeks": 12,
+          "capture": 0.6178954575456456
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=False)",
+          "captured": 78144.0975669562,
+          "oracle": 127896.51341866732,
+          "covered": 0.2606680107105066,
+          "precision": 0.3666666666666667,
+          "wasted": 38,
+          "unused": 0,
+          "turnover": 0.7000000000000001,
+          "weeks": 12,
+          "capture": 0.6109947447210908
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=True)",
+          "captured": 69226.21132021667,
+          "oracle": 127896.51341866732,
+          "covered": 0.24179651005757208,
+          "precision": 0.43194444444444446,
+          "wasted": 28,
+          "unused": 9,
+          "turnover": 0.7541666666666668,
+          "weeks": 12,
+          "capture": 0.5412673846206089
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=False)",
+          "captured": 68952.25999020795,
+          "oracle": 127896.51341866732,
+          "covered": 0.2484753017750361,
+          "precision": 0.39999999999999997,
+          "wasted": 34,
+          "unused": 4,
+          "turnover": 0.7888888888888889,
+          "weeks": 12,
+          "capture": 0.5391254080906316
+        },
+        {
+          "method": "largest_raw_jump",
+          "captured": 48179.76672436643,
+          "oracle": 127896.51341866732,
+          "covered": 0.2171588907614077,
+          "precision": 0.45,
+          "wasted": 33,
+          "unused": 0,
+          "turnover": 0.8333333333333334,
+          "weeks": 12,
+          "capture": 0.3767089925794199
+        },
+        {
+          "method": "highest_late_share",
+          "captured": 38786.864066405506,
+          "oracle": 127896.51341866732,
+          "covered": 0.20742801003346548,
+          "precision": 0.25,
+          "wasted": 45,
+          "unused": 0,
+          "turnover": 0.13333333333333333,
+          "weeks": 12,
+          "capture": 0.30326756398305627
+        },
+        {
+          "method": "random",
+          "captured": 10848.607121997517,
+          "oracle": 127896.51341866732,
+          "covered": 0.021422269666057373,
+          "precision": 0.26666666666666666,
+          "wasted": 44,
+          "unused": 0,
+          "turnover": 0.9666666666666667,
+          "weeks": 12,
+          "capture": 0.08482332185620076
+        }
+      ],
+      "10": [
+        {
+          "method": "oracle",
+          "captured": 171542.29445595117,
+          "oracle": 171542.29445595117,
+          "covered": 0.5670029677947513,
+          "precision": 0.7083333333333334,
+          "wasted": 35,
+          "unused": 0,
+          "turnover": 0.7083333333333334,
+          "weeks": 12,
+          "capture": 1.0
+        },
+        {
+          "method": "highest_volume",
+          "captured": 112764.9586123753,
+          "oracle": 171542.29445595117,
+          "covered": 0.32445994485657004,
+          "precision": 0.30833333333333335,
+          "wasted": 83,
+          "unused": 0,
+          "turnover": 0.125,
+          "weeks": 12,
+          "capture": 0.6573595099098504
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=True)",
+          "captured": 106444.63697420179,
+          "oracle": 171542.29445595117,
+          "covered": 0.31778880948870497,
+          "precision": 0.3833333333333333,
+          "wasted": 74,
+          "unused": 0,
+          "turnover": 0.7166666666666667,
+          "weeks": 12,
+          "capture": 0.6205154088196877
+        },
+        {
+          "method": "last_week_excess",
+          "captured": 106270.1719242659,
+          "oracle": 171542.29445595117,
+          "covered": 0.3183147871695064,
+          "precision": 0.3833333333333333,
+          "wasted": 74,
+          "unused": 0,
+          "turnover": 0.7083333333333334,
+          "weeks": 12,
+          "capture": 0.6194983707155327
+        },
+        {
+          "method": "challenger(z=0.0,abstain=False,shrink=False)",
+          "captured": 106270.1719242659,
+          "oracle": 171542.29445595117,
+          "covered": 0.3183147871695064,
+          "precision": 0.3833333333333333,
+          "wasted": 74,
+          "unused": 0,
+          "turnover": 0.7083333333333334,
+          "weeks": 12,
+          "capture": 0.6194983707155327
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=True)",
+          "captured": 105504.72480038952,
+          "oracle": 171542.29445595117,
+          "covered": 0.3101997565133651,
+          "precision": 0.375,
+          "wasted": 75,
+          "unused": 0,
+          "turnover": 0.7333333333333334,
+          "weeks": 12,
+          "capture": 0.6150362226120343
+        },
+        {
+          "method": "challenger(z=1.28,abstain=False,shrink=False)",
+          "captured": 103937.81155132795,
+          "oracle": 171542.29445595117,
+          "covered": 0.3116442517529165,
+          "precision": 0.3833333333333333,
+          "wasted": 74,
+          "unused": 0,
+          "turnover": 0.7166666666666667,
+          "weeks": 12,
+          "capture": 0.6059019548559041
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=True)",
+          "captured": 101846.38095665167,
+          "oracle": 171542.29445595117,
+          "covered": 0.2935846308848555,
+          "precision": 0.43373015873015874,
+          "wasted": 58,
+          "unused": 17,
+          "turnover": 0.776984126984127,
+          "weeks": 12,
+          "capture": 0.5937100309848304
+        },
+        {
+          "method": "challenger(z=0.0,abstain=True,shrink=False)",
+          "captured": 101828.29419832389,
+          "oracle": 171542.29445595117,
+          "covered": 0.2944540501607425,
+          "precision": 0.43412698412698414,
+          "wasted": 63,
+          "unused": 10,
+          "turnover": 0.7722222222222221,
+          "weeks": 12,
+          "capture": 0.5936045948392714
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=False)",
+          "captured": 91901.16509385697,
+          "oracle": 171542.29445595117,
+          "covered": 0.28554770654700196,
+          "precision": 0.4364087301587301,
+          "wasted": 51,
+          "unused": 28,
+          "turnover": 0.7860119047619047,
+          "weeks": 12,
+          "capture": 0.535734731690064
+        },
+        {
+          "method": "challenger(z=1.28,abstain=True,shrink=True)",
+          "captured": 90774.7987972186,
+          "oracle": 171542.29445595117,
+          "covered": 0.27375077296410727,
+          "precision": 0.4548611111111111,
+          "wasted": 44,
+          "unused": 36,
+          "turnover": 0.7687499999999999,
+          "weeks": 12,
+          "capture": 0.52916861748359
+        },
+        {
+          "method": "highest_late_share",
+          "captured": 66624.0181354021,
+          "oracle": 171542.29445595117,
+          "covered": 0.30554306821010074,
+          "precision": 0.26666666666666666,
+          "wasted": 88,
+          "unused": 0,
+          "turnover": 0.15833333333333335,
+          "weeks": 12,
+          "capture": 0.3883824589539339
+        },
+        {
+          "method": "largest_raw_jump",
+          "captured": 63006.501043437114,
+          "oracle": 171542.29445595117,
+          "covered": 0.2627456277143186,
+          "precision": 0.425,
+          "wasted": 69,
+          "unused": 0,
+          "turnover": 0.8083333333333332,
+          "weeks": 12,
+          "capture": 0.3672942654944842
+        },
+        {
+          "method": "random",
+          "captured": 13007.511717297259,
+          "oracle": 171542.29445595117,
+          "covered": 0.028316494183401788,
+          "precision": 0.20833333333333334,
+          "wasted": 95,
+          "unused": 0,
+          "turnover": 0.9666666666666667,
+          "weeks": 12,
+          "capture": 0.07582684934086237
+        }
+      ]
+    },
+    "holdout_by_borough": [
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22303.51456368221
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=False)",
+        "borough": "Queens",
+        "picks": 22,
+        "material": 11,
+        "captured": 54662.8168463779
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22303.51456368221
+      },
+      {
+        "method": "challenger(z=0.0,abstain=False,shrink=True)",
+        "borough": "Queens",
+        "picks": 22,
+        "material": 11,
+        "captured": 54662.8168463779
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22387.14441996492
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "borough": "Queens",
+        "picks": 19,
+        "material": 11,
+        "captured": 54154.3557328255
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=False)",
+        "borough": "Staten Island",
+        "picks": 1,
+        "material": 0,
+        "captured": 0.0
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22387.14441996492
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "borough": "Queens",
+        "picks": 19,
+        "material": 11,
+        "captured": 54154.3557328255
+      },
+      {
+        "method": "challenger(z=0.0,abstain=True,shrink=True)",
+        "borough": "Staten Island",
+        "picks": 1,
+        "material": 0,
+        "captured": 0.0
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "borough": "Brooklyn",
+        "picks": 12,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "borough": "Manhattan",
+        "picks": 25,
+        "material": 8,
+        "captured": 20996.10619604849
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=False)",
+        "borough": "Queens",
+        "picks": 22,
+        "material": 11,
+        "captured": 54662.8168463779
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22303.51456368221
+      },
+      {
+        "method": "challenger(z=1.28,abstain=False,shrink=True)",
+        "borough": "Queens",
+        "picks": 22,
+        "material": 11,
+        "captured": 54662.8168463779
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 4,
+        "captured": 3045.744360280774
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "borough": "Manhattan",
+        "picks": 23,
+        "material": 7,
+        "captured": 20094.783704076908
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "borough": "Queens",
+        "picks": 19,
+        "material": 11,
+        "captured": 45743.31838368955
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=False)",
+        "borough": "Staten Island",
+        "picks": 2,
+        "material": 0,
+        "captured": 0.0
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 5,
+        "captured": 3078.7560963745605
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "borough": "Manhattan",
+        "picks": 22,
+        "material": 8,
+        "captured": 21402.192071710626
+      },
+      {
+        "method": "challenger(z=1.28,abstain=True,shrink=True)",
+        "borough": "Queens",
+        "picks": 17,
+        "material": 10,
+        "captured": 44676.84960997074
+      },
+      {
+        "method": "highest_late_share",
+        "borough": "Bronx",
+        "picks": 12,
+        "material": 3,
+        "captured": 114.72870724578854
+      },
+      {
+        "method": "highest_late_share",
+        "borough": "Brooklyn",
+        "picks": 1,
+        "material": 1,
+        "captured": 33.01173609378665
+      },
+      {
+        "method": "highest_late_share",
+        "borough": "Manhattan",
+        "picks": 4,
+        "material": 0,
+        "captured": 0.0
+      },
+      {
+        "method": "highest_late_share",
+        "borough": "Queens",
+        "picks": 43,
+        "material": 11,
+        "captured": 38639.12362306593
+      },
+      {
+        "method": "highest_volume",
+        "borough": "Brooklyn",
+        "picks": 20,
+        "material": 5,
+        "captured": 10725.550134643689
+      },
+      {
+        "method": "highest_volume",
+        "borough": "Manhattan",
+        "picks": 16,
+        "material": 6,
+        "captured": 14680.745843923462
+      },
+      {
+        "method": "highest_volume",
+        "borough": "Queens",
+        "picks": 24,
+        "material": 11,
+        "captured": 61786.719536421515
+      },
+      {
+        "method": "largest_raw_jump",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "largest_raw_jump",
+        "borough": "Brooklyn",
+        "picks": 17,
+        "material": 10,
+        "captured": 4067.750875062534
+      },
+      {
+        "method": "largest_raw_jump",
+        "borough": "Manhattan",
+        "picks": 17,
+        "material": 7,
+        "captured": 5854.478139677093
+      },
+      {
+        "method": "largest_raw_jump",
+        "borough": "Queens",
+        "picks": 21,
+        "material": 9,
+        "captured": 38027.593711682945
+      },
+      {
+        "method": "largest_raw_jump",
+        "borough": "Staten Island",
+        "picks": 4,
+        "material": 1,
+        "captured": 161.5304557831256
+      },
+      {
+        "method": "last_week_excess",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 0,
+        "captured": 68.41354216073933
+      },
+      {
+        "method": "last_week_excess",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 3,
+        "captured": 2416.7609823690923
+      },
+      {
+        "method": "last_week_excess",
+        "borough": "Manhattan",
+        "picks": 26,
+        "material": 9,
+        "captured": 22303.51456368221
+      },
+      {
+        "method": "last_week_excess",
+        "borough": "Queens",
+        "picks": 22,
+        "material": 11,
+        "captured": 54662.8168463779
+      },
+      {
+        "method": "oracle",
+        "borough": "Bronx",
+        "picks": 1,
+        "material": 1,
+        "captured": 1077.5384359332452
+      },
+      {
+        "method": "oracle",
+        "borough": "Brooklyn",
+        "picks": 11,
+        "material": 9,
+        "captured": 14375.148245461125
+      },
+      {
+        "method": "oracle",
+        "borough": "Manhattan",
+        "picks": 27,
+        "material": 23,
+        "captured": 44915.443129322965
+      },
+      {
+        "method": "oracle",
+        "borough": "Queens",
+        "picks": 21,
+        "material": 17,
+        "captured": 67528.38360795
+      },
+      {
+        "method": "random",
+        "borough": "Bronx",
+        "picks": 8,
+        "material": 0,
+        "captured": 17.657197274948203
+      },
+      {
+        "method": "random",
+        "borough": "Brooklyn",
+        "picks": 13,
+        "material": 5,
+        "captured": 2437.6501767343107
+      },
+      {
+        "method": "random",
+        "borough": "Manhattan",
+        "picks": 17,
+        "material": 8,
+        "captured": 7187.88335402412
+      },
+      {
+        "method": "random",
+        "borough": "Queens",
+        "picks": 20,
+        "material": 3,
+        "captured": 1137.9136472164882
+      },
+      {
+        "method": "random",
+        "borough": "Staten Island",
+        "picks": 2,
+        "material": 0,
+        "captured": 67.5027467476491
+      }
+    ]
+  }
+}

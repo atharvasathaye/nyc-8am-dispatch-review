@@ -160,6 +160,7 @@ class Results:
         p = self.picks[(self.picks["week"] == pd.Timestamp(week)) & (self.picks["k"] == C.REVIEWS_PER_WEEK)
                        & (self.picks["method"] == self.chosen)].sort_values("rank")
         vals = {f"rank{int(r.rank)}_zone": int(r.zone) for r in p.itertuples()}
+        vals.update({f"rank{int(r.rank)}": int(r.rank) for r in p.itertuples()})   # so "number 2" is backed
         vals["n_picked"] = len(p)
         return Evidence(f"P:replay_picks[{pd.Timestamp(week).date()},{self.chosen}]", "top_five",
                         {"week": str(pd.Timestamp(week).date())}, vals, {})

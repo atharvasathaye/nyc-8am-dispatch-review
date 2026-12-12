@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Late-pickup brief, week of 12 Oct 2026</title>
+<style>
+@page { size: letter; margin: 0.5in; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #191919; margin: 0;
+       font-size: 12.5px; line-height: 1.45; max-width: 7.5in; }
+h1 { font-size: 20px; margin: 0 0 2px; } h2 { font-size: 14px; margin: 16px 0 6px; }
+.sub { color: #555; margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kpi { border: 1px solid #ddd; border-radius: 6px; padding: 8px; }
+.kpi b { display: block; font-size: 18px; } .kpi span { color: #555; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+th, td { border-bottom: 1px solid #e5e5e5; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { color: #555; font-weight: 600; } td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: #555; font-size: 11px; } .decision { border-left: 4px solid #257de0; padding: 6px 10px; background: #f5f8fc; }
+@media (max-width: 600px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+@media print { .decision { background: none; } }
+</style></head><body>
+<h1>Late pickups: week of 12 October 2026</h1>
+<p class="sub">Monday 8 AM review. Late = more than 10 minutes from request to pickup (hypothetical rule). Five
+investigations per week (hypothetical capacity). NYC TLC High Volume FHV trip records; a historical replay.</p>
+<div class="kpis"><div class='kpi'><b>-0.7</b><span>city change vs 8 prior weeks (pts)</span></div><div class='kpi'><b>-0.6</b><span>like-for-like change (pts)</span></div><div class='kpi'><b>62%</b><span>holdout capture, ranking used</span></div><div class='kpi'><b>0.91x</b><span>vs strongest simple ranking (highest_volume)</span></div></div>
+<h2>This week's investigations</h2><table><thead><tr><th>#</th><th>Zone</th><th>Rides</th><th>Late</th><th>Raw pts</th><th>Mix pts</th><th>Like-for-like pts</th><th>Extra late rides</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td>LaGuardia Airport<br><span class='note'>Queens</span></td><td class='n'>108,538</td><td class='n'>40.6%</td><td class='n'>+12.6</td><td class='n'>-0.0</td><td class='n'>+12.6</td><td class='n'>13674</td><td>Investigate</td></tr><tr><td>2</td><td>Union Sq<br><span class='note'>Manhattan</span></td><td class='n'>47,808</td><td class='n'>7.3%</td><td class='n'>+1.2</td><td class='n'>+0.0</td><td class='n'>+1.1</td><td class='n'>544</td><td>Watch</td></tr><tr><td>3</td><td>Times Sq/Theatre District<br><span class='note'>Manhattan</span></td><td class='n'>58,493</td><td class='n'>11.3%</td><td class='n'>+1.0</td><td class='n'>+0.1</td><td class='n'>+0.9</td><td class='n'>502</td><td>Watch</td></tr><tr><td>4</td><td>Washington Heights South<br><span class='note'>Manhattan</span></td><td class='n'>37,429</td><td class='n'>13.0%</td><td class='n'>+1.4</td><td class='n'>+0.2</td><td class='n'>+1.2</td><td class='n'>467</td><td>Investigate</td></tr><tr><td>5</td><td>Hamilton Heights<br><span class='note'>Manhattan</span></td><td class='n'>21,475</td><td class='n'>14.7%</td><td class='n'>+1.5</td><td class='n'>+0.2</td><td class='n'>+1.3</td><td class='n'>285</td><td>Investigate</td></tr></tbody></table>
+<p class="note">Like-for-like = change within the same time band and provider, with ride mix held at its baseline shares.
+Extra late rides = late pickups above each cell's 8-week rate. Ranking: challenger(z=1.28,abstain=False,shrink=True), frozen on development weeks.</p>
+<h2>Decision</h2><div class="decision">Keep the simple ranking (highest_volume). The mix-adjusted ranking captured 0.91x of it on the holdout.</div>
+<h2>What this cannot tell you</h2>
+<p class="note">Trip records show waits, not causes: no driver supply, no cancelled or unfulfilled requests, no weather or events.
+An investigation's benefit is not measured. Zone-week searches are exploratory.</p>
+</body></html>
