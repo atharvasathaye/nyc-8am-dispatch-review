@@ -339,6 +339,24 @@ def page_whatif():
     st.dataframe(rows, hide_index=True, width="stretch")
 
 
+def page_ask():
+    if missing():
+        return
+    from dispatch_review.reliability.assistant import Assistant, Results
+
+    st.title("Ask about the late-pickup review")
+    st.caption("Answers come only from fixed functions over the saved results. Every number is checked against "
+               "the evidence before it is shown, and each answer lists its sources.")
+    examples = ["What should we investigate this week?", "Why is number 1 on the list?", "Did the ranking beat the simple baselines?",
+                "Did any alert reverse once mix was held constant?", "How many records were excluded?", "What counts as late?"]
+    pick = st.selectbox("Example questions", ["(type your own)"] + examples)
+    q = st.text_input("Question", value="" if pick == "(type your own)" else pick)
+    if q:
+        ans = Assistant(Results(rdir())).ask(q)
+        st.markdown(ans.text.replace("\n", "  \n"))
+        st.caption(f"Route: {ans.route}. Numbers checked: {ans.checked_numbers}.")
+
+
 def page_brief():
     if missing():
         return
@@ -352,5 +370,5 @@ def page_brief():
 PAGES = {
     "monday": ("8 AM Monday", page_monday), "challenge": ("Challenge this alert", page_challenge),
     "replay": ("Replay", page_replay), "trust": ("Data trust", page_trust),
-    "what-if": ("What-if capacity", page_whatif), "brief": ("Operations brief", page_brief),
+    "what-if": ("What-if capacity", page_whatif), "ask-review": ("Ask", page_ask), "brief": ("Operations brief", page_brief),
 }
