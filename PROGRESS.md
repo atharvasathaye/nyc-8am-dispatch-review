@@ -29,6 +29,8 @@ Dev synthetic warehouse (never report its numbers): `DR_WAREHOUSE=/home/user/dev
 4. Screenshots of the app on real data; fill case study, LinkedIn post, portfolio blurb, resume bullets, interview talking points with real numbers only.
 5. Clean-environment reproducibility check (fresh venv from requirements, CI green).
 
-## Still to write before the repo exists
-- Case study / LinkedIn / portfolio / resume bullets / talking points drafts with placeholders for real numbers
-  (no Purdue mention; never name the Accenture client).
+## Presentation drafts (private, outside the repo)
+- /mnt/project-files/dispatch-review-presentation/: case study, LinkedIn post, portfolio blurb, resume entry (LaTeX),
+  interview talking points. Placeholders [[...]] filled only from reports/results.md after the real-data run.
+  No university research mention; never name the consulting client. Post/publish only on Atharva's yes.
+- Counts that are true now: 80 pytest tests, 57 dbt tests, 21 dbt models, 58 agent eval cases, 13 engineering-log entries.
