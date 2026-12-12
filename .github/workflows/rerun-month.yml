@@ -1,0 +1,57 @@
+name: rerun-month
+
+# Reprocess one month from a fresh download in a throwaway warehouse and compare its
+# pickup-cohort aggregate with the published snapshot, key by key. The comparison is
+# committed to the data-snapshot branch as reruns/<month>.json.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "YYYY-MM"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DR_SNAPSHOT_DIR: ${{ github.workspace }}/snapshot
+      DR_DUCKDB_MEMORY: 5GB
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the snapshot
+        run: |
+          git fetch --depth 1 origin data-snapshot
+          git worktree add snapshot origin/data-snapshot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Rerun and compare
+        id: rerun
+        run: |
+          set +e
+          python -m dispatch_review.cli rerun --month "${{ inputs.month }}"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit the comparison
+        run: |
+          cd snapshot
+          git config user.name "data-refresh bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reruns
+          git commit -q -m "rerun ${{ inputs.month }} from ${GITHUB_SHA::7}" || echo "nothing changed"
+          git push origin HEAD:data-snapshot
+      - name: Fail if the aggregates differ
+        if: ${{ steps.rerun.outputs.exit_code != '0' }}
+        run: exit 1

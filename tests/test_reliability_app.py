@@ -6,7 +6,6 @@ import pytest
 
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
-
 from test_app import APP_DIR  # noqa: E402
 
 PAGES = ["monday", "challenge", "replay", "trust", "what-if", "brief"]

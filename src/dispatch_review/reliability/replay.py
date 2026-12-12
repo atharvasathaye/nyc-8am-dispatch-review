@@ -162,7 +162,7 @@ def paired_bootstrap(metrics: pd.DataFrame, weeks_: list, a: str, b: str, k: int
 
 def choose_on_dev(metrics: pd.DataFrame, dev: list, k: int = C.REVIEWS_PER_WEEK) -> dict:
     s = summarise(metrics, dev, k).set_index("method")
-    base = s.loc[[b for b in BASELINES if b in s.index]]
+    base = s.loc[[b for b in BASELINES if b in s.index and b != "random"]]   # random is a floor, not a policy
     chal = s.loc[[g.name for g in GRID if g.name in s.index]]
     return {"frozen_baseline": base["captured"].idxmax(), "challenger": chal["captured"].idxmax()}
 
