@@ -1,5 +1,5 @@
 {#
-  Wait-time histogram bins (minutes): 0-1, 1-2, ..., 19-20, 20-25, 25-30, 30-35, 35-40, 40-45.
+  Wait-time histogram bins (minutes): 0-1, 1-2, ..., 19-20, 20-25, 25-30, 30-35, 35-40, 40-45 (each [lo, hi), the last [40, 45]).
   Storing a histogram instead of percentiles keeps the aggregate additive: p50/p90 can be
   recomputed at any roll-up (zone, borough, city; hour, daypart, day) without trip-level data.
 #}
@@ -10,8 +10,9 @@
 {% macro wait_histogram_columns(wait_minutes_expr, valid_expr) -%}
   {%- set edges = wait_bin_edges() -%}
   {%- for i in range(edges | length - 1) %}
+    {#- the last bin is closed on the right: a wait of exactly the cap (45:00) is valid #}
     count(*) filter (where {{ valid_expr }} and {{ wait_minutes_expr }} >= {{ edges[i] }}
-                     and {{ wait_minutes_expr }} < {{ edges[i+1] }}) as wait_bin_{{ '%02d' % i }}{% if not loop.last %},{% endif %}
+                     and {{ wait_minutes_expr }} {{ '<=' if loop.last else '<' }} {{ edges[i+1] }}) as wait_bin_{{ '%02d' % i }}{% if not loop.last %},{% endif %}
   {%- endfor %}
 {%- endmacro %}
 

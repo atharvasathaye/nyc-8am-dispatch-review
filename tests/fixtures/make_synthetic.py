@@ -95,6 +95,13 @@ def _month_trips(month: str, rng: np.random.Generator, per_day: int) -> pd.DataF
     df.loc[neg, "pickup_datetime"] = df.loc[neg, "request_datetime"] - pd.Timedelta(minutes=3)
     sched = df.sample(frac=0.0005, random_state=3).index
     df.loc[sched, "pickup_datetime"] = df.loc[sched, "request_datetime"] + pd.Timedelta(hours=3)
+    # boundary waits: exactly 0 s and exactly the 45-minute cap (both valid). Real TLC data has
+    # them; the first fixture did not, and the histogram dropped the 45:00 trips (engineering log #16).
+    edge = df.sample(n=6, random_state=4).index
+    df.loc[edge[:3], "pickup_datetime"] = df.loc[edge[:3], "request_datetime"]
+    df.loc[edge[3:], "pickup_datetime"] = df.loc[edge[3:], "request_datetime"] + pd.Timedelta(minutes=45)
+    df.loc[edge, "on_scene_datetime"] = df.loc[edge, "pickup_datetime"]
+    df.loc[edge, "dropoff_datetime"] = df.loc[edge, "pickup_datetime"] + pd.Timedelta(minutes=10)
     df = pd.concat([df, dups], ignore_index=True)
     if month == "2026-03":  # one trip spanning the spring-forward gap: 01:55 -> 03:05 = 10 real minutes
         row = df.iloc[[0]].copy()
