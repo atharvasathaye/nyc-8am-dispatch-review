@@ -1,0 +1,753 @@
+{
+  "synthetic": false,
+  "params": {
+    "baseline_weeks": 4,
+    "min_trips": 30,
+    "flag_min_excess_minutes": 1.0,
+    "flag_min_z": 2.0,
+    "include_tail_to_60": false,
+    "weights": {
+      "severity": 0.35,
+      "volume": 0.25,
+      "persistence": 0.25,
+      "confidence": 0.15
+    },
+    "severity_cap_minutes": 5.0,
+    "volume_cap_trips": 2000.0,
+    "confidence_cap_z": 6.0,
+    "persistence_window_days": 7
+  },
+  "split": {
+    "train_start": "2025-11-29",
+    "val_start": "2026-07-12",
+    "test_start": "2026-09-06",
+    "end": "2026-10-31"
+  },
+  "expected_wait_models": {
+    "split": {
+      "train_start": "2025-11-29",
+      "val_start": "2026-07-12",
+      "test_start": "2026-09-06",
+      "end": "2026-10-31"
+    },
+    "n_cells": {
+      "train": 268639,
+      "validation": 67392,
+      "test": 67134
+    },
+    "windows": {
+      "validation": {
+        "noise_floor_wmae_min": 0.10310807619839195,
+        "models": [
+          {
+            "model": "yesterday",
+            "wmae_min": 0.6376891741092713,
+            "coverage": 1.0
+          },
+          {
+            "model": "same_weekday_last_week",
+            "wmae_min": 0.5500474333108742,
+            "coverage": 1.0
+          },
+          {
+            "model": "trailing_28d",
+            "wmae_min": 0.5828828756608668,
+            "coverage": 1.0
+          },
+          {
+            "model": "same_weekday_4wk (production baseline)",
+            "wmae_min": 0.4911304665138653,
+            "coverage": 1.0
+          },
+          {
+            "model": "mix_adjusted_4wk (production expectation)",
+            "wmae_min": 0.4872066289443404,
+            "coverage": 1.0
+          },
+          {
+            "model": "ridge",
+            "wmae_min": 0.45892957243095883,
+            "coverage": 1.0
+          },
+          {
+            "model": "lightgbm",
+            "wmae_min": 0.41786928929586226,
+            "coverage": 1.0
+          }
+        ]
+      },
+      "test": {
+        "noise_floor_wmae_min": 0.10254692023415679,
+        "models": [
+          {
+            "model": "yesterday",
+            "wmae_min": 0.7021105306592427,
+            "coverage": 0.9999851044180296
+          },
+          {
+            "model": "same_weekday_last_week",
+            "wmae_min": 0.6062871218808765,
+            "coverage": 1.0
+          },
+          {
+            "model": "trailing_28d",
+            "wmae_min": 0.6912250316447679,
+            "coverage": 1.0
+          },
+          {
+            "model": "same_weekday_4wk (production baseline)",
+            "wmae_min": 0.5715400133414507,
+            "coverage": 1.0
+          },
+          {
+            "model": "mix_adjusted_4wk (production expectation)",
+            "wmae_min": 0.5701887774338856,
+            "coverage": 1.0
+          },
+          {
+            "model": "ridge",
+            "wmae_min": 0.48390457599238845,
+            "coverage": 1.0
+          },
+          {
+            "model": "lightgbm",
+            "wmae_min": 0.45611780622000314,
+            "coverage": 1.0
+          }
+        ]
+      }
+    },
+    "lightgbm_best_iteration": 371,
+    "lightgbm_top_features": {
+      "yesterday_mean_min": 0.3895,
+      "trailing_7d_mean_min": 0.1986,
+      "expected_mix_wait_min": 0.0939,
+      "base_wait_mean_min": 0.0712,
+      "demand_change_pct": 0.049,
+      "avg_temp_c": 0.0334,
+      "snowfall_cm": 0.0316,
+      "last_week_mean_min": 0.0264,
+      "location_id": 0.0205,
+      "day_of_week": 0.012
+    },
+    "lightgbm_residual_sigma_min": 0.5907304569442169
+  },
+  "error_analysis_production": {
+    "recall_by_daypart": {
+      "am_peak": 0.358,
+      "evening": 0.313,
+      "midday": 0.318,
+      "overnight": 0.348,
+      "pm_peak": 0.345
+    },
+    "recall_by_volume_band": {
+      "(234.0, 484.0]": 0.314,
+      "(29.999, 234.0]": 0.2,
+      "(484.0, 812.5]": 0.379,
+      "(812.5, 4718.0]": 0.45
+    },
+    "recall_by_noise_band": {
+      "(0.067, 0.125]": 0.45,
+      "(0.125, 0.174]": 0.35,
+      "(0.174, 0.253]": 0.336,
+      "(0.253, 1.178]": 0.207
+    },
+    "recall_by_delta": {
+      "1.0": 0.021,
+      "2.0": 0.176,
+      "3.0": 0.377,
+      "5.0": 0.76
+    }
+  },
+  "decoy_realised_effects": {
+    "mix_effect_min_median": 0.25180520273812323,
+    "performance_effect_min_median": -0.09974515971365072,
+    "flagged_decoys_median_performance_effect": 3.205457660168686
+  },
+  "injection": {
+    "validation": [
+      {
+        "method": "highest_wait",
+        "problem_recall_at_5": 0.11607142857142858,
+        "decoy_rate_at_5": 0.0035714285714285713,
+        "recall_by_delta": {
+          "1.0": 0.007042253521126761,
+          "2.0": 0.014084507042253521,
+          "3.0": 0.06153846153846154,
+          "5.0": 0.3698630136986301
+        }
+      },
+      {
+        "method": "biggest_increase",
+        "problem_recall_at_5": 0.5339285714285714,
+        "decoy_rate_at_5": 0.007142857142857143,
+        "recall_by_delta": {
+          "1.0": 0.028169014084507043,
+          "2.0": 0.39436619718309857,
+          "3.0": 0.7384615384615385,
+          "5.0": 0.9794520547945206
+        }
+      },
+      {
+        "method": "increase_z (no mix adjustment)",
+        "problem_recall_at_5": 0.5571428571428572,
+        "decoy_rate_at_5": 0.01607142857142857,
+        "recall_by_delta": {
+          "1.0": 0.15492957746478872,
+          "2.0": 0.5140845070422535,
+          "3.0": 0.676923076923077,
+          "5.0": 0.8835616438356164
+        }
+      },
+      {
+        "method": "excess_rider_minutes (no mix adjustment)",
+        "problem_recall_at_5": 0.24464285714285713,
+        "decoy_rate_at_5": 0.019642857142857142,
+        "recall_by_delta": {
+          "1.0": 0.04225352112676056,
+          "2.0": 0.15492957746478872,
+          "3.0": 0.3076923076923077,
+          "5.0": 0.4726027397260274
+        }
+      },
+      {
+        "method": "trailing_28d_z (all weekdays)",
+        "problem_recall_at_5": 0.5196428571428572,
+        "decoy_rate_at_5": 0.02857142857142857,
+        "recall_by_delta": {
+          "1.0": 0.11267605633802817,
+          "2.0": 0.4788732394366197,
+          "3.0": 0.6615384615384615,
+          "5.0": 0.8287671232876712
+        }
+      },
+      {
+        "method": "isolation_forest",
+        "problem_recall_at_5": 0.3464285714285714,
+        "decoy_rate_at_5": 0.023214285714285715,
+        "recall_by_delta": {
+          "1.0": 0.014084507042253521,
+          "2.0": 0.04929577464788732,
+          "3.0": 0.35384615384615387,
+          "5.0": 0.952054794520548
+        }
+      },
+      {
+        "method": "mix_adjusted_z",
+        "problem_recall_at_5": 0.55,
+        "decoy_rate_at_5": 0.008928571428571428,
+        "recall_by_delta": {
+          "1.0": 0.15492957746478872,
+          "2.0": 0.5,
+          "3.0": 0.676923076923077,
+          "5.0": 0.8698630136986302
+        }
+      },
+      {
+        "method": "lightgbm_residual_z",
+        "problem_recall_at_5": 0.6767857142857143,
+        "decoy_rate_at_5": 0.0,
+        "recall_by_delta": {
+          "1.0": 0.14788732394366197,
+          "2.0": 0.676056338028169,
+          "3.0": 0.8923076923076924,
+          "5.0": 1.0
+        }
+      },
+      {
+        "method": "priority_score (production)",
+        "problem_recall_at_5": 0.4732142857142857,
+        "decoy_rate_at_5": 0.008928571428571428,
+        "recall_by_delta": {
+          "1.0": 0.04225352112676056,
+          "2.0": 0.29577464788732394,
+          "3.0": 0.6,
+          "5.0": 0.952054794520548
+        }
+      }
+    ],
+    "test": [
+      {
+        "method": "highest_wait",
+        "problem_recall_at_5": 0.16428571428571428,
+        "decoy_rate_at_5": 0.0017857142857142857,
+        "recall_by_delta": {
+          "1.0": 0.007042253521126761,
+          "2.0": 0.014084507042253521,
+          "3.0": 0.13846153846153847,
+          "5.0": 0.4863013698630137
+        },
+        "problem_recall_ci95": [
+          0.13035714285714287,
+          0.1982142857142857
+        ],
+        "decoy_rate_ci95": [
+          0.0,
+          0.005357142857142857
+        ]
+      },
+      {
+        "method": "biggest_increase",
+        "problem_recall_at_5": 0.48214285714285715,
+        "decoy_rate_at_5": 0.014285714285714285,
+        "recall_by_delta": {
+          "1.0": 0.014084507042253521,
+          "2.0": 0.23943661971830985,
+          "3.0": 0.7076923076923077,
+          "5.0": 0.9726027397260274
+        },
+        "problem_recall_ci95": [
+          0.43392857142857144,
+          0.5303571428571429
+        ],
+        "decoy_rate_ci95": [
+          0.005357142857142857,
+          0.023214285714285715
+        ]
+      },
+      {
+        "method": "increase_z (no mix adjustment)",
+        "problem_recall_at_5": 0.4446428571428571,
+        "decoy_rate_at_5": 0.02857142857142857,
+        "recall_by_delta": {
+          "1.0": 0.13380281690140844,
+          "2.0": 0.28169014084507044,
+          "3.0": 0.5384615384615384,
+          "5.0": 0.821917808219178
+        },
+        "problem_recall_ci95": [
+          0.3892857142857143,
+          0.5000446428571428
+        ],
+        "decoy_rate_ci95": [
+          0.014285714285714285,
+          0.044642857142857144
+        ]
+      },
+      {
+        "method": "excess_rider_minutes (no mix adjustment)",
+        "problem_recall_at_5": 0.1982142857142857,
+        "decoy_rate_at_5": 0.0375,
+        "recall_by_delta": {
+          "1.0": 0.014084507042253521,
+          "2.0": 0.11267605633802817,
+          "3.0": 0.24615384615384617,
+          "5.0": 0.4178082191780822
+        },
+        "problem_recall_ci95": [
+          0.1517410714285714,
+          0.24825892857142853
+        ],
+        "decoy_rate_ci95": [
+          0.02142857142857143,
+          0.055357142857142855
+        ]
+      },
+      {
+        "method": "trailing_28d_z (all weekdays)",
+        "problem_recall_at_5": 0.3964285714285714,
+        "decoy_rate_at_5": 0.033928571428571426,
+        "recall_by_delta": {
+          "1.0": 0.04929577464788732,
+          "2.0": 0.2535211267605634,
+          "3.0": 0.4846153846153846,
+          "5.0": 0.7945205479452054
+        },
+        "problem_recall_ci95": [
+          0.3463839285714286,
+          0.4446428571428571
+        ],
+        "decoy_rate_ci95": [
+          0.019642857142857142,
+          0.05178571428571429
+        ]
+      },
+      {
+        "method": "isolation_forest",
+        "problem_recall_at_5": 0.3535714285714286,
+        "decoy_rate_at_5": 0.03214285714285714,
+        "recall_by_delta": {
+          "1.0": 0.014084507042253521,
+          "2.0": 0.06338028169014084,
+          "3.0": 0.36923076923076925,
+          "5.0": 0.952054794520548
+        },
+        "problem_recall_ci95": [
+          0.3053571428571429,
+          0.4
+        ],
+        "decoy_rate_ci95": [
+          0.017857142857142856,
+          0.048214285714285716
+        ]
+      },
+      {
+        "method": "mix_adjusted_z",
+        "problem_recall_at_5": 0.4375,
+        "decoy_rate_at_5": 0.017857142857142856,
+        "recall_by_delta": {
+          "1.0": 0.1267605633802817,
+          "2.0": 0.28169014084507044,
+          "3.0": 0.5230769230769231,
+          "5.0": 0.815068493150685
+        },
+        "problem_recall_ci95": [
+          0.3821428571428571,
+          0.49464285714285716
+        ],
+        "decoy_rate_ci95": [
+          0.007142857142857143,
+          0.02857142857142857
+        ]
+      },
+      {
+        "method": "lightgbm_residual_z",
+        "problem_recall_at_5": 0.5571428571428572,
+        "decoy_rate_at_5": 0.0,
+        "recall_by_delta": {
+          "1.0": 0.035211267605633804,
+          "2.0": 0.43661971830985913,
+          "3.0": 0.7615384615384615,
+          "5.0": 1.0
+        },
+        "problem_recall_ci95": [
+          0.5071428571428571,
+          0.6089285714285714
+        ],
+        "decoy_rate_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "method": "priority_score (production)",
+        "problem_recall_at_5": 0.3357142857142857,
+        "decoy_rate_at_5": 0.005357142857142857,
+        "recall_by_delta": {
+          "1.0": 0.02112676056338028,
+          "2.0": 0.176056338028169,
+          "3.0": 0.3769230769230769,
+          "5.0": 0.7602739726027398
+        },
+        "problem_recall_ci95": [
+          0.28214285714285714,
+          0.3964285714285714
+        ],
+        "decoy_rate_ci95": [
+          0.0,
+          0.010714285714285714
+        ]
+      }
+    ]
+  },
+  "fdr_validation": [
+    {
+      "z_threshold": 2.0,
+      "flags_per_day": 55.17857142857143,
+      "mirror_per_day": 68.30357142857143,
+      "estimated_fdr": 1.2378640776699028
+    },
+    {
+      "z_threshold": 2.5,
+      "flags_per_day": 50.67857142857143,
+      "mirror_per_day": 65.07142857142857,
+      "estimated_fdr": 1.2840028188865398
+    },
+    {
+      "z_threshold": 3.0,
+      "flags_per_day": 47.30357142857143,
+      "mirror_per_day": 60.875,
+      "estimated_fdr": 1.2869007172517932
+    },
+    {
+      "z_threshold": 3.5,
+      "flags_per_day": 44.857142857142854,
+      "mirror_per_day": 57.285714285714285,
+      "estimated_fdr": 1.2770700636942676
+    },
+    {
+      "z_threshold": 4.0,
+      "flags_per_day": 42.660714285714285,
+      "mirror_per_day": 53.69642857142857,
+      "estimated_fdr": 1.2586856425282544
+    },
+    {
+      "z_threshold": 5.0,
+      "flags_per_day": 38.0,
+      "mirror_per_day": 49.017857142857146,
+      "estimated_fdr": 1.2899436090225564
+    }
+  ],
+  "fdr_test": [
+    {
+      "z_threshold": 2.0,
+      "flags_per_day": 111.53571428571429,
+      "mirror_per_day": 48.875,
+      "estimated_fdr": 0.43820044828690363
+    },
+    {
+      "z_threshold": 2.5,
+      "flags_per_day": 106.92857142857143,
+      "mirror_per_day": 45.30357142857143,
+      "estimated_fdr": 0.4236806947227789
+    },
+    {
+      "z_threshold": 3.0,
+      "flags_per_day": 102.14285714285714,
+      "mirror_per_day": 41.517857142857146,
+      "estimated_fdr": 0.40646853146853146
+    },
+    {
+      "z_threshold": 3.5,
+      "flags_per_day": 98.57142857142857,
+      "mirror_per_day": 38.642857142857146,
+      "estimated_fdr": 0.39202898550724635
+    },
+    {
+      "z_threshold": 4.0,
+      "flags_per_day": 94.83928571428571,
+      "mirror_per_day": 35.642857142857146,
+      "estimated_fdr": 0.3758237620033892
+    },
+    {
+      "z_threshold": 5.0,
+      "flags_per_day": 86.64285714285714,
+      "mirror_per_day": 31.107142857142858,
+      "estimated_fdr": 0.35902720527617477
+    }
+  ],
+  "z_threshold_validation": [
+    {
+      "z_threshold": 2.0,
+      "problem_recall_at_5": 0.48660714285714285,
+      "decoy_rate_at_5": 0.008928571428571428
+    },
+    {
+      "z_threshold": 2.5,
+      "problem_recall_at_5": 0.48660714285714285,
+      "decoy_rate_at_5": 0.008928571428571428
+    },
+    {
+      "z_threshold": 3.0,
+      "problem_recall_at_5": 0.49107142857142855,
+      "decoy_rate_at_5": 0.008928571428571428
+    },
+    {
+      "z_threshold": 3.5,
+      "problem_recall_at_5": 0.5,
+      "decoy_rate_at_5": 0.008928571428571428
+    },
+    {
+      "z_threshold": 4.0,
+      "problem_recall_at_5": 0.5089285714285714,
+      "decoy_rate_at_5": 0.008928571428571428
+    },
+    {
+      "z_threshold": 5.0,
+      "problem_recall_at_5": 0.5,
+      "decoy_rate_at_5": 0.004464285714285714
+    }
+  ],
+  "sensitivity": [
+    {
+      "variant": "baseline_weeks=2",
+      "jaccard_vs_production_top5": 0.5433319160997732,
+      "items_per_day": 5.0
+    },
+    {
+      "variant": "baseline_weeks=6",
+      "jaccard_vs_production_top5": 0.6249291383219954,
+      "items_per_day": 5.0
+    },
+    {
+      "variant": "baseline_weeks=8",
+      "jaccard_vs_production_top5": 0.5578939909297052,
+      "items_per_day": 5.0
+    },
+    {
+      "variant": "min_trips=20",
+      "jaccard_vs_production_top5": 0.988095238095238,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "min_trips=50",
+      "jaccard_vs_production_top5": 0.9821428571428571,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "min_trips=100",
+      "jaccard_vs_production_top5": 0.9553571428571429,
+      "items_per_day": 4.946428571428571
+    },
+    {
+      "variant": "flag_min_z=3",
+      "jaccard_vs_production_top5": 0.9553571428571429,
+      "items_per_day": 4.910714285714286
+    },
+    {
+      "variant": "flag_min_excess=0.5",
+      "jaccard_vs_production_top5": 0.5507369614512472,
+      "items_per_day": 5.0
+    },
+    {
+      "variant": "flag_min_excess=2",
+      "jaccard_vs_production_top5": 0.4854308390022676,
+      "items_per_day": 4.107142857142857
+    },
+    {
+      "variant": "max_valid_wait=60 (tail included)",
+      "jaccard_vs_production_top5": 0.9719387755102041,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "equal_weights",
+      "jaccard_vs_production_top5": 0.8843537414965986,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "severity_weight_x1.5",
+      "jaccard_vs_production_top5": 0.8341836734693876,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "volume_weight_x1.5",
+      "jaccard_vs_production_top5": 0.9124149659863946,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "persistence_weight_x1.5",
+      "jaccard_vs_production_top5": 0.8741496598639455,
+      "items_per_day": 4.982142857142857
+    },
+    {
+      "variant": "confidence_weight_x1.5",
+      "jaccard_vs_production_top5": 0.9702380952380951,
+      "items_per_day": 4.982142857142857
+    }
+  ],
+  "scenarios": {
+    "days": 56,
+    "total_excess_rider_minutes_per_day": 254553.00352299036,
+    "flagged_share_of_excess": 0.6209222970488835,
+    "lists": {
+      "highest_wait": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 10077.09659146023,
+        "share_of_all_excess": 0.039587419720035245,
+        "excess_rider_minutes_per_item": 2015.4193182920455,
+        "resolve_25pct_rider_hours_per_30d": 1259.6370739325287,
+        "resolve_50pct_rider_hours_per_30d": 2519.2741478650573,
+        "resolve_100pct_rider_hours_per_30d": 5038.548295730115,
+        "excess_rider_minutes_per_day_ci95": [
+          6959.416875093008,
+          13691.680498255713
+        ]
+      },
+      "biggest_increase": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 18192.955776941828,
+        "share_of_all_excess": 0.07147020669625964,
+        "excess_rider_minutes_per_item": 3638.5911553883657,
+        "resolve_25pct_rider_hours_per_30d": 2274.1194721177285,
+        "resolve_50pct_rider_hours_per_30d": 4548.238944235457,
+        "resolve_100pct_rider_hours_per_30d": 9096.477888470914,
+        "excess_rider_minutes_per_day_ci95": [
+          14456.20009960011,
+          22139.55494586424
+        ]
+      },
+      "increase_z (no mix adjustment)": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 27800.560641600005,
+        "share_of_all_excess": 0.10921324933056291,
+        "excess_rider_minutes_per_item": 5560.11212832,
+        "resolve_25pct_rider_hours_per_30d": 3475.0700802000006,
+        "resolve_50pct_rider_hours_per_30d": 6950.140160400001,
+        "resolve_100pct_rider_hours_per_30d": 13900.280320800002,
+        "excess_rider_minutes_per_day_ci95": [
+          23383.05349758433,
+          32561.64562551877
+        ]
+      },
+      "excess_rider_minutes (no mix adjustment)": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 29766.354193424424,
+        "share_of_all_excess": 0.11693578068795416,
+        "excess_rider_minutes_per_item": 5953.2708386848835,
+        "resolve_25pct_rider_hours_per_30d": 3720.794274178053,
+        "resolve_50pct_rider_hours_per_30d": 7441.588548356106,
+        "resolve_100pct_rider_hours_per_30d": 14883.177096712212,
+        "excess_rider_minutes_per_day_ci95": [
+          25381.825346993068,
+          34528.34243861028
+        ]
+      },
+      "trailing_28d_z (all weekdays)": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 25206.96014014136,
+        "share_of_all_excess": 0.0990244066708282,
+        "excess_rider_minutes_per_item": 5041.392028028272,
+        "resolve_25pct_rider_hours_per_30d": 3150.87001751767,
+        "resolve_50pct_rider_hours_per_30d": 6301.74003503534,
+        "resolve_100pct_rider_hours_per_30d": 12603.48007007068,
+        "excess_rider_minutes_per_day_ci95": [
+          20767.41805381996,
+          30068.91772689539
+        ]
+      },
+      "isolation_forest": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 19355.99496169257,
+        "share_of_all_excess": 0.07603915370790115,
+        "excess_rider_minutes_per_item": 3871.1989923385145,
+        "resolve_25pct_rider_hours_per_30d": 2419.499370211571,
+        "resolve_50pct_rider_hours_per_30d": 4838.998740423142,
+        "resolve_100pct_rider_hours_per_30d": 9677.997480846285,
+        "excess_rider_minutes_per_day_ci95": [
+          15042.766278245745,
+          24044.32661343457
+        ]
+      },
+      "mix_adjusted_z": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 28008.965634438395,
+        "share_of_all_excess": 0.11003195895077593,
+        "excess_rider_minutes_per_item": 5601.793126887678,
+        "resolve_25pct_rider_hours_per_30d": 3501.1207043047993,
+        "resolve_50pct_rider_hours_per_30d": 7002.241408609599,
+        "resolve_100pct_rider_hours_per_30d": 14004.482817219197,
+        "excess_rider_minutes_per_day_ci95": [
+          23578.363457580304,
+          32773.30982443384
+        ]
+      },
+      "lightgbm_residual_z": {
+        "items_per_day": 5.0,
+        "excess_rider_minutes_per_day": 16519.976971413133,
+        "share_of_all_excess": 0.06489798487064838,
+        "excess_rider_minutes_per_item": 3303.995394282627,
+        "resolve_25pct_rider_hours_per_30d": 2064.9971214266416,
+        "resolve_50pct_rider_hours_per_30d": 4129.994242853283,
+        "resolve_100pct_rider_hours_per_30d": 8259.988485706566,
+        "excess_rider_minutes_per_day_ci95": [
+          12867.791200491034,
+          20661.458032486837
+        ]
+      },
+      "priority_score (production)": {
+        "items_per_day": 4.982142857142857,
+        "excess_rider_minutes_per_day": 21947.15553386592,
+        "share_of_all_excess": 0.0862184112154219,
+        "excess_rider_minutes_per_item": 4405.163834754451,
+        "resolve_25pct_rider_hours_per_30d": 2743.39444173324,
+        "resolve_50pct_rider_hours_per_30d": 5486.78888346648,
+        "resolve_100pct_rider_hours_per_30d": 10973.57776693296,
+        "excess_rider_minutes_per_day_ci95": [
+          18006.81519418037,
+          26323.25651128931
+        ]
+      }
+    }
+  },
+  "runtime_s": 784.8
+}

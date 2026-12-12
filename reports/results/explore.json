@@ -1,0 +1,1909 @@
+{
+  "monthly": [
+    {
+      "month": "2025-11-01T00:00:00.000",
+      "requests": 20814319.0,
+      "valid_waits": 20557776.0,
+      "valid_share": 0.9877,
+      "mean_wait_min": 4.6604,
+      "long_wait_share": 0.0593
+    },
+    {
+      "month": "2025-12-01T00:00:00.000",
+      "requests": 22107900.0,
+      "valid_waits": 21814234.0,
+      "valid_share": 0.9867,
+      "mean_wait_min": 5.2309,
+      "long_wait_share": 0.0881
+    },
+    {
+      "month": "2026-01-01T00:00:00.000",
+      "requests": 20944388.0,
+      "valid_waits": 20671858.0,
+      "valid_share": 0.987,
+      "mean_wait_min": 5.1903,
+      "long_wait_share": 0.0932
+    },
+    {
+      "month": "2026-02-01T00:00:00.000",
+      "requests": 19875666.0,
+      "valid_waits": 19591040.0,
+      "valid_share": 0.9857,
+      "mean_wait_min": 5.5812,
+      "long_wait_share": 0.1075
+    },
+    {
+      "month": "2026-03-01T00:00:00.000",
+      "requests": 22054667.0,
+      "valid_waits": 21757682.0,
+      "valid_share": 0.9865,
+      "mean_wait_min": 5.4147,
+      "long_wait_share": 0.1048
+    },
+    {
+      "month": "2026-04-01T00:00:00.000",
+      "requests": 20996682.0,
+      "valid_waits": 20725506.0,
+      "valid_share": 0.9871,
+      "mean_wait_min": 4.9841,
+      "long_wait_share": 0.0821
+    },
+    {
+      "month": "2026-05-01T00:00:00.000",
+      "requests": 22125803.0,
+      "valid_waits": 21846903.0,
+      "valid_share": 0.9874,
+      "mean_wait_min": 5.4205,
+      "long_wait_share": 0.0972
+    },
+    {
+      "month": "2026-06-01T00:00:00.000",
+      "requests": 20775551.0,
+      "valid_waits": 20511100.0,
+      "valid_share": 0.9873,
+      "mean_wait_min": 5.8001,
+      "long_wait_share": 0.1203
+    },
+    {
+      "month": "2026-07-01T00:00:00.000",
+      "requests": 20923339.0,
+      "valid_waits": 20672965.0,
+      "valid_share": 0.988,
+      "mean_wait_min": 5.4305,
+      "long_wait_share": 0.1003
+    },
+    {
+      "month": "2026-08-01T00:00:00.000",
+      "requests": 20491217.0,
+      "valid_waits": 20252867.0,
+      "valid_share": 0.9884,
+      "mean_wait_min": 5.4061,
+      "long_wait_share": 0.1019
+    },
+    {
+      "month": "2026-09-01T00:00:00.000",
+      "requests": 20988132.0,
+      "valid_waits": 20734003.0,
+      "valid_share": 0.9879,
+      "mean_wait_min": 5.6668,
+      "long_wait_share": 0.1156
+    },
+    {
+      "month": "2026-10-01T00:00:00.000",
+      "requests": 22709120.0,
+      "valid_waits": 22438437.0,
+      "valid_share": 0.9881,
+      "mean_wait_min": 5.6009,
+      "long_wait_share": 0.1074
+    }
+  ],
+  "hour_by_weekday": [
+    {
+      "day_of_week": 0,
+      "hour_of_day": 0,
+      "requests_per_day": 40475.7692,
+      "mean_wait_min": 6.3353,
+      "long_wait_share": 0.1509
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 1,
+      "requests_per_day": 33511.0385,
+      "mean_wait_min": 5.8099,
+      "long_wait_share": 0.1183
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 2,
+      "requests_per_day": 24892.5577,
+      "mean_wait_min": 5.9792,
+      "long_wait_share": 0.1278
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 3,
+      "requests_per_day": 20157.3077,
+      "mean_wait_min": 6.5232,
+      "long_wait_share": 0.1625
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 4,
+      "requests_per_day": 15600.7885,
+      "mean_wait_min": 7.0783,
+      "long_wait_share": 0.1952
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 5,
+      "requests_per_day": 12936.8077,
+      "mean_wait_min": 6.2566,
+      "long_wait_share": 0.141
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 6,
+      "requests_per_day": 15161.9038,
+      "mean_wait_min": 6.3235,
+      "long_wait_share": 0.1479
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 7,
+      "requests_per_day": 17918.3654,
+      "mean_wait_min": 5.3339,
+      "long_wait_share": 0.0916
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 8,
+      "requests_per_day": 20848.9038,
+      "mean_wait_min": 4.8206,
+      "long_wait_share": 0.0649
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 9,
+      "requests_per_day": 26703.5385,
+      "mean_wait_min": 4.962,
+      "long_wait_share": 0.0714
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 10,
+      "requests_per_day": 31228.9038,
+      "mean_wait_min": 5.0858,
+      "long_wait_share": 0.0765
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 11,
+      "requests_per_day": 32632.8654,
+      "mean_wait_min": 5.1224,
+      "long_wait_share": 0.0781
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 12,
+      "requests_per_day": 33369.0,
+      "mean_wait_min": 5.3327,
+      "long_wait_share": 0.0896
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 13,
+      "requests_per_day": 33829.2692,
+      "mean_wait_min": 5.6063,
+      "long_wait_share": 0.1063
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 14,
+      "requests_per_day": 35096.1731,
+      "mean_wait_min": 5.7261,
+      "long_wait_share": 0.1145
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 15,
+      "requests_per_day": 35146.5962,
+      "mean_wait_min": 5.538,
+      "long_wait_share": 0.1047
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 16,
+      "requests_per_day": 35217.1346,
+      "mean_wait_min": 5.482,
+      "long_wait_share": 0.1022
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 17,
+      "requests_per_day": 35540.5962,
+      "mean_wait_min": 5.6156,
+      "long_wait_share": 0.1087
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 18,
+      "requests_per_day": 35746.3269,
+      "mean_wait_min": 5.649,
+      "long_wait_share": 0.112
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 19,
+      "requests_per_day": 33883.3462,
+      "mean_wait_min": 5.5871,
+      "long_wait_share": 0.1143
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 20,
+      "requests_per_day": 32287.9423,
+      "mean_wait_min": 5.8186,
+      "long_wait_share": 0.1323
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 21,
+      "requests_per_day": 31561.0385,
+      "mean_wait_min": 6.0669,
+      "long_wait_share": 0.1476
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 22,
+      "requests_per_day": 29568.9808,
+      "mean_wait_min": 6.6308,
+      "long_wait_share": 0.1818
+    },
+    {
+      "day_of_week": 0,
+      "hour_of_day": 23,
+      "requests_per_day": 24974.25,
+      "mean_wait_min": 6.6646,
+      "long_wait_share": 0.1855
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 0,
+      "requests_per_day": 17125.9038,
+      "mean_wait_min": 6.1954,
+      "long_wait_share": 0.1537
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 1,
+      "requests_per_day": 10599.5385,
+      "mean_wait_min": 5.731,
+      "long_wait_share": 0.1217
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 2,
+      "requests_per_day": 7282.0577,
+      "mean_wait_min": 5.9658,
+      "long_wait_share": 0.1329
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 3,
+      "requests_per_day": 6669.75,
+      "mean_wait_min": 6.7209,
+      "long_wait_share": 0.1757
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 4,
+      "requests_per_day": 8860.6923,
+      "mean_wait_min": 7.286,
+      "long_wait_share": 0.2067
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 5,
+      "requests_per_day": 13238.4808,
+      "mean_wait_min": 6.5043,
+      "long_wait_share": 0.1566
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 6,
+      "requests_per_day": 21547.6154,
+      "mean_wait_min": 6.3473,
+      "long_wait_share": 0.1497
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 7,
+      "requests_per_day": 32020.9038,
+      "mean_wait_min": 6.6412,
+      "long_wait_share": 0.1712
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 8,
+      "requests_per_day": 37516.3077,
+      "mean_wait_min": 5.8074,
+      "long_wait_share": 0.1151
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 9,
+      "requests_per_day": 32224.1346,
+      "mean_wait_min": 4.6916,
+      "long_wait_share": 0.0594
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 10,
+      "requests_per_day": 27898.1731,
+      "mean_wait_min": 4.4431,
+      "long_wait_share": 0.0511
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 11,
+      "requests_per_day": 26437.4615,
+      "mean_wait_min": 4.4939,
+      "long_wait_share": 0.0542
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 12,
+      "requests_per_day": 26637.5962,
+      "mean_wait_min": 4.6378,
+      "long_wait_share": 0.0602
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 13,
+      "requests_per_day": 27992.5962,
+      "mean_wait_min": 4.8081,
+      "long_wait_share": 0.0693
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 14,
+      "requests_per_day": 30746.8846,
+      "mean_wait_min": 5.1144,
+      "long_wait_share": 0.0853
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 15,
+      "requests_per_day": 31197.1923,
+      "mean_wait_min": 5.112,
+      "long_wait_share": 0.0852
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 16,
+      "requests_per_day": 32222.9423,
+      "mean_wait_min": 5.1645,
+      "long_wait_share": 0.0886
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 17,
+      "requests_per_day": 35079.3654,
+      "mean_wait_min": 5.2997,
+      "long_wait_share": 0.0936
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 18,
+      "requests_per_day": 34440.3269,
+      "mean_wait_min": 5.0137,
+      "long_wait_share": 0.0787
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 19,
+      "requests_per_day": 31789.3269,
+      "mean_wait_min": 4.8769,
+      "long_wait_share": 0.0781
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 20,
+      "requests_per_day": 30324.9423,
+      "mean_wait_min": 5.0544,
+      "long_wait_share": 0.0902
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 21,
+      "requests_per_day": 29203.0192,
+      "mean_wait_min": 5.3619,
+      "long_wait_share": 0.1061
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 22,
+      "requests_per_day": 26469.0,
+      "mean_wait_min": 5.6477,
+      "long_wait_share": 0.1232
+    },
+    {
+      "day_of_week": 1,
+      "hour_of_day": 23,
+      "requests_per_day": 21728.5,
+      "mean_wait_min": 5.8095,
+      "long_wait_share": 0.1367
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 0,
+      "requests_per_day": 14503.9038,
+      "mean_wait_min": 5.596,
+      "long_wait_share": 0.1225
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 1,
+      "requests_per_day": 8566.7692,
+      "mean_wait_min": 5.2975,
+      "long_wait_share": 0.1019
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 2,
+      "requests_per_day": 5701.3462,
+      "mean_wait_min": 5.4847,
+      "long_wait_share": 0.1077
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 3,
+      "requests_per_day": 5362.25,
+      "mean_wait_min": 6.0221,
+      "long_wait_share": 0.1346
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 4,
+      "requests_per_day": 7876.2308,
+      "mean_wait_min": 6.1903,
+      "long_wait_share": 0.1388
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 5,
+      "requests_per_day": 12953.8654,
+      "mean_wait_min": 5.6052,
+      "long_wait_share": 0.1044
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 6,
+      "requests_per_day": 22435.8077,
+      "mean_wait_min": 5.6087,
+      "long_wait_share": 0.1074
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 7,
+      "requests_per_day": 34947.6731,
+      "mean_wait_min": 6.1577,
+      "long_wait_share": 0.141
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 8,
+      "requests_per_day": 40748.25,
+      "mean_wait_min": 5.5414,
+      "long_wait_share": 0.0996
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 9,
+      "requests_per_day": 34863.4038,
+      "mean_wait_min": 4.7071,
+      "long_wait_share": 0.0594
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 10,
+      "requests_per_day": 29304.3077,
+      "mean_wait_min": 4.4041,
+      "long_wait_share": 0.049
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 11,
+      "requests_per_day": 27634.1154,
+      "mean_wait_min": 4.4454,
+      "long_wait_share": 0.0519
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 12,
+      "requests_per_day": 27398.6923,
+      "mean_wait_min": 4.5801,
+      "long_wait_share": 0.0579
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 13,
+      "requests_per_day": 29179.8846,
+      "mean_wait_min": 4.7309,
+      "long_wait_share": 0.0654
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 14,
+      "requests_per_day": 32422.6538,
+      "mean_wait_min": 5.1002,
+      "long_wait_share": 0.0848
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 15,
+      "requests_per_day": 32687.8846,
+      "mean_wait_min": 5.0583,
+      "long_wait_share": 0.0821
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 16,
+      "requests_per_day": 34166.9615,
+      "mean_wait_min": 5.0467,
+      "long_wait_share": 0.0808
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 17,
+      "requests_per_day": 37978.25,
+      "mean_wait_min": 5.2519,
+      "long_wait_share": 0.0896
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 18,
+      "requests_per_day": 38043.1538,
+      "mean_wait_min": 5.0076,
+      "long_wait_share": 0.0763
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 19,
+      "requests_per_day": 35294.8462,
+      "mean_wait_min": 4.6662,
+      "long_wait_share": 0.0638
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 20,
+      "requests_per_day": 34220.0,
+      "mean_wait_min": 4.8422,
+      "long_wait_share": 0.0744
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 21,
+      "requests_per_day": 33564.6923,
+      "mean_wait_min": 5.4119,
+      "long_wait_share": 0.1033
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 22,
+      "requests_per_day": 30707.8462,
+      "mean_wait_min": 5.5958,
+      "long_wait_share": 0.1127
+    },
+    {
+      "day_of_week": 2,
+      "hour_of_day": 23,
+      "requests_per_day": 24512.5385,
+      "mean_wait_min": 5.3588,
+      "long_wait_share": 0.1049
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 0,
+      "requests_per_day": 16427.2115,
+      "mean_wait_min": 5.1005,
+      "long_wait_share": 0.0914
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 1,
+      "requests_per_day": 9812.3077,
+      "mean_wait_min": 4.9561,
+      "long_wait_share": 0.0813
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 2,
+      "requests_per_day": 6537.75,
+      "mean_wait_min": 5.1914,
+      "long_wait_share": 0.0916
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 3,
+      "requests_per_day": 5975.6346,
+      "mean_wait_min": 5.8436,
+      "long_wait_share": 0.1239
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 4,
+      "requests_per_day": 8279.5769,
+      "mean_wait_min": 6.1388,
+      "long_wait_share": 0.1355
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 5,
+      "requests_per_day": 13231.3077,
+      "mean_wait_min": 5.6074,
+      "long_wait_share": 0.1034
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 6,
+      "requests_per_day": 22894.3654,
+      "mean_wait_min": 5.5823,
+      "long_wait_share": 0.104
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 7,
+      "requests_per_day": 35814.1731,
+      "mean_wait_min": 6.2619,
+      "long_wait_share": 0.1454
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 8,
+      "requests_per_day": 41608.25,
+      "mean_wait_min": 5.6308,
+      "long_wait_share": 0.1032
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 9,
+      "requests_per_day": 35813.75,
+      "mean_wait_min": 4.7159,
+      "long_wait_share": 0.0592
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 10,
+      "requests_per_day": 30171.6154,
+      "mean_wait_min": 4.364,
+      "long_wait_share": 0.0466
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 11,
+      "requests_per_day": 28528.3269,
+      "mean_wait_min": 4.3983,
+      "long_wait_share": 0.0496
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 12,
+      "requests_per_day": 28935.9808,
+      "mean_wait_min": 4.5993,
+      "long_wait_share": 0.0589
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 13,
+      "requests_per_day": 30156.8654,
+      "mean_wait_min": 4.7685,
+      "long_wait_share": 0.0669
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 14,
+      "requests_per_day": 33464.8269,
+      "mean_wait_min": 5.0627,
+      "long_wait_share": 0.0821
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 15,
+      "requests_per_day": 33860.0769,
+      "mean_wait_min": 5.038,
+      "long_wait_share": 0.0802
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 16,
+      "requests_per_day": 35400.2885,
+      "mean_wait_min": 5.013,
+      "long_wait_share": 0.0794
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 17,
+      "requests_per_day": 39371.4808,
+      "mean_wait_min": 5.3416,
+      "long_wait_share": 0.0949
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 18,
+      "requests_per_day": 39978.0577,
+      "mean_wait_min": 5.0637,
+      "long_wait_share": 0.079
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 19,
+      "requests_per_day": 38605.1346,
+      "mean_wait_min": 4.85,
+      "long_wait_share": 0.0726
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 20,
+      "requests_per_day": 37243.2692,
+      "mean_wait_min": 4.9544,
+      "long_wait_share": 0.0798
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 21,
+      "requests_per_day": 36760.25,
+      "mean_wait_min": 5.4235,
+      "long_wait_share": 0.1042
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 22,
+      "requests_per_day": 34248.6731,
+      "mean_wait_min": 5.6874,
+      "long_wait_share": 0.1185
+    },
+    {
+      "day_of_week": 3,
+      "hour_of_day": 23,
+      "requests_per_day": 28095.4615,
+      "mean_wait_min": 5.5084,
+      "long_wait_share": 0.1133
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 0,
+      "requests_per_day": 19754.1538,
+      "mean_wait_min": 5.2774,
+      "long_wait_share": 0.1017
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 1,
+      "requests_per_day": 12391.7885,
+      "mean_wait_min": 5.2152,
+      "long_wait_share": 0.0963
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 2,
+      "requests_per_day": 8690.8654,
+      "mean_wait_min": 5.4221,
+      "long_wait_share": 0.1033
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 3,
+      "requests_per_day": 7747.5385,
+      "mean_wait_min": 5.8594,
+      "long_wait_share": 0.1244
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 4,
+      "requests_per_day": 9718.2692,
+      "mean_wait_min": 6.2992,
+      "long_wait_share": 0.1438
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 5,
+      "requests_per_day": 14180.5769,
+      "mean_wait_min": 5.9934,
+      "long_wait_share": 0.1237
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 6,
+      "requests_per_day": 23346.5192,
+      "mean_wait_min": 5.903,
+      "long_wait_share": 0.1209
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 7,
+      "requests_per_day": 35597.25,
+      "mean_wait_min": 6.3766,
+      "long_wait_share": 0.1518
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 8,
+      "requests_per_day": 41410.9615,
+      "mean_wait_min": 5.6857,
+      "long_wait_share": 0.1062
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 9,
+      "requests_per_day": 35935.5385,
+      "mean_wait_min": 4.7357,
+      "long_wait_share": 0.0602
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 10,
+      "requests_per_day": 30974.3269,
+      "mean_wait_min": 4.387,
+      "long_wait_share": 0.0473
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 11,
+      "requests_per_day": 29694.1346,
+      "mean_wait_min": 4.4476,
+      "long_wait_share": 0.0515
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 12,
+      "requests_per_day": 29973.7692,
+      "mean_wait_min": 4.6435,
+      "long_wait_share": 0.0606
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 13,
+      "requests_per_day": 31865.8654,
+      "mean_wait_min": 4.8667,
+      "long_wait_share": 0.0713
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 14,
+      "requests_per_day": 34929.3462,
+      "mean_wait_min": 5.2079,
+      "long_wait_share": 0.0889
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 15,
+      "requests_per_day": 35417.7115,
+      "mean_wait_min": 5.1919,
+      "long_wait_share": 0.0869
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 16,
+      "requests_per_day": 37652.4038,
+      "mean_wait_min": 5.259,
+      "long_wait_share": 0.0913
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 17,
+      "requests_per_day": 41592.3846,
+      "mean_wait_min": 5.592,
+      "long_wait_share": 0.1072
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 18,
+      "requests_per_day": 42389.6538,
+      "mean_wait_min": 5.3447,
+      "long_wait_share": 0.093
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 19,
+      "requests_per_day": 40816.2885,
+      "mean_wait_min": 4.9504,
+      "long_wait_share": 0.0756
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 20,
+      "requests_per_day": 38995.5385,
+      "mean_wait_min": 4.9876,
+      "long_wait_share": 0.0819
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 21,
+      "requests_per_day": 38861.25,
+      "mean_wait_min": 5.4198,
+      "long_wait_share": 0.1056
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 22,
+      "requests_per_day": 37526.7885,
+      "mean_wait_min": 5.878,
+      "long_wait_share": 0.1292
+    },
+    {
+      "day_of_week": 4,
+      "hour_of_day": 23,
+      "requests_per_day": 32090.25,
+      "mean_wait_min": 5.7809,
+      "long_wait_share": 0.1253
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 0,
+      "requests_per_day": 23310.7308,
+      "mean_wait_min": 5.3578,
+      "long_wait_share": 0.1021
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 1,
+      "requests_per_day": 15184.6346,
+      "mean_wait_min": 4.934,
+      "long_wait_share": 0.0786
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 2,
+      "requests_per_day": 10272.2692,
+      "mean_wait_min": 5.1372,
+      "long_wait_share": 0.0861
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 3,
+      "requests_per_day": 8709.3654,
+      "mean_wait_min": 5.7537,
+      "long_wait_share": 0.1177
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 4,
+      "requests_per_day": 10387.9038,
+      "mean_wait_min": 6.4956,
+      "long_wait_share": 0.1538
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 5,
+      "requests_per_day": 14350.8269,
+      "mean_wait_min": 6.1876,
+      "long_wait_share": 0.1331
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 6,
+      "requests_per_day": 22977.1346,
+      "mean_wait_min": 6.0842,
+      "long_wait_share": 0.1316
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 7,
+      "requests_per_day": 34406.1538,
+      "mean_wait_min": 6.4077,
+      "long_wait_share": 0.1548
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 8,
+      "requests_per_day": 39640.9808,
+      "mean_wait_min": 5.4229,
+      "long_wait_share": 0.0925
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 9,
+      "requests_per_day": 35136.5192,
+      "mean_wait_min": 4.5252,
+      "long_wait_share": 0.0509
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 10,
+      "requests_per_day": 31576.1731,
+      "mean_wait_min": 4.3963,
+      "long_wait_share": 0.0476
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 11,
+      "requests_per_day": 31071.4423,
+      "mean_wait_min": 4.6606,
+      "long_wait_share": 0.0612
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 12,
+      "requests_per_day": 32040.4423,
+      "mean_wait_min": 5.2486,
+      "long_wait_share": 0.0902
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 13,
+      "requests_per_day": 33548.7308,
+      "mean_wait_min": 5.6022,
+      "long_wait_share": 0.1085
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 14,
+      "requests_per_day": 36714.0577,
+      "mean_wait_min": 5.7659,
+      "long_wait_share": 0.1183
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 15,
+      "requests_per_day": 36787.4808,
+      "mean_wait_min": 5.5049,
+      "long_wait_share": 0.1038
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 16,
+      "requests_per_day": 39178.0,
+      "mean_wait_min": 5.3582,
+      "long_wait_share": 0.0964
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 17,
+      "requests_per_day": 43255.3654,
+      "mean_wait_min": 5.4532,
+      "long_wait_share": 0.099
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 18,
+      "requests_per_day": 46544.8269,
+      "mean_wait_min": 5.4195,
+      "long_wait_share": 0.0968
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 19,
+      "requests_per_day": 46653.0577,
+      "mean_wait_min": 5.1979,
+      "long_wait_share": 0.0858
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 20,
+      "requests_per_day": 43048.2115,
+      "mean_wait_min": 4.9513,
+      "long_wait_share": 0.0773
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 21,
+      "requests_per_day": 42648.5769,
+      "mean_wait_min": 4.9624,
+      "long_wait_share": 0.0814
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 22,
+      "requests_per_day": 45206.5577,
+      "mean_wait_min": 5.5312,
+      "long_wait_share": 0.1108
+    },
+    {
+      "day_of_week": 5,
+      "hour_of_day": 23,
+      "requests_per_day": 43371.0,
+      "mean_wait_min": 5.9722,
+      "long_wait_share": 0.1329
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 0,
+      "requests_per_day": 36873.1509,
+      "mean_wait_min": 5.8163,
+      "long_wait_share": 0.1197
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 1,
+      "requests_per_day": 29637.8491,
+      "mean_wait_min": 5.5226,
+      "long_wait_share": 0.1031
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 2,
+      "requests_per_day": 22843.9811,
+      "mean_wait_min": 5.6982,
+      "long_wait_share": 0.1115
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 3,
+      "requests_per_day": 17982.6792,
+      "mean_wait_min": 6.1814,
+      "long_wait_share": 0.1413
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 4,
+      "requests_per_day": 14435.283,
+      "mean_wait_min": 6.5333,
+      "long_wait_share": 0.16
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 5,
+      "requests_per_day": 12816.1887,
+      "mean_wait_min": 5.7666,
+      "long_wait_share": 0.112
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 6,
+      "requests_per_day": 16090.0189,
+      "mean_wait_min": 5.6985,
+      "long_wait_share": 0.1102
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 7,
+      "requests_per_day": 19981.3208,
+      "mean_wait_min": 4.9709,
+      "long_wait_share": 0.0728
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 8,
+      "requests_per_day": 24938.0377,
+      "mean_wait_min": 4.7954,
+      "long_wait_share": 0.064
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 9,
+      "requests_per_day": 29902.5094,
+      "mean_wait_min": 4.7419,
+      "long_wait_share": 0.0617
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 10,
+      "requests_per_day": 32464.2453,
+      "mean_wait_min": 4.6084,
+      "long_wait_share": 0.0554
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 11,
+      "requests_per_day": 34857.717,
+      "mean_wait_min": 4.7763,
+      "long_wait_share": 0.0652
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 12,
+      "requests_per_day": 35842.9623,
+      "mean_wait_min": 5.007,
+      "long_wait_share": 0.0767
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 13,
+      "requests_per_day": 36982.9434,
+      "mean_wait_min": 5.1722,
+      "long_wait_share": 0.0855
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 14,
+      "requests_per_day": 38303.2075,
+      "mean_wait_min": 5.1256,
+      "long_wait_share": 0.0842
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 15,
+      "requests_per_day": 39895.0,
+      "mean_wait_min": 5.039,
+      "long_wait_share": 0.0801
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 16,
+      "requests_per_day": 41837.7547,
+      "mean_wait_min": 5.1043,
+      "long_wait_share": 0.0829
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 17,
+      "requests_per_day": 44284.9057,
+      "mean_wait_min": 5.2891,
+      "long_wait_share": 0.0903
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 18,
+      "requests_per_day": 47341.7736,
+      "mean_wait_min": 5.4717,
+      "long_wait_share": 0.0987
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 19,
+      "requests_per_day": 48666.3208,
+      "mean_wait_min": 5.646,
+      "long_wait_share": 0.1094
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 20,
+      "requests_per_day": 46305.9434,
+      "mean_wait_min": 5.4891,
+      "long_wait_share": 0.1047
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 21,
+      "requests_per_day": 45930.1887,
+      "mean_wait_min": 5.3943,
+      "long_wait_share": 0.1028
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 22,
+      "requests_per_day": 48376.1698,
+      "mean_wait_min": 6.0758,
+      "long_wait_share": 0.1405
+    },
+    {
+      "day_of_week": 6,
+      "hour_of_day": 23,
+      "requests_per_day": 46498.3019,
+      "mean_wait_min": 6.6361,
+      "long_wait_share": 0.1703
+    }
+  ],
+  "daypart": [
+    {
+      "daypart": "overnight",
+      "requests": 32159668.0,
+      "mean_wait_min": 5.874,
+      "long_wait_share": 0.1255
+    },
+    {
+      "daypart": "evening",
+      "requests": 51892228.0,
+      "mean_wait_min": 5.5937,
+      "long_wait_share": 0.1158
+    },
+    {
+      "daypart": "am_peak",
+      "requests": 43377287.0,
+      "mean_wait_min": 5.5072,
+      "long_wait_share": 0.1018
+    },
+    {
+      "daypart": "pm_peak",
+      "requests": 57016585.0,
+      "mean_wait_min": 5.2611,
+      "long_wait_share": 0.091
+    },
+    {
+      "daypart": "midday",
+      "requests": 70361016.0,
+      "mean_wait_min": 4.9639,
+      "long_wait_share": 0.0761
+    }
+  ],
+  "borough": [
+    {
+      "borough": "EWR",
+      "requests": 19.0,
+      "mean_wait_min": 23.675,
+      "long_wait_share": 0.625
+    },
+    {
+      "borough": "N/A",
+      "requests": 13587.0,
+      "mean_wait_min": 9.1551,
+      "long_wait_share": 0.333
+    },
+    {
+      "borough": "Staten Island",
+      "requests": 4157413.0,
+      "mean_wait_min": 6.669,
+      "long_wait_share": 0.1746
+    },
+    {
+      "borough": "Bronx",
+      "requests": 34046666.0,
+      "mean_wait_min": 5.8579,
+      "long_wait_share": 0.1223
+    },
+    {
+      "borough": "Queens",
+      "requests": 56586981.0,
+      "mean_wait_min": 5.7752,
+      "long_wait_share": 0.1234
+    },
+    {
+      "borough": "Brooklyn",
+      "requests": 69540150.0,
+      "mean_wait_min": 5.4278,
+      "long_wait_share": 0.0984
+    },
+    {
+      "borough": "Manhattan",
+      "requests": 90461968.0,
+      "mean_wait_min": 4.8165,
+      "long_wait_share": 0.0694
+    }
+  ],
+  "worst_zones": [
+    {
+      "location_id": 27,
+      "zone_name": "Breezy Point/Fort Tilden/Riis Beach",
+      "borough": "Queens",
+      "requests": 21182.0,
+      "mean_wait_min": 10.9873,
+      "long_wait_share": 0.4783
+    },
+    {
+      "location_id": 46,
+      "zone_name": "City Island",
+      "borough": "Bronx",
+      "requests": 55738.0,
+      "mean_wait_min": 9.8112,
+      "long_wait_share": 0.4151
+    },
+    {
+      "location_id": 30,
+      "zone_name": "Broad Channel",
+      "borough": "Queens",
+      "requests": 16921.0,
+      "mean_wait_min": 9.3058,
+      "long_wait_share": 0.3648
+    },
+    {
+      "location_id": 93,
+      "zone_name": "Flushing Meadows-Corona Park",
+      "borough": "Queens",
+      "requests": 212557.0,
+      "mean_wait_min": 8.4457,
+      "long_wait_share": 0.2736
+    },
+    {
+      "location_id": 117,
+      "zone_name": "Hammels/Arverne",
+      "borough": "Queens",
+      "requests": 441616.0,
+      "mean_wait_min": 8.329,
+      "long_wait_share": 0.2874
+    },
+    {
+      "location_id": 194,
+      "zone_name": "Randalls Island",
+      "borough": "Manhattan",
+      "requests": 48256.0,
+      "mean_wait_min": 7.9616,
+      "long_wait_share": 0.2631
+    },
+    {
+      "location_id": 86,
+      "zone_name": "Far Rockaway",
+      "borough": "Queens",
+      "requests": 588699.0,
+      "mean_wait_min": 7.9262,
+      "long_wait_share": 0.2543
+    },
+    {
+      "location_id": 201,
+      "zone_name": "Rockaway Park",
+      "borough": "Queens",
+      "requests": 192081.0,
+      "mean_wait_min": 7.7174,
+      "long_wait_share": 0.2521
+    },
+    {
+      "location_id": 44,
+      "zone_name": "Charleston/Tottenville",
+      "borough": "Staten Island",
+      "requests": 123189.0,
+      "mean_wait_min": 7.6831,
+      "long_wait_share": 0.2414
+    },
+    {
+      "location_id": 99,
+      "zone_name": "Freshkills Park",
+      "borough": "Staten Island",
+      "requests": 8605.0,
+      "mean_wait_min": 7.5147,
+      "long_wait_share": 0.2225
+    },
+    {
+      "location_id": 138,
+      "zone_name": "LaGuardia Airport",
+      "borough": "Queens",
+      "requests": 4958490.0,
+      "mean_wait_min": 7.4759,
+      "long_wait_share": 0.2423
+    },
+    {
+      "location_id": 5,
+      "zone_name": "Arden Heights",
+      "borough": "Staten Island",
+      "requests": 77715.0,
+      "mean_wait_min": 7.4135,
+      "long_wait_share": 0.2262
+    },
+    {
+      "location_id": 132,
+      "zone_name": "JFK Airport",
+      "borough": "Queens",
+      "requests": 4077468.0,
+      "mean_wait_min": 7.2432,
+      "long_wait_share": 0.2257
+    },
+    {
+      "location_id": 64,
+      "zone_name": "Douglaston",
+      "borough": "Queens",
+      "requests": 184254.0,
+      "mean_wait_min": 7.2414,
+      "long_wait_share": 0.2095
+    },
+    {
+      "location_id": 203,
+      "zone_name": "Rosedale",
+      "borough": "Queens",
+      "requests": 515305.0,
+      "mean_wait_min": 7.1858,
+      "long_wait_share": 0.1987
+    }
+  ],
+  "company": [
+    {
+      "company_name": "Uber",
+      "requests": 183939526.0,
+      "mean_wait_min": 5.4579,
+      "long_wait_share": 0.1106,
+      "on_scene_coverage": 0.9935,
+      "dispatch_mean_min": 4.5247,
+      "boarding_mean_min": 0.933
+    },
+    {
+      "company_name": "Lyft",
+      "requests": 70867258.0,
+      "mean_wait_min": 5.127,
+      "long_wait_share": 0.0658,
+      "on_scene_coverage": 0.9974,
+      "dispatch_mean_min": 4.195,
+      "boarding_mean_min": 0.9384
+    }
+  ],
+  "wav": [
+    {
+      "is_wav_request": false,
+      "requests": 254049351.0,
+      "mean_wait_min": 5.3592,
+      "long_wait_share": 0.0977
+    },
+    {
+      "is_wav_request": true,
+      "requests": 757433.0,
+      "mean_wait_min": 8.2763,
+      "long_wait_share": 0.2748
+    }
+  ],
+  "airport": [
+    {
+      "is_airport": false,
+      "requests": 245770807.0,
+      "mean_wait_min": 5.2921
+    },
+    {
+      "is_airport": true,
+      "requests": 9035977.0,
+      "mean_wait_min": 7.3709
+    }
+  ],
+  "weather_matched": [
+    {
+      "matched_cells": 42452,
+      "wet_trips": 19275693.0,
+      "wet_minus_dry_wait_min": 0.4371,
+      "wet_demand_change_pct": 0.0349
+    }
+  ],
+  "holiday": [
+    {
+      "day_type": "weekend_or_holiday",
+      "days": 118,
+      "requests_per_day": 738346.2203,
+      "mean_wait_min": 5.5549
+    },
+    {
+      "day_type": "weekday",
+      "days": 247,
+      "requests_per_day": 678874.2105,
+      "mean_wait_min": 5.2673
+    }
+  ],
+  "supply_vs_wait": [
+    {
+      "ntile_band": 1,
+      "supply_ratio": 0.4444,
+      "mean_wait_min": 6.063,
+      "cells": 43656
+    },
+    {
+      "ntile_band": 2,
+      "supply_ratio": 0.6483,
+      "mean_wait_min": 5.6017,
+      "cells": 43656
+    },
+    {
+      "ntile_band": 3,
+      "supply_ratio": 0.7711,
+      "mean_wait_min": 5.3493,
+      "cells": 43656
+    },
+    {
+      "ntile_band": 4,
+      "supply_ratio": 0.8563,
+      "mean_wait_min": 5.2839,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 5,
+      "supply_ratio": 0.9283,
+      "mean_wait_min": 5.1542,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 6,
+      "supply_ratio": 1.0013,
+      "mean_wait_min": 5.1507,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 7,
+      "supply_ratio": 1.0864,
+      "mean_wait_min": 5.1726,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 8,
+      "supply_ratio": 1.1973,
+      "mean_wait_min": 5.2478,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 9,
+      "supply_ratio": 1.3662,
+      "mean_wait_min": 5.3263,
+      "cells": 43655
+    },
+    {
+      "ntile_band": 10,
+      "supply_ratio": 1.8843,
+      "mean_wait_min": 5.3026,
+      "cells": 43655
+    }
+  ],
+  "flags": [
+    {
+      "flagged_cells": 37348,
+      "days": 350,
+      "flags_per_day": 106.7086,
+      "share_recurring_3_of_7": 0.3335
+    }
+  ],
+  "flag_drivers": [
+    {
+      "primary_driver": "slow_dispatch",
+      "flags": 15748,
+      "mean_performance_effect_min": 1.649
+    },
+    {
+      "primary_driver": "driver_supply_shortfall",
+      "flags": 11144,
+      "mean_performance_effect_min": 2.2277
+    },
+    {
+      "primary_driver": "weather",
+      "flags": 6077,
+      "mean_performance_effect_min": 2.7996
+    },
+    {
+      "primary_driver": "demand_surge",
+      "flags": 4329,
+      "mean_performance_effect_min": 1.8034
+    },
+    {
+      "primary_driver": "unexplained",
+      "flags": 47,
+      "mean_performance_effect_min": 1.3783
+    },
+    {
+      "primary_driver": "pickup_friction",
+      "flags": 3,
+      "mean_performance_effect_min": 2.6154
+    }
+  ],
+  "chronic_cells": [
+    {
+      "location_id": 217,
+      "zone_name": "South Williamsburg",
+      "borough": "Brooklyn",
+      "daypart": "am_peak",
+      "days_flagged": 94,
+      "mean_performance_effect_min": 1.9054,
+      "excess_rider_minutes": 27656.4258
+    },
+    {
+      "location_id": 17,
+      "zone_name": "Bedford",
+      "borough": "Brooklyn",
+      "daypart": "am_peak",
+      "days_flagged": 86,
+      "mean_performance_effect_min": 1.8489,
+      "excess_rider_minutes": 114812.5582
+    },
+    {
+      "location_id": 100,
+      "zone_name": "Garment District",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 84,
+      "mean_performance_effect_min": 2.0401,
+      "excess_rider_minutes": 132743.5803
+    },
+    {
+      "location_id": 164,
+      "zone_name": "Midtown South",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 79,
+      "mean_performance_effect_min": 1.7637,
+      "excess_rider_minutes": 190571.133
+    },
+    {
+      "location_id": 230,
+      "zone_name": "Times Sq/Theatre District",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 77,
+      "mean_performance_effect_min": 2.0273,
+      "excess_rider_minutes": 226338.2612
+    },
+    {
+      "location_id": 138,
+      "zone_name": "LaGuardia Airport",
+      "borough": "Queens",
+      "daypart": "evening",
+      "days_flagged": 74,
+      "mean_performance_effect_min": 2.4083,
+      "excess_rider_minutes": 781794.1159
+    },
+    {
+      "location_id": 186,
+      "zone_name": "Penn Station/Madison Sq West",
+      "borough": "Manhattan",
+      "daypart": "evening",
+      "days_flagged": 74,
+      "mean_performance_effect_min": 1.8005,
+      "excess_rider_minutes": 119646.3155
+    },
+    {
+      "location_id": 137,
+      "zone_name": "Kips Bay",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 73,
+      "mean_performance_effect_min": 1.8297,
+      "excess_rider_minutes": 99824.9497
+    },
+    {
+      "location_id": 170,
+      "zone_name": "Murray Hill",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 72,
+      "mean_performance_effect_min": 1.8649,
+      "excess_rider_minutes": 182147.6774
+    },
+    {
+      "location_id": 244,
+      "zone_name": "Washington Heights South",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 72,
+      "mean_performance_effect_min": 1.903,
+      "excess_rider_minutes": 147985.1685
+    },
+    {
+      "location_id": 256,
+      "zone_name": "Williamsburg (South Side)",
+      "borough": "Brooklyn",
+      "daypart": "am_peak",
+      "days_flagged": 72,
+      "mean_performance_effect_min": 1.7743,
+      "excess_rider_minutes": 83305.0697
+    },
+    {
+      "location_id": 48,
+      "zone_name": "Clinton East",
+      "borough": "Manhattan",
+      "daypart": "pm_peak",
+      "days_flagged": 71,
+      "mean_performance_effect_min": 1.8093,
+      "excess_rider_minutes": 142958.7807
+    },
+    {
+      "location_id": 65,
+      "zone_name": "Downtown Brooklyn/MetroTech",
+      "borough": "Brooklyn",
+      "daypart": "pm_peak",
+      "days_flagged": 70,
+      "mean_performance_effect_min": 1.961,
+      "excess_rider_minutes": 107522.3467
+    },
+    {
+      "location_id": 230,
+      "zone_name": "Times Sq/Theatre District",
+      "borough": "Manhattan",
+      "daypart": "evening",
+      "days_flagged": 69,
+      "mean_performance_effect_min": 1.9563,
+      "excess_rider_minutes": 287694.7626
+    },
+    {
+      "location_id": 117,
+      "zone_name": "Hammels/Arverne",
+      "borough": "Queens",
+      "daypart": "am_peak",
+      "days_flagged": 69,
+      "mean_performance_effect_min": 1.6896,
+      "excess_rider_minutes": 27556.4956
+    }
+  ],
+  "dq_by_company": [
+    {
+      "license_num": "HV0003",
+      "rows": 183943539.0,
+      "duplicate_share": 0.0,
+      "missing_on_scene_share": 0.0,
+      "negative_wait_share": 0.0116,
+      "over_max_wait_share": 0.0002,
+      "over_45m_share": 0.0002,
+      "over_60m_share": 0.0001,
+      "unknown_zone_share": 0.0001,
+      "dst_corrected": 4564.0,
+      "valid_share": 0.9882
+    },
+    {
+      "license_num": "HV0005",
+      "rows": 70869101.0,
+      "duplicate_share": 0.0,
+      "missing_on_scene_share": 0.0,
+      "negative_wait_share": 0.0148,
+      "over_max_wait_share": 0.0001,
+      "over_45m_share": 0.0001,
+      "over_60m_share": 0.0,
+      "unknown_zone_share": 0.0001,
+      "dst_corrected": 2060.0,
+      "valid_share": 0.985
+    }
+  ],
+  "city_decomposition_monthly": [
+    {
+      "period": "2025-11-01",
+      "mean_wait_min": 4.660350051970602,
+      "change_vs_first_min": 0.0,
+      "mix_effect_min": 0.0,
+      "performance_effect_min": 0.0,
+      "valid_waits": 20557776.0
+    },
+    {
+      "period": "2025-12-01",
+      "mean_wait_min": 5.230852402762955,
+      "change_vs_first_min": 0.5705023507923528,
+      "mix_effect_min": -0.009869751321116664,
+      "performance_effect_min": 0.5803721021134688,
+      "valid_waits": 21814234.0
+    },
+    {
+      "period": "2026-01-01",
+      "mean_wait_min": 5.190285849003026,
+      "change_vs_first_min": 0.5299357970324241,
+      "mix_effect_min": 0.002254617076493791,
+      "performance_effect_min": 0.5276811799559302,
+      "valid_waits": 20671858.0
+    },
+    {
+      "period": "2026-02-01",
+      "mean_wait_min": 5.581212208063822,
+      "change_vs_first_min": 0.9208621560932198,
+      "mix_effect_min": -0.020164058720887782,
+      "performance_effect_min": 0.9410262148141079,
+      "valid_waits": 19591040.0
+    },
+    {
+      "period": "2026-03-01",
+      "mean_wait_min": 5.414655619105013,
+      "change_vs_first_min": 0.754305567134411,
+      "mix_effect_min": 0.0043749637289901,
+      "performance_effect_min": 0.7499306034054207,
+      "valid_waits": 21757682.0
+    },
+    {
+      "period": "2026-04-01",
+      "mean_wait_min": 4.984105130332322,
+      "change_vs_first_min": 0.32375507836172,
+      "mix_effect_min": 0.000731900471732363,
+      "performance_effect_min": 0.32302317788998797,
+      "valid_waits": 20725506.0
+    },
+    {
+      "period": "2026-05-01",
+      "mean_wait_min": 5.420476768873526,
+      "change_vs_first_min": 0.7601267169029233,
+      "mix_effect_min": -0.00480726679524437,
+      "performance_effect_min": 0.7649339836981677,
+      "valid_waits": 21846903.0
+    },
+    {
+      "period": "2026-06-01",
+      "mean_wait_min": 5.800065176904212,
+      "change_vs_first_min": 1.13971512493361,
+      "mix_effect_min": 0.019941452193669072,
+      "performance_effect_min": 1.1197736727399414,
+      "valid_waits": 20511100.0
+    },
+    {
+      "period": "2026-07-01",
+      "mean_wait_min": 5.430518322682144,
+      "change_vs_first_min": 0.770168270711542,
+      "mix_effect_min": 0.014699697042258004,
+      "performance_effect_min": 0.7554685736692837,
+      "valid_waits": 20672965.0
+    },
+    {
+      "period": "2026-08-01",
+      "mean_wait_min": 5.406111941254211,
+      "change_vs_first_min": 0.7457618892836084,
+      "mix_effect_min": 0.029766288060634548,
+      "performance_effect_min": 0.7159956012229733,
+      "valid_waits": 20252867.0
+    },
+    {
+      "period": "2026-09-01",
+      "mean_wait_min": 5.666752507141691,
+      "change_vs_first_min": 1.0064024551710888,
+      "mix_effect_min": -0.0006054165438045302,
+      "performance_effect_min": 1.007007871714893,
+      "valid_waits": 20734003.0
+    },
+    {
+      "period": "2026-10-01",
+      "mean_wait_min": 5.600861124299048,
+      "change_vs_first_min": 0.9405110723284453,
+      "mix_effect_min": -0.007854338570991095,
+      "performance_effect_min": 0.9483654108994357,
+      "valid_waits": 22438437.0
+    }
+  ]
+}

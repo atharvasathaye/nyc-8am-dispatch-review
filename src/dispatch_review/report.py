@@ -47,10 +47,12 @@ def _cell(col: str, v):
     if isinstance(v, str):
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}T.*", v):
             return v[:7] if v[8:10] == "01" and col in ("month", "period") else v[:10]
-        return v.replace("_", " ") if col in ("daypart", "primary_driver") else v
+        return v.replace("_", " ") if col in ("daypart", "primary_driver", "day_type") else v
     if "share" in col or "coverage" in col or col.endswith("_pct"):
-        return _f(v, 1, pct=True)
-    if isinstance(v, float) and v.is_integer() and ("requests" in col or col.startswith(("n_", "days", "flags", "cells"))):
+        return _f(v, 2 if 0 < abs(v) < 0.01 else 1, pct=True)
+    if col.endswith("per_day"):
+        return _f(v, 0)
+    if isinstance(v, float) and v.is_integer() and ("requests" in col or col == "rows" or col.startswith(("n_", "days", "flags", "cells"))):
         return f"{int(v):,}"
     if isinstance(v, int):
         return f"{v:,}"
@@ -61,7 +63,13 @@ HEAD = {"mean_wait_min": "Mean wait (min)", "long_wait_share": "Long-wait share"
         "on_scene_coverage": "On-scene coverage", "dispatch_mean_min": "Dispatch (min)",
         "boarding_mean_min": "Boarding (min)", "zone_name": "Zone", "borough": "Borough", "daypart": "Daypart",
         "company_name": "Company", "primary_driver": "Likely driver", "flags": "Flags",
-        "mean_performance_effect_min": "Mean performance effect (min)", "days_flagged": "Days flagged"}
+        "mean_performance_effect_min": "Mean performance effect (min)", "days_flagged": "Days flagged",
+        "is_wav_request": "Wheelchair-accessible request", "is_airport": "Airport zone", "day_type": "Day type",
+        "days": "Days", "requests_per_day": "Requests per day", "ntile_band": "Supply decile",
+        "supply_ratio": "Dropoffs in previous hour per request", "cells": "Zone-daypart days",
+        "license_num": "Licence", "rows": "Rows", "negative_wait_share": "Pickup before request",
+        "over_max_wait_share": "Wait over 45 min", "duplicate_share": "Duplicates",
+        "missing_on_scene_share": "No driver-arrival time", "valid_share": "Valid wait"}
 
 
 def _table(headers, rows):
@@ -126,9 +134,13 @@ def detection_section(e: dict) -> list[str]:
     if "highest_wait" in by and "priority_score (production)" in by:
         b, p = by["highest_wait"], by["priority_score (production)"]
         def factor(before, after):
+            if before == after:
+                return "no change"
+            if after == 0:
+                return "all removed"
             if before == 0:
-                return "no change possible (baseline already 0)"
-            return "all removed" if after == 0 else f"{before / after:.1f}x fewer"
+                return "up from none"
+            return f"{before / after:.1f}x fewer" if after < before else f"{after / before:.1f}x more"
         miss_b, miss_p = 1 - b["problem_recall_at_5"], 1 - p["problem_recall_at_5"]
         lines += ["", "Against the naive \"highest wait\" list: recall "
                   f"{_f(b['problem_recall_at_5'], 1, True)} -> {_f(p['problem_recall_at_5'], 1, True)} "
@@ -136,6 +148,11 @@ def detection_section(e: dict) -> list[str]:
                   f"{_f(b['decoy_rate_at_5'], 1, True)} -> {_f(p['decoy_rate_at_5'], 1, True)} "
                   f"({factor(b['decoy_rate_at_5'], p['decoy_rate_at_5'])}). "
                   "The 5x stretch target is checked on these two ratios."]
+        best = max(inj, key=lambda r: (r["problem_recall_at_5"], -r["decoy_rate_at_5"]))
+        if best["method"] != "priority_score (production)":
+            lines += ["", f"The production score is not the best ranker of planted problems here: "
+                      f"{best['method']} reaches {_f(best['problem_recall_at_5'], 1, True)} recall with "
+                      f"{_f(best['decoy_rate_at_5'], 1, True)} decoys."]
     ea = e.get("error_analysis_production")
     if ea:
         lines += ["", "**Where the production list misses** (recall@5 by group):", ""]
@@ -152,15 +169,26 @@ def detection_section(e: dict) -> list[str]:
 
 def threshold_section(e: dict) -> list[str]:
     lines = ["## Flag threshold", "",
-             "Estimated false-discovery rate from the mirror image of the z distribution on un-planted cells, "
-             "and recall on the validation window, by z threshold.", ""]
+             "Estimated false-discovery rate from the mirror image of the z distribution on un-planted cells "
+             "(cells that got faster by as much as flagged cells got slower), and recall on the validation "
+             "window, by z threshold. The mirror estimate assumes no citywide shift; where the city as a whole "
+             "got faster or slower than its baseline, it is biased and can pass 100%.", ""]
     val = {r["z_threshold"]: r for r in e.get("z_threshold_validation", [])}
-    rows = [[r["z_threshold"], _f(r["flags_per_day"], 1), _f(r["mirror_per_day"], 1),
-             _f(r["estimated_fdr"], 0, True) if r["estimated_fdr"] is not None else "n/a",
+    fv = {r["z_threshold"]: r for r in e.get("fdr_validation", [])}
+
+    def fdr(r):
+        return "n/a" if r is None or r.get("estimated_fdr") is None else _f(r["estimated_fdr"], 0, True)
+    rows = [[r["z_threshold"], _f(fv.get(r["z_threshold"], {}).get("flags_per_day"), 1),
+             fdr(fv.get(r["z_threshold"])), _f(r["flags_per_day"], 1), fdr(r),
              _f(val.get(r["z_threshold"], {}).get("problem_recall_at_5"), 1, True),
              _f(val.get(r["z_threshold"], {}).get("decoy_rate_at_5"), 1, True)]
             for r in e.get("fdr_test", [])]
-    lines += _table(["z >=", "Flags/day", "Mirror/day", "Est. FDR", "Val. recall@5", "Val. decoys@5"], rows)
+    lines += _table(["z >=", "Val. flags/day", "Val. est. FDR", "Test flags/day", "Test est. FDR",
+                     "Val. recall@5", "Val. decoys@5"], rows)
+    if any((r.get("estimated_fdr") or 0) > 1 for r in e.get("fdr_validation", []) + e.get("fdr_test", [])):
+        lines += ["", "An estimate above 100% means more cells improved than worsened by that margin: the "
+                  "citywide wait fell against its four-week baseline in that window, so the mirror is not "
+                  "a usable null there."]
     return lines
 
 
@@ -186,6 +214,10 @@ def scenario_section(e: dict) -> list[str]:
             for name, v in sorted(s["lists"].items(), key=lambda kv: -kv[1]["excess_rider_minutes_per_day"])]
     lines += _table(["List", "Items/day", "Excess rider-min/day", "95% CI", "Share of city excess",
                      "Rider-hours/30d at 25%", "at 50%"], rows)
+    li = s["lists"]
+    if "highest_wait" in li and "priority_score (production)" in li and li["highest_wait"]["excess_rider_minutes_per_day"]:
+        ratio = li["priority_score (production)"]["excess_rider_minutes_per_day"] / li["highest_wait"]["excess_rider_minutes_per_day"]
+        lines += ["", f"The production list covers {ratio:.1f}x the excess rider-minutes of the naive highest-wait list."]
     return lines
 
 
@@ -210,6 +242,14 @@ def explore_section(x: dict) -> list[str]:
         ("flag_drivers", "Flags by likely driver", ["primary_driver", "flags", "mean_performance_effect_min"]),
         ("chronic_cells", "Most often flagged zone-dayparts", ["zone_name", "daypart", "days_flagged",
                                                               "mean_performance_effect_min"]),
+        ("wav", "Wheelchair-accessible requests", ["is_wav_request", "requests", "mean_wait_min", "long_wait_share"]),
+        ("airport", "Airport zones", ["is_airport", "requests", "mean_wait_min"]),
+        ("holiday", "Weekdays vs weekends and holidays", ["day_type", "days", "requests_per_day", "mean_wait_min"]),
+        ("supply_vs_wait", "Wait by supply proxy decile (zone-daypart days with 30+ trips)",
+         ["ntile_band", "supply_ratio", "mean_wait_min", "cells"]),
+        ("dq_by_company", "Data quality by licence (share of rows)",
+         ["license_num", "rows", "negative_wait_share", "over_max_wait_share", "duplicate_share",
+          "missing_on_scene_share", "valid_share"]),
     ]:
         if x.get(key):
             lines += ["", f"**{title}**", ""]

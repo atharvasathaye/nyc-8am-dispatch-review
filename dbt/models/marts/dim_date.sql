@@ -1,6 +1,5 @@
 with bounds as (
-    select min(cast(request_hour as date)) as d0, max(cast(request_hour as date)) as d1
-    from {{ ref('int_trips__zone_hour') }}
+    {{ coverage_bounds() }}
 ),
 spine as (
     select cast(unnest(generate_series(d0, d1, interval 1 day)) as date) as date_day from bounds

@@ -1,6 +1,10 @@
 -- Core fact: one row per request hour x pickup zone x company x WAV-request flag.
 -- Every measure is a sum or count, so it rolls up safely in BI tools.
-with pickups as (
+-- Only request dates inside the loaded months (see the coverage_bounds macro).
+with bounds as (
+    {{ coverage_bounds() }}
+),
+pickups as (
     select
         request_hour, pu_location_id, license_num, is_wav_request,
         sum(n_requests) as n_requests, sum(n_valid_wait) as n_valid_wait,
@@ -17,6 +21,7 @@ with pickups as (
         sum(n_airport_fee) as n_airport_fee,
         {{ sum_histogram_columns() }}
     from {{ ref('int_trips__zone_hour') }}
+    where cast(request_hour as date) between (select d0 from bounds) and (select d1 from bounds)
     group by all
 )
 select

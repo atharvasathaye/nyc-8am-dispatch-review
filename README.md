@@ -2,11 +2,22 @@
 
 **Every morning, which five pickup-delay problems should an operations manager investigate first, why did they happen, and what should the team do about them?**
 
-This project answers that question with NYC Taxi & Limousine Commission (TLC) High Volume For-Hire Vehicle (HVFHV) trip records: every Uber, Lyft and Via trip in New York City, with request, driver-arrival and pickup timestamps. It turns roughly 20 million trips a month into a short, ranked, explained list for one person to act on before the morning stand-up.
+This project answers that question with NYC Taxi & Limousine Commission (TLC) High Volume For-Hire Vehicle (HVFHV) trip records: every Uber and Lyft trip in New York City, with request, driver-arrival and pickup timestamps. It turns about 21 million trips a month into a short, ranked, explained list for one person to act on before the morning stand-up.
 
 It is built like a small internal analytics product: a tested dbt pipeline on DuckDB, an explainable priority score, a chronological model comparison that reports its misses, a Streamlit app, a Power BI-ready star schema, and an AI analytics agent that only answers from validated SQL and checks its own numbers before showing them.
 
-> **Status.** Everything below runs end to end on a synthetic fixture in CI. The real-data snapshot is produced by this repository's own GitHub Actions workflow (the build sandbox could not reach the TLC download host). Until that snapshot exists, `reports/results.md` is generated from synthetic data and says so on its first line. No real-data finding is claimed anywhere in this repository until it has been computed.
+> **Status.** The results in [reports/results.md](reports/results.md) are computed from real data: twelve months of TLC HVFHV trips, November 2025 to October 2026, 254.8 million trips. The download and aggregation run in this repository's own GitHub Actions workflow (the build sandbox could not reach the TLC download host) and commit only aggregates to the `data-snapshot` branch. CI runs the same pipeline on a synthetic fixture.
+
+## What the year of data shows
+
+- **Waits got longer.** The citywide mean wait rose from 4.66 minutes in November 2025 to 5.60 in October 2026, and the share of trips waiting more than 10 minutes from 5.9% to 10.7%. Almost all of the rise is slower service, not a different mix of trips: the mix effect never exceeds 0.03 minutes in any month.
+- **Where:** outer-borough edges wait longest (Breezy Point 10.99 min, City Island 9.81, the Rockaways 7.7 to 8.3) and Manhattan least (4.82 min). Wheelchair-accessible requests wait 8.28 minutes against 5.36 for the rest.
+- **When it repeats:** the most often flagged zone-dayparts are South Williamsburg AM peak (94 days), Bedford AM peak (86), Garment District PM peak (84), Midtown South PM peak (79) and Times Square PM peak (77).
+- **Weather:** in the same zone, hour and weekday, wet hours wait 0.44 minutes longer with 3.5% more requests.
+- **The driver-arrival leg dominates.** Driver-arrival times are present for 99.4% of Uber and 99.7% of Lyft trips. Uber riders spend 4.52 of their 5.46 minutes waiting for the driver to arrive (Lyft 4.20 of 5.13), and under a minute boarding.
+- **Data quality:** 1.2% of Uber rows and 1.5% of Lyft rows have a pickup time before the request time; they are excluded from waits and counted. Duplicates and missing driver-arrival times are below 0.01%.
+
+Every figure above is generated in [reports/results.md](reports/results.md).
 
 ---
 
@@ -120,6 +131,17 @@ The prioritization is tested by **planting** delay problems of known size into h
 
 The stretch target was a 5x improvement over a meaningful baseline. The report checks it two ways: against the naive list (missed problems and decoys removed), and against the **noise floor** of the expected-wait model, since no model can beat the irreducible noise of a 30-trip cell. If 5x is mathematically out of reach, the report says so and gives the ceiling. Results are written by code, from saved JSON, in [reports/results.md](reports/results.md); nothing in that file is typed by hand.
 
+**Result on the test window (September 6 to October 31, 2026, 5 seeds): the 5x target was not met.**
+
+| Measure | Naive or baseline | Production | Best found |
+|---|---|---|---|
+| Planted problems in the top five (recall@5) | 16.4% (highest wait) | 33.6% | 55.7% (LightGBM residual z) |
+| Planted decoys in the top five | 0.2% | 0.5% | 0.0% (LightGBM residual z) |
+| Excess rider-minutes a day covered by the top five | 10,077 (highest wait) | 21,947 (2.2x) | 29,766 (raw excess rider-minutes) |
+| Expected-wait error, mean absolute (min) | 0.572 (4-week baseline) | 0.570 | 0.456 (LightGBM, 1.25x) |
+
+The noise floor puts the largest possible improvement in expected-wait error at about 5.6x, so 5x was possible in principle; LightGBM closed a quarter of that gap. The production score is not the best ranker on either recall or rider-minutes. It is kept as the default because every part of it can be read in SQL and on the page, and its decoy rate stayed low (0.5%); the comparison is reported rather than hidden.
+
 ## Data quality and failure handling
 
 | Risk | Handling | Test |
@@ -164,8 +186,10 @@ docs/          methodology, sources, data dictionary, Power BI model, decisions,
 
 ## Limitations
 
-- **Wait is request to pickup.** TLC's data dictionary describes `on_scene_datetime` (driver arrival) for wheelchair-accessible trips only. The headline wait is therefore what riders experience end to end; the dispatch vs boarding split is used only where driver-arrival times cover at least 30% of a cell's trips.
-- **No supply data.** Driver counts and app-side dispatch decisions are not public. Drop-offs in the zone in the previous hour stand in for available drivers, so a "supply shortfall" is a lead to check, not a measurement.
+- **Wait is request to pickup.** TLC's data dictionary describes `on_scene_datetime` (driver arrival) for wheelchair-accessible trips, but in this period it is present for over 99% of trips from both companies, so the dispatch vs boarding split is available almost everywhere. Because driver arrival is about four-fifths of every wait, "slow dispatch" ends up as the label for a slower driver arrival that the supply, demand and weather signals do not explain: 42% of flags carry it.
+- **No supply data.** Driver counts and app-side dispatch decisions are not public. Drop-offs in the zone in the previous hour stand in for available drivers, so a "supply shortfall" is a lead to check, not a measurement. The proxy is weak: mean wait falls from 6.06 to 5.15 minutes across the lower half of supply ratios and stays between 5.15 and 5.33 above it.
+- **The flag z-score is optimistic.** It uses within-cell sampling error only, and real day-to-day variation is larger: on the test window the mirror estimate of false discoveries is 36% to 44% at every threshold from z = 2 to z = 5. The ranking, not the flag, decides the top five, and the planted-case evaluation scores the ranking.
+- **Edges of the window.** Trips requested late on October 31, 2026 and picked up after midnight sit in the unloaded November file, so the last hour of the last day is missing its longest waits.
 - **Publication lag.** TLC publishes a month about two months after it ends, so this is a review of the most recent published days run as if it were a daily process; the daily briefing is designed for a live feed with the same schema.
 - **Zone level.** 263 taxi zones; problems smaller than a zone or a daypart are not visible.
 - **Weather** is one station and one grid point for the whole city, so it can explain city-wide spikes but not a local downpour.

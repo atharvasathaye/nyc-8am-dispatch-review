@@ -122,7 +122,10 @@ order:
 | Unexplained | none of the above | Review trip-level records before acting |
 
 Dispatch and boarding rules only apply where at least 30% of trips have a usable on-scene
-time. Dropoffs in the previous hour are a proxy for available drivers, not a count of them;
+time. TLC documents on-scene time for wheelchair-accessible trips, but from November 2025 to
+October 2026 it is present for 99.4% of Uber and 99.7% of Lyft valid trips, so the rule rarely
+binds. Driver arrival is about four-fifths of the average wait, which makes slow dispatch the
+label for any slower driver arrival the supply, demand and weather signals do not explain. Dropoffs in the previous hour are a proxy for available drivers, not a count of them;
 TLC data has no driver-availability field. The classifier is a triage aid for the person
 investigating, not a causal claim, and the dashboard shows the signals behind every label.
 
@@ -221,3 +224,26 @@ and the whole text is passed through the same evidence check before it is saved.
 - TLC publishes with a lag of about two months, so the project replays historical mornings.
 - Planted-case recall measures detection of the kinds of problems that were planted; real
   problems may look different.
+
+## 13. What the real data changed
+
+The method was designed and tested on a synthetic fixture before any real month was loaded.
+Running it on twelve real months (`reports/results.md`) showed five things the fixture could
+not:
+
+- **On-scene time is nearly complete** (see section 6), so dispatch vs boarding is available
+  almost everywhere, and the slow-dispatch label carries 42% of flags.
+- **The supply proxy is weak.** Mean wait falls from 6.06 to 5.15 minutes across the lower
+  half of the supply-ratio distribution and is flat above it.
+- **The flag z-score is overdispersed.** It uses within-cell sampling error only. On the test
+  window the mirror estimate of false discoveries is 36% to 44% at every threshold from z = 2
+  to z = 5; on the validation window, after the June peak, the city got faster against its
+  baseline and the mirror estimate passes 100%, so it is not a usable null there. The top
+  five is decided by the ranking, which the planted-case evaluation scores directly.
+- **The production score is not the best ranker.** On the test window it found 33.6% of
+  planted problems against 16.4% for the highest-wait list, and covered 2.2x its excess
+  rider-minutes. A LightGBM residual z-score found 55.7% with no decoys, and ranking by raw
+  excess rider-minutes covered the most delay. The production score stays the default because
+  it is explainable in SQL; the alternatives are reported next to it.
+- **The 5x target was not met.** The best expected-wait model is 1.25x better than the
+  baseline, against a noise-floor ceiling of about 5.6x.
