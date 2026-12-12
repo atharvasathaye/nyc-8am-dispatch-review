@@ -77,6 +77,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt -e .
 
 # 1. Run the whole test suite on the synthetic fixture (no downloads)
+#    (the shapefile test is skipped unless you also install requirements-geo.txt, as CI does)
 pytest -q
 
 # 2. Build the warehouse from the real-data snapshot (after the data-refresh workflow has run)

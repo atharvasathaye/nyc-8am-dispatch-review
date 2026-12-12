@@ -7,6 +7,7 @@ import zipfile
 from datetime import date
 
 import pandas as pd
+import pytest
 
 from dispatch_review.ingest import calendar, weather
 
@@ -37,7 +38,10 @@ def test_holidays_include_new_york_observances(isolated_env):
 
 
 def test_shapefile_conversion(tmp_path):
-    import shapefile
+    # geo packages are only needed by the data-refresh job (requirements-geo.txt); CI installs them
+    shapefile = pytest.importorskip("shapefile")
+    pytest.importorskip("pyproj")
+    pytest.importorskip("shapely")
 
     from dispatch_review.ingest.geo import shapefile_to_geojson
     shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
