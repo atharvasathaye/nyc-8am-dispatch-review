@@ -1,27 +1,34 @@
 # PROGRESS (continuation file)
 
-Working copy: /home/user/dispatch-review (git). Mirror: /mnt/project-files/dispatch-review (rsync, no venv/raw data).
+Working copy: /home/user/dispatch-review (git, main). Mirror: /mnt/project-files/dispatch-review (`scripts/mirror.sh`, no venv/raw data).
 Restore a fresh session: `rsync -a /mnt/project-files/dispatch-review/ ~/dispatch-review/ && cd ~/dispatch-review && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt -e .`
+Dev synthetic warehouse (never report its numbers): `DR_WAREHOUSE=/home/user/devdata/warehouse/dispatch.duckdb`.
 
 ## Blockers
-- Session network blocks d37ci6vzurychx.cloudfront.net (TLC) and archive-api.open-meteo.com. PyPI + GitHub work.
-- `gh api user/repos` (create repo) is refused for this integration. Asked Atharva (2026-12-11 23:05Z) to create
-  private repo `atharvasathaye/nyc-8am-dispatch-review`. Then: add_repo(push) -> push -> run data-refresh workflow
-  -> fetch `data-snapshot` branch -> `python -m dispatch_review.pipeline build --snapshot`.
+- Session network blocks the TLC CloudFront host, Open-Meteo and NOAA. PyPI + GitHub work.
+- Creating a repo through `gh api user/repos` is refused for this integration. Asked Atharva (2026-12-11) to create the
+  empty private repo `atharvasathaye/nyc-8am-dispatch-review`. No answer yet.
+- Publishing (making the repo public, LinkedIn) waits for Atharva's yes.
 
 ## Done
-- Sources verified (TLC page + dictionary 2025-03-18, Open-Meteo terms CC BY 4.0 non-commercial, NOAA GHCN-D, python-holidays).
-- Ingestion (retries, atomic writes, schema contract, manifest, ETag change detection, refresh-failure keeps last good).
-- dbt: staging -> int_trips__validated (dedupe, DST correction, DQ flags) -> incremental zone-hour aggregates with
-  wait histogram -> marts (dims, fct_zone_hour, fct_zone_daypart_daily) -> reporting (baseline, shift-share
-  decomposition, flags, priority score, drivers, actions). 82 tests pass on synthetic fixture.
-- Pipeline orchestrator (refresh/build/export/restore) tested on fixture incl. snapshot mode.
-- data-refresh.yml workflow written (untested until repo exists).
+- Sources verified and documented (docs/sources.md).
+- Ingestion: retries, atomic writes, schema contract, manifest (SHA-256, rows, schema hash), ETag change detection, partial refresh keeps last good.
+- dbt: staging -> intermediate (dedupe, DST fix, DQ flags, incremental zone-hour with wait histogram) -> marts -> reporting
+  (baseline, mix vs performance, flags, priority score, drivers, actions).
+- Pipeline orchestrator (refresh/build/export/restore); data-refresh.yml and ci.yml (untested until the repo exists).
+- Analytics: detectors, expected-wait models, planted-problem evaluation, threshold sweep/FDR, sensitivity, scenarios, explore.
+- Agent: 7 tools, SQL guard, verifier, offline planner, Claude manual loop; 58-case eval (58/58 offline on synthetic).
+- Streamlit app (8 pages, smoke-tested), daily briefing, Power BI export + model doc with DAX, parity tests.
+- Docs: README, methodology, sources, data dictionary (generated + coverage test), Power BI model, decisions, engineering log (13 entries).
+- reports/results.md generator (report.py) with synthetic banner and 5x check vs noise floor and naive list.
 
-## Findings to carry forward (fixture only, not results)
-- z>=2 flag threshold yields false positives on pure-noise synthetic cells -> needs multiple-testing control;
-  evaluate on real data with injected anomalies.
+## Next (once the repo exists)
+1. add_repo(atharvasathaye/nyc-8am-dispatch-review, push) -> push main.
+2. Ask Atharva / dispatch `data-refresh` (workflow_dispatch). Months in config/settings.yml run to 2026-10; later months may not be published yet (exit 3 = partial, still publishes).
+3. Fetch data-snapshot -> `python -m dispatch_review.pipeline build --snapshot` -> explore, experiments, agent evals, report.
+4. Screenshots of the app on real data; fill case study, LinkedIn post, portfolio blurb, resume bullets, interview talking points with real numbers only.
+5. Clean-environment reproducibility check (fresh venv from requirements, CI green).
 
-## Next
-- ci.yml, pytest suite (incl. controlled-failure tests), modeling (baselines vs ML, chronological CV, injection
-  eval), scenario analysis, Streamlit app, agent + 40+ evals, briefing, docs.
+## Still to write before the repo exists
+- Case study / LinkedIn / portfolio / resume bullets / talking points drafts with placeholders for real numbers
+  (no Purdue mention; never name the Accenture client).
