@@ -191,8 +191,7 @@ The agent answers questions with numbers only from tools that query the warehous
   network access switched off.
 - **Evidence check:** every figure, zone, date and action in a draft answer is matched
   against the tool results recorded for that question. In the Claude path, unsupported
-  figures trigger one
-  retry; if the draft still fails, the agent says it couldn't back every figure and shows
+  figures trigger one retry; if the draft still fails, the agent says it couldn't back every figure and shows
   nothing else.
 - **Two providers:** a deterministic offline planner (default, used in CI and tests) and a
   Claude tool-calling loop. The Claude path uses the same tools and the same check, and falls
