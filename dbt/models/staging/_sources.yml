@@ -36,3 +36,7 @@ sources:
         meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/zone_hour_dropoffs/*.parquet')"}
       - name: dq_monthly
         meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/dq_monthly/*.parquet')"}
+      - name: pickup_cohort
+        meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/pickup_cohort/*.parquet')"}
+      - name: request_cohort_city
+        meta: {external_location: "read_parquet('{{ env_var('DR_SNAPSHOT_DIR', '../data/snapshot') }}/request_cohort_city/*.parquet')"}

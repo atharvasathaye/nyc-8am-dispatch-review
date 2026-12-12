@@ -35,3 +35,20 @@ models:
           denominator: n_rows
           max_share: 0.02
           config: {severity: warn}
+  - name: int_trips__pickup_cohort
+    description: >
+      Every raw record by pickup hour x pickup zone x company, with disjoint primary statuses
+      (the reconciliation waterfall), the late-pickup count (wait_s > 600) and an uncapped histogram.
+    tests:
+      - unique_combination:
+          columns: [source_month, pickup_hour, pu_location_id, license_num]
+      - expression_is_true:
+          expression: >
+            n_rows = n_duplicate + n_missing_pickup + n_missing_request + n_unknown_zone
+                     + n_dst_ambiguous + n_negative_wait + n_included
+      - expression_is_true: {expression: "n_late <= n_included and n_wait_over_120m <= n_wait_over_60m"}
+      - expression_is_true:
+          expression: "n_included = pbin_00 + pbin_01 + pbin_02 + pbin_03 + pbin_04 + pbin_05 + pbin_06 + pbin_07 + pbin_08 + pbin_09 + pbin_10 + pbin_11 + pbin_12 + pbin_13 + pbin_14 + pbin_15 + pbin_16 + pbin_17 + pbin_18 + pbin_19 + pbin_20 + pbin_21 + pbin_22 + pbin_23 + pbin_24 + pbin_25 + pbin_26 + pbin_27 + pbin_28 + pbin_29 + pbin_30"
+  - name: int_trips__request_cohort_city
+    tests:
+      - unique_combination: {columns: [source_month, request_hour, license_num]}

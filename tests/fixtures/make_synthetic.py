@@ -102,6 +102,12 @@ def _month_trips(month: str, rng: np.random.Generator, per_day: int) -> pd.DataF
     df.loc[edge[3:], "pickup_datetime"] = df.loc[edge[3:], "request_datetime"] + pd.Timedelta(minutes=45)
     df.loc[edge, "on_scene_datetime"] = df.loc[edge, "pickup_datetime"]
     df.loc[edge, "dropoff_datetime"] = df.loc[edge, "pickup_datetime"] + pd.Timedelta(minutes=10)
+    # the late-pickup threshold: 600 s exactly is on time, 601 s is late (metric contract)
+    thr = df.drop(index=edge).sample(n=4, random_state=5).index
+    df.loc[thr[:2], "pickup_datetime"] = df.loc[thr[:2], "request_datetime"] + pd.Timedelta(seconds=600)
+    df.loc[thr[2:], "pickup_datetime"] = df.loc[thr[2:], "request_datetime"] + pd.Timedelta(seconds=601)
+    df.loc[thr, "on_scene_datetime"] = pd.NaT
+    df.loc[thr, "dropoff_datetime"] = df.loc[thr, "pickup_datetime"] + pd.Timedelta(minutes=10)
     df = pd.concat([df, dups], ignore_index=True)
     if month == "2026-03":  # one trip spanning the spring-forward gap: 01:55 -> 03:05 = 10 real minutes
         row = df.iloc[[0]].copy()

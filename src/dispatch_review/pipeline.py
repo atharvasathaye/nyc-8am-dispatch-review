@@ -25,7 +25,13 @@ from .ingest import calendar, manifest, tlc, weather
 from .ingest.http import DownloadError
 
 log = logging.getLogger("pipeline")
-HEAVY_MODELS = ["int_trips__zone_hour", "int_trips__zone_hour_dropoffs", "int_dq__monthly"]
+HEAVY_MODELS = ["int_trips__zone_hour", "int_trips__zone_hour_dropoffs", "int_dq__monthly",
+                "int_trips__pickup_cohort", "int_trips__request_cohort_city"]
+SNAPSHOT_TABLES = {"zone_hour_pickups": "int_trips__zone_hour",
+                   "zone_hour_dropoffs": "int_trips__zone_hour_dropoffs",
+                   "dq_monthly": "int_dq__monthly",
+                   "pickup_cohort": "int_trips__pickup_cohort",
+                   "request_cohort_city": "int_trips__request_cohort_city"}
 TRIP_LEVEL = ["stg_tlc__hvfhv_trips", "int_trips__validated"]
 LOADED = "_loaded_months.json"
 
@@ -163,9 +169,9 @@ def restore_from_snapshot() -> None:
     dbt("seed")
     con = duckdb.connect(_env()["DR_WAREHOUSE"])
     con.sql("create schema if not exists intermediate")
-    for name, rel in {"zone_hour_pickups": "int_trips__zone_hour",
-                      "zone_hour_dropoffs": "int_trips__zone_hour_dropoffs",
-                      "dq_monthly": "int_dq__monthly"}.items():
+    for name, rel in SNAPSHOT_TABLES.items():
+        if not (snap / name).exists():
+            continue
         con.sql(f"create or replace table intermediate.{rel} as "
                 f"select * from read_parquet('{snap / name}/*.parquet')")
     con.close()
@@ -214,10 +220,8 @@ def log_dq_profile() -> None:
 def export_snapshot(snapshot_dir: Path | None = None) -> Path:
     snap = Path(snapshot_dir or _env()["DR_SNAPSHOT_DIR"])
     con = duckdb.connect(_env()["DR_WAREHOUSE"], read_only=True)
-    tables = {"zone_hour_pickups": "intermediate.int_trips__zone_hour",
-              "zone_hour_dropoffs": "intermediate.int_trips__zone_hour_dropoffs",
-              "dq_monthly": "intermediate.int_dq__monthly"}
-    for name, rel in tables.items():
+    for name, model in SNAPSHOT_TABLES.items():
+        rel = f"intermediate.{model}"
         out = snap / name
         if out.exists():
             shutil.rmtree(out)
