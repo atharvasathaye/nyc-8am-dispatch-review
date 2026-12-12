@@ -14,3 +14,4 @@ logs/
 *.part
 .DS_Store
 *.egg-info/
+exports/
