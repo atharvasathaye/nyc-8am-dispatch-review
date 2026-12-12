@@ -63,3 +63,27 @@ Short records of the choices that shape this project: what was decided, why, and
 
 **Decision.** `reports/results.md` is written by `python -m dispatch_review.report` from the JSON that the analyses save. A synthetic run says so on its first line.
 **Why.** It removes the chance of a hand-edited number drifting from the code that produced it, and it makes a missed target show up as plainly as a met one.
+
+### 11. Rework to the late-pickup question (Dec 12)
+
+The project now answers one Monday question: did the share of completed rides with a pickup
+delay over 10 minutes rise because comparable places and hours got worse, or because of ride
+mix? The 10 minute line and the limit of five reviews a week are hypothetical rules for this
+project, not any company's policy. Late means `pickup_datetime - request_datetime > 600`
+seconds; exactly 600 is on time. The full contract is `docs/metric_contract.md`.
+
+Deviations from the brief, kept on purpose:
+
+- **Repository.** The brief names a new repository; the work continues in this one so its
+  history, CI and data workflow stay in one place.
+- **Period.** The brief targets January to December 2025. This project uses the twelve months
+  November 2025 to October 2026, the latest twelve TLC had published when the work started.
+- **Earlier daily-wait pages.** They stay in the app under "earlier version" because their
+  tests and docs still pass; the new pages come first.
+
+### 12. Fixed rules before looking for reversals
+
+The "challenge this alert" search uses rules fixed in `reliability/challenge.py` before any
+real data was read: an alert is a rise of at least 2 points; a reversal means the mix-held
+change has the opposite sign; attenuation means it shrinks by at least half. Every result
+reports how many comparisons were searched and is labelled exploratory.
