@@ -66,10 +66,10 @@
       "max_request_at": "2025-12-01T00:08:00.000",
       "min_pickup_at": "2025-11-01T00:00:00.000",
       "max_pickup_at": "2025-11-30T23:59:59.000",
-      "raw_wait_p50_min": 3.8577103062,
-      "raw_wait_p90_min": 8.5648105612,
-      "raw_wait_p99_min": 16.528709048,
-      "raw_wait_p999_min": 26.1927851206
+      "raw_wait_p50_min": 3.8573960364,
+      "raw_wait_p90_min": 8.5652651999,
+      "raw_wait_p99_min": 16.5104233422,
+      "raw_wait_p999_min": 25.9078689599
     },
     {
       "source_month": "2025-11",
@@ -97,10 +97,10 @@
       "max_request_at": "2025-12-01T00:34:00.000",
       "min_pickup_at": "2025-11-01T00:00:00.000",
       "max_pickup_at": "2025-11-30T23:59:59.000",
-      "raw_wait_p50_min": 3.9527158493,
-      "raw_wait_p90_min": 7.7137788474,
-      "raw_wait_p99_min": 14.8466971713,
-      "raw_wait_p999_min": 24.5917788235
+      "raw_wait_p50_min": 3.9501052804,
+      "raw_wait_p90_min": 7.7092290702,
+      "raw_wait_p99_min": 14.8388695272,
+      "raw_wait_p999_min": 24.3782997139
     },
     {
       "source_month": "2025-12",
@@ -128,10 +128,10 @@
       "max_request_at": "2026-01-01T00:25:53.000",
       "min_pickup_at": "2025-12-01T00:00:00.000",
       "max_pickup_at": "2025-12-31T23:59:58.000",
-      "raw_wait_p50_min": 4.3405275363,
-      "raw_wait_p90_min": 8.7350146677,
-      "raw_wait_p99_min": 16.6805433372,
-      "raw_wait_p999_min": 27.4631442148
+      "raw_wait_p50_min": 4.3407703343,
+      "raw_wait_p90_min": 8.7334677012,
+      "raw_wait_p99_min": 16.6263840117,
+      "raw_wait_p999_min": 27.5395985707
     },
     {
       "source_month": "2025-12",
@@ -159,10 +159,10 @@
       "max_request_at": "2026-01-01T00:20:00.000",
       "min_pickup_at": "2025-12-01T00:00:00.000",
       "max_pickup_at": "2025-12-31T23:59:59.000",
-      "raw_wait_p50_min": 4.3139545178,
-      "raw_wait_p90_min": 9.8925419075,
-      "raw_wait_p99_min": 17.8920972469,
-      "raw_wait_p999_min": 30.0554446449
+      "raw_wait_p50_min": 4.3133035325,
+      "raw_wait_p90_min": 9.8915758067,
+      "raw_wait_p99_min": 17.9111009438,
+      "raw_wait_p999_min": 29.6779701768
     },
     {
       "source_month": "2026-01",
@@ -190,10 +190,10 @@
       "max_request_at": "2026-02-01T00:15:00.000",
       "min_pickup_at": "2026-01-01T00:00:00.000",
       "max_pickup_at": "2026-01-31T23:59:59.000",
-      "raw_wait_p50_min": 4.1898113879,
-      "raw_wait_p90_min": 10.1108513684,
-      "raw_wait_p99_min": 18.5493655717,
-      "raw_wait_p999_min": 32.4638659851
+      "raw_wait_p50_min": 4.1962345381,
+      "raw_wait_p90_min": 10.101070986,
+      "raw_wait_p99_min": 18.5674496936,
+      "raw_wait_p999_min": 29.9606166606
     },
     {
       "source_month": "2026-01",
@@ -221,10 +221,10 @@
       "max_request_at": "2026-02-01T00:43:00.000",
       "min_pickup_at": "2026-01-01T00:00:00.000",
       "max_pickup_at": "2026-01-31T23:59:59.000",
-      "raw_wait_p50_min": 4.0980227795,
-      "raw_wait_p90_min": 8.6950648803,
-      "raw_wait_p99_min": 18.252592299,
-      "raw_wait_p999_min": 31.8353633193
+      "raw_wait_p50_min": 4.0974760253,
+      "raw_wait_p90_min": 8.694262581,
+      "raw_wait_p99_min": 18.2344657471,
+      "raw_wait_p999_min": 31.7450638953
     },
     {
       "source_month": "2026-02",
@@ -252,10 +252,10 @@
       "max_request_at": "2026-03-01T00:20:00.000",
       "min_pickup_at": "2026-02-01T00:00:00.000",
       "max_pickup_at": "2026-02-28T23:59:59.000",
-      "raw_wait_p50_min": 4.591547456,
-      "raw_wait_p90_min": 10.7954548473,
-      "raw_wait_p99_min": 19.6378478168,
-      "raw_wait_p999_min": 33.7236192159
+      "raw_wait_p50_min": 4.5880129808,
+      "raw_wait_p90_min": 10.803252369,
+      "raw_wait_p99_min": 19.6073163777,
+      "raw_wait_p999_min": 33.753282384
     },
     {
       "source_month": "2026-02",
@@ -283,10 +283,10 @@
       "max_request_at": "2026-03-01T00:22:00.000",
       "min_pickup_at": "2026-02-01T00:00:00.000",
       "max_pickup_at": "2026-02-28T23:59:59.000",
-      "raw_wait_p50_min": 4.5401777733,
-      "raw_wait_p90_min": 9.1569032358,
-      "raw_wait_p99_min": 17.1975840003,
-      "raw_wait_p999_min": 27.8406044148
+      "raw_wait_p50_min": 4.5387405755,
+      "raw_wait_p90_min": 9.1451597691,
+      "raw_wait_p99_min": 17.2480387446,
+      "raw_wait_p999_min": 27.6319046066
     },
     {
       "source_month": "2026-03",
@@ -314,10 +314,10 @@
       "max_request_at": "2026-04-01T00:05:00.000",
       "min_pickup_at": "2026-03-01T00:00:00.000",
       "max_pickup_at": "2026-03-31T23:59:59.000",
-      "raw_wait_p50_min": 4.4977735305,
-      "raw_wait_p90_min": 10.7939931491,
-      "raw_wait_p99_min": 18.4742244186,
-      "raw_wait_p999_min": 28.1333009482
+      "raw_wait_p50_min": 4.4920581675,
+      "raw_wait_p90_min": 10.7966845847,
+      "raw_wait_p99_min": 18.4463738551,
+      "raw_wait_p999_min": 27.8833446105
     },
     {
       "source_month": "2026-03",
@@ -345,10 +345,10 @@
       "max_request_at": "2026-04-01T00:19:00.000",
       "min_pickup_at": "2026-03-01T00:00:00.000",
       "max_pickup_at": "2026-03-31T23:59:59.000",
-      "raw_wait_p50_min": 4.2444911224,
-      "raw_wait_p90_min": 8.5735164961,
-      "raw_wait_p99_min": 15.9940506479,
-      "raw_wait_p999_min": 25.6134979067
+      "raw_wait_p50_min": 4.2437519675,
+      "raw_wait_p90_min": 8.5749775358,
+      "raw_wait_p99_min": 15.9885347513,
+      "raw_wait_p999_min": 25.6976135774
     },
     {
       "source_month": "2026-04",
@@ -376,10 +376,10 @@
       "max_request_at": "2026-05-01T00:40:00.000",
       "min_pickup_at": "2026-04-01T00:00:00.000",
       "max_pickup_at": "2026-04-30T23:59:58.000",
-      "raw_wait_p50_min": 3.8751662593,
-      "raw_wait_p90_min": 7.4831958087,
-      "raw_wait_p99_min": 14.0990867075,
-      "raw_wait_p999_min": 24.0559985541
+      "raw_wait_p50_min": 3.8754383069,
+      "raw_wait_p90_min": 7.4795625941,
+      "raw_wait_p99_min": 14.0665272305,
+      "raw_wait_p999_min": 23.73818954
     },
     {
       "source_month": "2026-04",
@@ -407,41 +407,10 @@
       "max_request_at": "2026-05-01T00:10:00.000",
       "min_pickup_at": "2026-04-01T00:00:00.000",
       "max_pickup_at": "2026-04-30T23:59:59.000",
-      "raw_wait_p50_min": 4.1174704453,
-      "raw_wait_p90_min": 9.9653841889,
-      "raw_wait_p99_min": 18.0515875174,
-      "raw_wait_p999_min": 28.7485813866
-    },
-    {
-      "source_month": "2026-05",
-      "license_num": "HV0005",
-      "n_rows": 6770928,
-      "n_duplicate": 0,
-      "n_missing_request": 0,
-      "n_missing_pickup": 0,
-      "n_missing_on_scene": 0,
-      "n_negative_wait": 88081,
-      "n_over_max_wait": 851,
-      "n_wait_over_30m": 4985,
-      "n_wait_over_45m": 851,
-      "n_wait_over_60m": 203,
-      "n_wait_over_120m": 1,
-      "n_dst_corrected": 0,
-      "n_dst_ambiguous": 0,
-      "n_unknown_zone": 368,
-      "n_out_of_month": 0,
-      "n_dropoff_not_after_pickup": 0,
-      "n_zero_miles": 296,
-      "n_valid_wait": 6681996,
-      "n_on_scene_out_of_order": 116280,
-      "min_request_at": "2026-04-30T23:38:17.000",
-      "max_request_at": "2026-06-01T00:31:00.000",
-      "min_pickup_at": "2026-05-01T00:00:00.000",
-      "max_pickup_at": "2026-05-31T23:59:59.000",
-      "raw_wait_p50_min": 4.6531510406,
-      "raw_wait_p90_min": 8.8461886944,
-      "raw_wait_p99_min": 16.3784230406,
-      "raw_wait_p999_min": 28.3626863643
+      "raw_wait_p50_min": 4.1169767337,
+      "raw_wait_p90_min": 9.9570363686,
+      "raw_wait_p99_min": 18.0346493518,
+      "raw_wait_p999_min": 28.0476869307
     },
     {
       "source_month": "2026-05",
@@ -469,10 +438,41 @@
       "max_request_at": "2026-06-01T00:10:00.000",
       "min_pickup_at": "2026-05-01T00:00:00.000",
       "max_pickup_at": "2026-05-31T23:59:59.000",
-      "raw_wait_p50_min": 4.3968514878,
-      "raw_wait_p90_min": 10.4409743908,
-      "raw_wait_p99_min": 19.0401450909,
-      "raw_wait_p999_min": 30.8621492529
+      "raw_wait_p50_min": 4.3952497493,
+      "raw_wait_p90_min": 10.4399673318,
+      "raw_wait_p99_min": 19.0210486928,
+      "raw_wait_p999_min": 29.9714044871
+    },
+    {
+      "source_month": "2026-05",
+      "license_num": "HV0005",
+      "n_rows": 6770928,
+      "n_duplicate": 0,
+      "n_missing_request": 0,
+      "n_missing_pickup": 0,
+      "n_missing_on_scene": 0,
+      "n_negative_wait": 88081,
+      "n_over_max_wait": 851,
+      "n_wait_over_30m": 4985,
+      "n_wait_over_45m": 851,
+      "n_wait_over_60m": 203,
+      "n_wait_over_120m": 1,
+      "n_dst_corrected": 0,
+      "n_dst_ambiguous": 0,
+      "n_unknown_zone": 368,
+      "n_out_of_month": 0,
+      "n_dropoff_not_after_pickup": 0,
+      "n_zero_miles": 296,
+      "n_valid_wait": 6681996,
+      "n_on_scene_out_of_order": 116280,
+      "min_request_at": "2026-04-30T23:38:17.000",
+      "max_request_at": "2026-06-01T00:31:00.000",
+      "min_pickup_at": "2026-05-01T00:00:00.000",
+      "max_pickup_at": "2026-05-31T23:59:59.000",
+      "raw_wait_p50_min": 4.6543667734,
+      "raw_wait_p90_min": 8.8444279708,
+      "raw_wait_p99_min": 16.3348402476,
+      "raw_wait_p999_min": 28.2671641984
     },
     {
       "source_month": "2026-06",
@@ -500,10 +500,10 @@
       "max_request_at": "2026-07-01T00:28:00.000",
       "min_pickup_at": "2026-06-01T00:00:00.000",
       "max_pickup_at": "2026-06-30T23:59:59.000",
-      "raw_wait_p50_min": 4.8110479297,
-      "raw_wait_p90_min": 9.2474592705,
-      "raw_wait_p99_min": 17.1041708238,
-      "raw_wait_p999_min": 29.2089505905
+      "raw_wait_p50_min": 4.8109739911,
+      "raw_wait_p90_min": 9.2460718196,
+      "raw_wait_p99_min": 17.0568350037,
+      "raw_wait_p999_min": 28.9324625502
     },
     {
       "source_month": "2026-06",
@@ -531,41 +531,10 @@
       "max_request_at": "2026-07-01T00:10:00.000",
       "min_pickup_at": "2026-06-01T00:00:00.000",
       "max_pickup_at": "2026-06-30T23:59:59.000",
-      "raw_wait_p50_min": 4.7406643841,
-      "raw_wait_p90_min": 11.3417403027,
-      "raw_wait_p99_min": 20.4275820975,
-      "raw_wait_p999_min": 31.8802173204
-    },
-    {
-      "source_month": "2026-07",
-      "license_num": "HV0005",
-      "n_rows": 5705875,
-      "n_duplicate": 0,
-      "n_missing_request": 0,
-      "n_missing_pickup": 0,
-      "n_missing_on_scene": 0,
-      "n_negative_wait": 74498,
-      "n_over_max_wait": 614,
-      "n_wait_over_30m": 4067,
-      "n_wait_over_45m": 614,
-      "n_wait_over_60m": 185,
-      "n_wait_over_120m": 53,
-      "n_dst_corrected": 0,
-      "n_dst_ambiguous": 0,
-      "n_unknown_zone": 373,
-      "n_out_of_month": 0,
-      "n_dropoff_not_after_pickup": 1,
-      "n_zero_miles": 183,
-      "n_valid_wait": 5630763,
-      "n_on_scene_out_of_order": 97250,
-      "min_request_at": "2026-06-29T14:40:33.000",
-      "max_request_at": "2026-08-01T00:30:00.000",
-      "min_pickup_at": "2026-07-01T00:00:00.000",
-      "max_pickup_at": "2026-07-31T23:59:59.000",
-      "raw_wait_p50_min": 4.5842873345,
-      "raw_wait_p90_min": 8.7995205592,
-      "raw_wait_p99_min": 16.3161465441,
-      "raw_wait_p999_min": 28.4734819485
+      "raw_wait_p50_min": 4.7415284742,
+      "raw_wait_p90_min": 11.3410861565,
+      "raw_wait_p99_min": 20.3685947083,
+      "raw_wait_p999_min": 31.8397126037
     },
     {
       "source_month": "2026-07",
@@ -593,10 +562,41 @@
       "max_request_at": "2026-08-01T00:15:00.000",
       "min_pickup_at": "2026-07-01T00:00:00.000",
       "max_pickup_at": "2026-07-31T23:59:59.000",
-      "raw_wait_p50_min": 4.3969614092,
-      "raw_wait_p90_min": 10.5121685058,
-      "raw_wait_p99_min": 19.2388464532,
-      "raw_wait_p999_min": 31.527303373
+      "raw_wait_p50_min": 4.3964245661,
+      "raw_wait_p90_min": 10.5139087894,
+      "raw_wait_p99_min": 19.1840364683,
+      "raw_wait_p999_min": 31.9715676739
+    },
+    {
+      "source_month": "2026-07",
+      "license_num": "HV0005",
+      "n_rows": 5705875,
+      "n_duplicate": 0,
+      "n_missing_request": 0,
+      "n_missing_pickup": 0,
+      "n_missing_on_scene": 0,
+      "n_negative_wait": 74498,
+      "n_over_max_wait": 614,
+      "n_wait_over_30m": 4067,
+      "n_wait_over_45m": 614,
+      "n_wait_over_60m": 185,
+      "n_wait_over_120m": 53,
+      "n_dst_corrected": 0,
+      "n_dst_ambiguous": 0,
+      "n_unknown_zone": 373,
+      "n_out_of_month": 0,
+      "n_dropoff_not_after_pickup": 1,
+      "n_zero_miles": 183,
+      "n_valid_wait": 5630763,
+      "n_on_scene_out_of_order": 97250,
+      "min_request_at": "2026-06-29T14:40:33.000",
+      "max_request_at": "2026-08-01T00:30:00.000",
+      "min_pickup_at": "2026-07-01T00:00:00.000",
+      "max_pickup_at": "2026-07-31T23:59:59.000",
+      "raw_wait_p50_min": 4.5839401166,
+      "raw_wait_p90_min": 8.8031467269,
+      "raw_wait_p99_min": 16.3499384417,
+      "raw_wait_p999_min": 28.6374669427
     },
     {
       "source_month": "2026-08",
@@ -624,10 +624,10 @@
       "max_request_at": "2026-09-01T00:16:00.000",
       "min_pickup_at": "2026-08-01T00:00:00.000",
       "max_pickup_at": "2026-08-31T23:59:59.000",
-      "raw_wait_p50_min": 4.3557302386,
-      "raw_wait_p90_min": 10.6006569612,
-      "raw_wait_p99_min": 19.1291435848,
-      "raw_wait_p999_min": 33.074348552
+      "raw_wait_p50_min": 4.3539824507,
+      "raw_wait_p90_min": 10.6058442902,
+      "raw_wait_p99_min": 19.16626238,
+      "raw_wait_p999_min": 31.9771917111
     },
     {
       "source_month": "2026-08",
@@ -655,10 +655,10 @@
       "max_request_at": "2026-09-01T00:04:00.000",
       "min_pickup_at": "2026-08-01T00:00:00.000",
       "max_pickup_at": "2026-08-31T23:59:58.000",
-      "raw_wait_p50_min": 4.4982086154,
-      "raw_wait_p90_min": 8.7555089077,
-      "raw_wait_p99_min": 16.7038966715,
-      "raw_wait_p999_min": 29.9471986259
+      "raw_wait_p50_min": 4.4987405254,
+      "raw_wait_p90_min": 8.7509648706,
+      "raw_wait_p99_min": 16.7115604635,
+      "raw_wait_p999_min": 29.9979188428
     },
     {
       "source_month": "2026-09",
@@ -686,10 +686,10 @@
       "max_request_at": "2026-10-01T00:25:00.000",
       "min_pickup_at": "2026-09-01T00:00:00.000",
       "max_pickup_at": "2026-09-30T23:59:59.000",
-      "raw_wait_p50_min": 4.7786299965,
-      "raw_wait_p90_min": 9.4353463656,
-      "raw_wait_p99_min": 17.5479026794,
-      "raw_wait_p999_min": 30.9310835281
+      "raw_wait_p50_min": 4.7798387001,
+      "raw_wait_p90_min": 9.4345513095,
+      "raw_wait_p99_min": 17.5634533328,
+      "raw_wait_p999_min": 30.5180868315
     },
     {
       "source_month": "2026-09",
@@ -717,10 +717,10 @@
       "max_request_at": "2026-10-01T00:15:00.000",
       "min_pickup_at": "2026-09-01T00:00:00.000",
       "max_pickup_at": "2026-09-30T23:59:59.000",
-      "raw_wait_p50_min": 4.5645904455,
-      "raw_wait_p90_min": 11.0157733421,
-      "raw_wait_p99_min": 19.9079888767,
-      "raw_wait_p999_min": 31.923340972
+      "raw_wait_p50_min": 4.5653886374,
+      "raw_wait_p90_min": 11.0158656164,
+      "raw_wait_p99_min": 19.9249831251,
+      "raw_wait_p999_min": 32.510836595
     },
     {
       "source_month": "2026-10",
@@ -748,10 +748,10 @@
       "max_request_at": "2026-11-01T00:10:00.000",
       "min_pickup_at": "2026-10-01T00:00:00.000",
       "max_pickup_at": "2026-10-31T23:59:59.000",
-      "raw_wait_p50_min": 4.4963361858,
-      "raw_wait_p90_min": 10.6395456692,
-      "raw_wait_p99_min": 19.7846026065,
-      "raw_wait_p999_min": 32.4850819306
+      "raw_wait_p50_min": 4.49727917,
+      "raw_wait_p90_min": 10.6429908909,
+      "raw_wait_p99_min": 19.7785178404,
+      "raw_wait_p999_min": 32.5333165443
     },
     {
       "source_month": "2026-10",
@@ -779,10 +779,10 @@
       "max_request_at": "2026-11-01T00:30:00.000",
       "min_pickup_at": "2026-10-01T00:00:00.000",
       "max_pickup_at": "2026-10-31T23:59:59.000",
-      "raw_wait_p50_min": 4.8954560815,
-      "raw_wait_p90_min": 9.4887933929,
-      "raw_wait_p99_min": 17.1782582706,
-      "raw_wait_p999_min": 29.6696515092
+      "raw_wait_p50_min": 4.8960889703,
+      "raw_wait_p90_min": 9.4881788895,
+      "raw_wait_p99_min": 17.1734819586,
+      "raw_wait_p999_min": 29.8207911592
     }
   ],
   "raw_files": {
@@ -797,7 +797,7 @@
       "sha256": "a17ebafe3b6b1927f9b1b4cfc9062a328867b79a871ce762bfb16a841024f1e0",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:30:06+00:00",
+      "updated_at": "2026-12-12T05:30:57+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-11.parquet"
     },
     "trips/2025-12": {
@@ -811,7 +811,7 @@
       "sha256": "897e541b2a998df118dc5cc2b4182b74d14f6d0f2a950ef2bac3a8924ce6e95f",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:30:59+00:00",
+      "updated_at": "2026-12-12T05:32:57+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-12.parquet"
     },
     "trips/2026-01": {
@@ -825,7 +825,7 @@
       "sha256": "d7cdc852912fd7864166448a93cb40d7d6b09f136057b10ae31e9bb53d59c6f2",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:31:58+00:00",
+      "updated_at": "2026-12-12T05:35:06+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-01.parquet"
     },
     "trips/2026-02": {
@@ -839,7 +839,7 @@
       "sha256": "7f3c6737ed9a65884c9867ac2b8e05e358e56b42ecaf6d43f8009d40a9fce5c2",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:32:53+00:00",
+      "updated_at": "2026-12-12T05:37:18+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-02.parquet"
     },
     "trips/2026-03": {
@@ -853,7 +853,7 @@
       "sha256": "0f63d67cb9253b5a818cc4a1b2ddaf3a79955a6bf31c7577c53ff97fa040a262",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:33:44+00:00",
+      "updated_at": "2026-12-12T05:38:59+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-03.parquet"
     },
     "trips/2026-04": {
@@ -867,7 +867,7 @@
       "sha256": "15525aea9f82d55b885c6053414054e63f4c9abb3cdc44d78120a77d3aecc92b",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:34:48+00:00",
+      "updated_at": "2026-12-12T05:41:12+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-04.parquet"
     },
     "trips/2026-05": {
@@ -881,7 +881,7 @@
       "sha256": "e2b633a5be2280da537b4138f5bcb198eb04a6d3c2ef6bf7bd647f5b2c995287",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:35:42+00:00",
+      "updated_at": "2026-12-12T05:43:01+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-05.parquet"
     },
     "trips/2026-06": {
@@ -895,7 +895,7 @@
       "sha256": "300f8dccfae9025383deeec3c1daecf6c16653615dbdcfec8d77a76804314f48",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:36:37+00:00",
+      "updated_at": "2026-12-12T05:44:41+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-06.parquet"
     },
     "trips/2026-07": {
@@ -909,7 +909,7 @@
       "sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:37:26+00:00",
+      "updated_at": "2026-12-12T05:46:11+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-07.parquet"
     },
     "trips/2026-08": {
@@ -923,7 +923,7 @@
       "sha256": "0015770b14420035b9c7708091b765eb59d70f25cd7d663d2462194208a198f6",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:38:18+00:00",
+      "updated_at": "2026-12-12T05:47:43+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-08.parquet"
     },
     "trips/2026-09": {
@@ -937,7 +937,7 @@
       "sha256": "b146f2cff09b004395b0fb22cea74e2e2ea7932982969949d859a6d6d9064376",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:39:09+00:00",
+      "updated_at": "2026-12-12T05:49:10+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-09.parquet"
     },
     "trips/2026-10": {
@@ -951,7 +951,7 @@
       "sha256": "87ea3348e2a7568481a9cb0a4ae11c7b911f640efa8aa6ee259d947104bc2ae3",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:40:02+00:00",
+      "updated_at": "2026-12-12T05:50:50+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-10.parquet"
     }
   }

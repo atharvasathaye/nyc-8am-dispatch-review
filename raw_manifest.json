@@ -11,7 +11,7 @@
       "sha256": "a17ebafe3b6b1927f9b1b4cfc9062a328867b79a871ce762bfb16a841024f1e0",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:30:06+00:00",
+      "updated_at": "2026-12-12T05:30:57+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-11.parquet"
     },
     "trips/2025-12": {
@@ -25,7 +25,7 @@
       "sha256": "897e541b2a998df118dc5cc2b4182b74d14f6d0f2a950ef2bac3a8924ce6e95f",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:30:59+00:00",
+      "updated_at": "2026-12-12T05:32:57+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-12.parquet"
     },
     "trips/2026-01": {
@@ -39,7 +39,7 @@
       "sha256": "d7cdc852912fd7864166448a93cb40d7d6b09f136057b10ae31e9bb53d59c6f2",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:31:58+00:00",
+      "updated_at": "2026-12-12T05:35:06+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-01.parquet"
     },
     "trips/2026-02": {
@@ -53,7 +53,7 @@
       "sha256": "7f3c6737ed9a65884c9867ac2b8e05e358e56b42ecaf6d43f8009d40a9fce5c2",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:32:53+00:00",
+      "updated_at": "2026-12-12T05:37:18+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-02.parquet"
     },
     "trips/2026-03": {
@@ -67,7 +67,7 @@
       "sha256": "0f63d67cb9253b5a818cc4a1b2ddaf3a79955a6bf31c7577c53ff97fa040a262",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:33:44+00:00",
+      "updated_at": "2026-12-12T05:38:59+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-03.parquet"
     },
     "trips/2026-04": {
@@ -81,7 +81,7 @@
       "sha256": "15525aea9f82d55b885c6053414054e63f4c9abb3cdc44d78120a77d3aecc92b",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:34:48+00:00",
+      "updated_at": "2026-12-12T05:41:12+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-04.parquet"
     },
     "trips/2026-05": {
@@ -95,7 +95,7 @@
       "sha256": "e2b633a5be2280da537b4138f5bcb198eb04a6d3c2ef6bf7bd647f5b2c995287",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:35:42+00:00",
+      "updated_at": "2026-12-12T05:43:01+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-05.parquet"
     },
     "trips/2026-06": {
@@ -109,7 +109,7 @@
       "sha256": "300f8dccfae9025383deeec3c1daecf6c16653615dbdcfec8d77a76804314f48",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:36:37+00:00",
+      "updated_at": "2026-12-12T05:44:41+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-06.parquet"
     },
     "trips/2026-07": {
@@ -123,7 +123,7 @@
       "sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:37:26+00:00",
+      "updated_at": "2026-12-12T05:46:11+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-07.parquet"
     },
     "trips/2026-08": {
@@ -137,7 +137,7 @@
       "sha256": "0015770b14420035b9c7708091b765eb59d70f25cd7d663d2462194208a198f6",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:38:18+00:00",
+      "updated_at": "2026-12-12T05:47:43+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-08.parquet"
     },
     "trips/2026-09": {
@@ -151,7 +151,7 @@
       "sha256": "b146f2cff09b004395b0fb22cea74e2e2ea7932982969949d859a6d6d9064376",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:39:09+00:00",
+      "updated_at": "2026-12-12T05:49:10+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-09.parquet"
     },
     "trips/2026-10": {
@@ -165,7 +165,7 @@
       "sha256": "87ea3348e2a7568481a9cb0a4ae11c7b911f640efa8aa6ee259d947104bc2ae3",
       "status": "ok",
       "unexpected_columns": [],
-      "updated_at": "2026-12-12T01:40:02+00:00",
+      "updated_at": "2026-12-12T05:50:50+00:00",
       "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-10.parquet"
     }
   }
