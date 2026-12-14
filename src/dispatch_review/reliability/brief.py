@@ -23,6 +23,7 @@ table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
 th, td { border-bottom: 1px solid #e5e5e5; padding: 4px 6px; text-align: left; vertical-align: top; }
 th { color: #555; font-weight: 600; } td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .note { color: #555; font-size: 11px; } .decision { border-left: 4px solid #257de0; padding: 6px 10px; background: #f5f8fc; }
+.wide { overflow-x: auto; }
 @media (max-width: 600px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 @media print { .decision { background: none; } }
 """
@@ -58,18 +59,18 @@ def render_brief(R: dict, cand: pd.DataFrame, picks: pd.DataFrame, week=None) ->
                     f"{html.escape(str(z['borough']))}</span></td><td class='n'>{int(z['n1']):,}</td>"
                     f"<td class='n'>{_pct(z['share1'])}</td><td class='n'>{_pp(z['raw_change'])}</td>"
                     f"<td class='n'>{_pp(z['mix'])}</td><td class='n'>{_pp(z['within'])}</td>"
-                    f"<td class='n'>{z['excess_late']:.0f}</td><td>{v['action']}</td></tr>")
+                    f"<td class='n'>{z['excess_late']:,.0f}</td><td>{v['action']}</td></tr>")
     table = ("<p>No zone cleared the bar this week, so no investigation is assigned.</p>" if not rows else
-             "<table><thead><tr><th>#</th><th>Zone</th><th>Rides</th><th>Late</th><th>Raw pts</th><th>Mix pts</th>"
+             "<div class='wide'><table><thead><tr><th>#</th><th>Zone</th><th>Rides</th><th>Late</th><th>Raw pts</th><th>Mix pts</th>"
              "<th>Like-for-like pts</th><th>Extra late rides</th><th>Action</th></tr></thead><tbody>"
-             + "".join(rows) + "</tbody></table>")
+             + "".join(rows) + "</tbody></table></div>")
     hold = {r["method"]: r for r in rep["holdout"]}
     strongest = rep["strongest_credible_baseline_on_holdout"]
     kpis = "".join([
         f"<div class='kpi'><b>{_pp(city['raw_change']) if city else 'n/a'}</b><span>city change vs 8 prior weeks (pts)</span></div>",
         f"<div class='kpi'><b>{_pp(city['within']) if city else 'n/a'}</b><span>like-for-like change (pts)</span></div>",
         f"<div class='kpi'><b>{100 * hold[chosen]['capture']:.0f}%</b><span>holdout capture, ranking shown</span></div>",
-        f"<div class='kpi'><b>{rep['holdout_ratio_challenger_vs_strongest']:.2f}x</b><span>vs strongest simple ranking ({html.escape(strongest)})</span></div>",
+        f"<div class='kpi'><b>{rep['holdout_ratio_challenger_vs_strongest']:.2f}x</b><span>vs strongest simple ranking ({html.escape(label(strongest))})</span></div>",
     ])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Late-pickup brief, week of {week:%d %b %Y}</title>
