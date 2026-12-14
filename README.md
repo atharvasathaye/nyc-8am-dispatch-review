@@ -9,9 +9,9 @@ The question it answers: at 8 AM Monday, did the share of completed rides picked
 ride mix changed? And with only five investigations a week, where should they go? The 10 minute
 line and the five-review limit are assumptions for this project, not any company's policy.
 
-![Share of the best possible next-week extra late rides captured on the locked holdout](docs/figures/replay_holdout.png)
+![The 8 AM Monday page on the real data: this week's five zones, each with its raw change split into ride mix and comparable hours](docs/screenshots/monday.png)
 
-*Chart drawn from the results. App screenshots are not included: the build environment has no browser.*
+![Share of the best possible next-week extra late rides captured on the locked holdout](docs/figures/replay_holdout.png)
 
 - **Result.** On the 12 locked holdout weeks the mix-adjusted ranking captured 0.91x what the
   strongest simple ranking captured (paired 90% interval 0.69x to 1.14x). Even perfect
@@ -62,8 +62,20 @@ on the published real-data results without downloading anything:
 | Assistant | 53 versioned evals pass; 5 of 5 planted wrong numbers blocked | `evals/assistant_v1.json` |
 | Fault fixtures | 10 planted data faults caught | [fault fixtures](docs/fault_fixtures.md) |
 | Power BI | CSV kit, relationships, DAX; no .pbix | [kit](docs/powerbi-late-pickups.md) |
-| Screenshots, print test of the brief | Not done: no browser in the build environment | |
+| Full rebuild from raw files | `cli full` on an empty disk downloaded all 12 months and matched the published results with 0 differences (Dec 14, 33 min on a GitHub runner) | `.github/workflows/full-run.yml` |
+| Checks on every push | 142 tests, type check clean, coverage gate at 80% (83% now), lint | `.github/workflows/ci.yml` |
+| Screenshots, print test of the brief | Every page opened in Chromium at desktop and phone width with no errors; the brief prints on one Letter page | [screenshots](#screenshots), `scripts/screenshots.py` |
 | Claude-backed assistant | Tested with stub clients only; not scored with a real key | `tests/test_assistant.py` |
+
+## Screenshots
+
+Taken by `scripts/screenshots.py` in the `screenshots` workflow, on the published real-data results.
+
+| | |
+|---|---|
+| ![Challenge this alert](docs/screenshots/challenge.png) **Challenge this alert.** Brooklyn Navy Yard rose 2.3 points, but held at the old ride mix it fell 0.5. | ![Replay](docs/screenshots/replay.png) **Replay.** Each Monday's five, then next week's outcome; the final 12 weeks were locked. |
+| ![Data trust](docs/screenshots/trust.png) **Data trust.** Every raw record is either included or excluded for one reason, month by month. | ![Ask](docs/screenshots/ask-review.png) **Ask.** Answers come from fixed functions; every number is checked before it is shown. |
+| ![Operations brief](docs/screenshots/brief.png) **Operations brief.** One page, also as a [PDF](docs/screenshots/ops-brief.pdf). | ![Phone](docs/screenshots/monday-phone.png) **Phone width.** |
 
 ## How it works
 
@@ -208,7 +220,7 @@ Both providers share the same tools, the same SQL guard and the same answer veri
 
 Eight pages: **Overview**, **Priority list**, **Root cause**, **Geography**, **Trends**, **Ask the data**, **Daily briefing**, **Methods and evaluation**. Every page has a smoke test (`tests/test_app.py`) that renders it against the fixture warehouse.
 
-App screenshots are not included yet: the build environment has no browser to capture them. To see the app on the real data, build from the snapshot and run `streamlit run app/streamlit_app.py` (Quickstart).
+The screenshots near the top are of the late-pickup pages. These eight earlier pages have smoke tests but no screenshots. To see them on the real data, build from the snapshot and run `streamlit run app/streamlit_app.py` (Quickstart).
 
 ### How a problem is found and ranked
 
@@ -273,7 +285,8 @@ dbt/           staging -> intermediate -> marts -> reporting, tests and macros
 app/           Streamlit app
 tests/         unit, controlled-failure, end-to-end and app smoke tests
 docs/          methodology, sources, data dictionary, Power BI model, decisions, engineering log
-.github/       ci.yml (lint + tests), data-refresh.yml (real data -> snapshot)
+.github/       ci.yml (lint, type check, tests, coverage), data-refresh.yml (real data -> snapshot),
+               full-run.yml (rebuild from raw files and compare), screenshots.yml
 ```
 
 ### Documentation
