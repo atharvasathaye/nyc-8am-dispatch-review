@@ -75,7 +75,7 @@ def main(argv=None) -> int:
                         page.get_by_text("Hold the ride mix constant").click()
                         settle(page)
                     if key == "ask-review":
-                        box = page.get_by_label("Question")
+                        box = page.get_by_label("Question", exact=True)
                         box.fill("Why is number 1 on the list?")
                         box.press("Enter")
                         settle(page)
