@@ -2,12 +2,13 @@ name: screenshots
 
 # Screenshot every late-pickup page on the committed real-data results, at desktop and phone
 # width, and print the operations brief to PDF. Fails on any app exception or a brief that
-# runs past one page. The images are uploaded as an artifact.
+# runs past one page. The images are uploaded as an artifact and pushed to the
+# `screenshots` branch, so they can be reviewed before any are copied into docs/.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shoot:
@@ -31,3 +32,13 @@ jobs:
         with:
           name: screenshots
           path: shots/
+      - name: Show result
+        if: always()
+        run: cat shots/screenshots.json || true
+      - name: Push images to the screenshots branch
+        run: |
+          cd shots
+          git init -q -b screenshots
+          git add .
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Screenshots from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
