@@ -1,0 +1,52 @@
+{
+  "pages": {
+    "monday": {
+      "seconds_to_settle": 4.2,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "challenge": {
+      "seconds_to_settle": 5.9,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "replay": {
+      "seconds_to_settle": 3.4,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "trust": {
+      "seconds_to_settle": 3.6,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "what-if": {
+      "seconds_to_settle": 3.3,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "ask-review": {
+      "seconds_to_settle": 5.8,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "brief": {
+      "seconds_to_settle": 3.4,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "monday-phone": {
+      "seconds_to_settle": 4.3,
+      "exceptions": [],
+      "page_errors": []
+    },
+    "brief-phone": {
+      "seconds_to_settle": 3.4,
+      "exceptions": [],
+      "page_errors": []
+    }
+  },
+  "brief": {
+    "pdf_pages": 1
+  }
+}
