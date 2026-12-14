@@ -75,8 +75,9 @@ def main(argv=None) -> int:
                         page.get_by_text("Hold the ride mix constant").click()
                         settle(page)
                     if key == "ask-review":
-                        page.get_by_text("(type your own)").click()
-                        page.get_by_role("option", name="Why is number 1 on the list?").click()
+                        box = page.get_by_label("Question")
+                        box.fill("Why is number 1 on the list?")
+                        box.press("Enter")
                         settle(page)
                     exc = page.locator('[data-testid="stException"]').all_inner_texts()
                     page.screenshot(path=str(a.out / f"{key}{suffix}.png"), full_page=True)
