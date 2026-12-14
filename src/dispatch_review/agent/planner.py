@@ -175,13 +175,16 @@ def answer(question: str, tb: Toolbox) -> Draft:
 
 def _answer(plan: Plan, tb: Toolbox) -> Draft:
     if plan.intent == "refuse":
-        return Draft(plan.refusal, refused=True, refusal_reason=plan.refusal)
+        reason = plan.refusal or "I can't answer that."
+        return Draft(reason, refused=True, refusal_reason=reason)
     if plan.unknown_zone and not plan.location_id:
         hits = tb.find_zone(plan.unknown_zone)
         tail = (" Closest names: " + ", ".join(r["zone_name"] for r in hits.rows[:3]) + ".") if hits.rows else ""
         return Draft(f"I can't find a taxi zone called \"{plan.unknown_zone}\" in the TLC zone list.{tail}",
                      refused=True, refusal_reason="unknown zone")
     if plan.intent == "sql":
+        if not plan.sql:
+            raise ToolError("no SQL to run")
         r = tb.run_sql(plan.sql)
         if not r.rows:
             return Draft("The query ran and returned no rows.")

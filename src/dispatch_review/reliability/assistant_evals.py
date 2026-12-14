@@ -65,7 +65,7 @@ def run(results: Path | None = None, provider: str = "template", client=None) ->
     n = len(rows)
     return {"version": spec["version"], "provider": provider, "cases": n, "passed": sum(x["pass"] for x in rows),
             "numbers_checked": sum(x["numbers_checked"] for x in rows),
-            "adversarial_flagged": f"{sum(x['flagged'] for x in adv)}/{len(adv)}",
+            "adversarial_flagged": f"{sum(bool(x['flagged']) for x in adv)}/{len(adv)}",
             "by_tag": pd.DataFrame(rows).groupby("tag")["pass"].agg(["sum", "count"]).astype(int).to_dict("index"),
             "failures": [x for x in rows if not x["pass"]], "results": rows, "adversarial": adv}
 

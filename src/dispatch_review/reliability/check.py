@@ -63,7 +63,7 @@ def compare(candidates: pd.DataFrame, sql: pd.DataFrame) -> dict:
     gone = gone[gone["_merge"] == "left_only"]
     # the SQL keeps only zone-weeks with at least one cell present in both periods; any other
     # unmatched row would be a real disagreement
-    out = {"rows_compared": int(len(m)), "rows_pandas": int(len(a)),
+    out: dict[str, float] = {"rows_compared": int(len(m)), "rows_pandas": int(len(a)),
            "rows_without_common_support": int((gone["n_common_cells"] == 0).sum()),
            "rows_unexplained": int((gone["n_common_cells"] > 0).sum()),
            "eligible_rows_not_compared": int(gone["eligible"].sum())}

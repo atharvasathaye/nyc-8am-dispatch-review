@@ -38,7 +38,10 @@ def shapefile_to_geojson(zip_path: Path, out_geojson: Path, out_centroids: Path,
         simple = geom.simplify(tolerance_ft, preserve_topology=True)
         wgs = transform(to_wgs, simple)
         cen = transform(to_wgs, geom.representative_point())
-        loc = int(props.get("LocationID") or props.get("OBJECTID"))
+        raw_id = props.get("LocationID") or props.get("OBJECTID")
+        if raw_id is None:
+            raise ValueError("zone shape without LocationID or OBJECTID")
+        loc = int(raw_id)
         features.append({"type": "Feature", "id": loc,
                          "properties": {"LocationID": loc, "zone": props.get("zone"),
                                         "borough": props.get("borough")},

@@ -75,7 +75,7 @@ def fetch_month(month: str, *, raw_dir: Path | None = None, force: bool = False,
     return man["files"][key]
 
 
-def fetch_zones(reference_dir: Path | None = None) -> dict[str, Path]:
+def fetch_zones(reference_dir: Path | None = None) -> dict[str, dict]:
     reference_dir = reference_dir or cfg.REFERENCE_DIR
     src = sources()
     lookup = download(src["taxi_zone_lookup"]["url"], reference_dir / "taxi_zone_lookup.csv")

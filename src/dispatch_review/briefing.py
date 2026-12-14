@@ -60,7 +60,7 @@ def build(date: str | None = None, warehouse: str | None = None) -> dict:
                sum(n_unknown_zone) as n_unknown_zone,
                100.0 * sum(n_rows - n_valid_wait) / nullif(sum(n_rows), 0) as excluded_pct
         from intermediate.int_dq__monthly where source_month = strftime(?::date, '%Y-%m')""", [d])
-    dq = dict(zip([c[0] for c in cur.description], cur.fetchone()))
+    dq = dict(zip([c[0] for c in cur.description or []], cur.fetchone() or ()))
     tb._record("data_quality", {"month": d.strftime("%Y-%m")}, [dq])
 
     lines = [f"# 8 AM Dispatch Review: {d.strftime('%A')} {d.isoformat()}", "",

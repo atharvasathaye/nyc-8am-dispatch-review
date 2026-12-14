@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import pandas as pd
@@ -29,7 +30,7 @@ def n(x):
     return f"{int(x):,}"
 
 
-def table(rows: list[dict], cols: list[tuple[str, str, callable]]) -> str:
+def table(rows: list[dict], cols: list[tuple[str, str, Callable]]) -> str:
     head = "| " + " | ".join(c[0] for c in cols) + " |\n|" + "---|" * len(cols) + "\n"
     return head + "".join("| " + " | ".join(f(r[k]) if r.get(k) is not None else "n/a" for _, k, f in cols) + " |\n"
                           for r in rows)

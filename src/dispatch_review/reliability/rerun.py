@@ -10,6 +10,7 @@ import shutil
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import duckdb
 
@@ -29,8 +30,11 @@ def compare(fresh: str, published: str, con: duckdb.DuckDBPyConnection) -> dict:
                              count(*) as keys, {diffs}
                       from ({fresh}) a full outer join ({published}) b on {on}""").fetchone()
     names = ["only_published", "only_fresh", "keys"] + [f"max_abs_diff_{m}" for m in MEASURES]
-    out = dict(zip(names, [int(x) if x is not None else 0 for x in row]))
-    tot = lambda s: con.sql(f"select sum(n_rows), sum(n_included), sum(n_late) from ({s})").fetchone()  # noqa: E731
+    out: dict[str, Any] = dict(zip(names, [int(x) if x is not None else 0 for x in (row or ())]))
+    def tot(s: str) -> tuple:
+        # coalesce so an empty month reports zeros instead of failing on NULL sums
+        return con.sql(f"select coalesce(sum(n_rows), 0), coalesce(sum(n_included), 0), coalesce(sum(n_late), 0) "
+                       f"from ({s})").fetchone() or (0, 0, 0)
     out["totals_fresh"] = dict(zip(["rows", "included", "late"], map(int, tot(fresh))))
     out["totals_published"] = dict(zip(["rows", "included", "late"], map(int, tot(published))))
     out["identical"] = (out["only_published"] == out["only_fresh"] == 0

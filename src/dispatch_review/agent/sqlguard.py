@@ -105,7 +105,8 @@ def agent_connection(path: str) -> duckdb.DuckDBPyConnection:
         con.execute("set lock_configuration = true")
     except duckdb.InvalidInputException:
         pass
-    if con.execute("select current_setting('enable_external_access')").fetchone()[0] is not False:
+    setting = con.execute("select current_setting('enable_external_access')").fetchone()
+    if setting is None or setting[0] is not False:
         raise RuntimeError("external access is enabled on the agent's warehouse connection")
     return con
 
@@ -117,7 +118,7 @@ def run(con: duckdb.DuckDBPyConnection, sql: str, max_rows: int = MAX_ROWS,
     timer.start()
     try:
         cur = con.execute(v.executed)
-        cols = [d[0] for d in cur.description]
+        cols = [d[0] for d in cur.description or []]
         rows = [dict(zip(cols, r)) for r in cur.fetchall()]
     except duckdb.InterruptException:
         raise SqlRejected(f"query ran longer than {timeout_s:g} seconds") from None

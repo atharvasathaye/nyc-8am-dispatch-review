@@ -99,16 +99,17 @@ def export(out_dir: str | Path, warehouse: str | Path | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     path = str(warehouse or os.environ.get("DR_WAREHOUSE") or cfg.WAREHOUSE_PATH)
     con = duckdb.connect(path, read_only=True)
-    manifest = {"warehouse": Path(path).name, "tables": {}}
+    tables: dict[str, dict] = {}
+    manifest = {"warehouse": Path(path).name, "tables": tables}
     try:
         for name, sql in TABLES.items():
             target = out / f"{name}.parquet"
             tmp = out / f".{name}.parquet.tmp"
             con.execute(f"copy ({sql}) to '{tmp.as_posix()}' (format parquet, compression zstd)")
             os.replace(tmp, target)
-            rows = con.execute(f"select count(*) from read_parquet('{target.as_posix()}')").fetchone()[0]
+            rows = (con.execute(f"select count(*) from read_parquet('{target.as_posix()}')").fetchone() or (0,))[0]
             cols = [r[0] for r in con.execute(f"describe select * from read_parquet('{target.as_posix()}')").fetchall()]
-            manifest["tables"][name] = {"file": target.name, "rows": rows, "columns": cols}
+            tables[name] = {"file": target.name, "rows": rows, "columns": cols}
     finally:
         con.close()
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))

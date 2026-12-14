@@ -2,6 +2,9 @@
 first) for eligible cells; NaN means the method would not list the cell."""
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -59,7 +62,7 @@ def fit_iforest(frame: pd.DataFrame, seed: int = 0):
     return IsolationForest(n_estimators=300, random_state=seed).fit(_iforest_x(frame))
 
 
-METHODS = {
+METHODS: dict[str, Callable[..., Any]] = {
     "highest_wait": highest_wait,
     "biggest_increase": biggest_increase,
     "increase_z (no mix adjustment)": increase_z,

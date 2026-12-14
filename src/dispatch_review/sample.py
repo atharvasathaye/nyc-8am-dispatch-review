@@ -11,6 +11,7 @@ import argparse
 import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -30,7 +31,7 @@ ZONES = [  # (id, borough, zone, service_zone)
     (264, "Unknown", "N/A", "N/A"),
     (265, "N/A", "Outside of NYC", "N/A"),
 ]
-PLANTED = {"zone": 79, "date": date(2026, 3, 18), "hours": range(17, 20), "extra_min": 9.0}
+PLANTED: dict[str, Any] = {"zone": 79, "date": date(2026, 3, 18), "hours": range(17, 20), "extra_min": 9.0}
 SCHEMA = pa.schema([
     ("hvfhs_license_num", pa.string()), ("dispatching_base_num", pa.string()),
     ("originating_base_num", pa.string()), ("request_datetime", pa.timestamp("us")),
@@ -75,7 +76,7 @@ def _month_trips(month: str, rng: np.random.Generator, per_day: int) -> pd.DataF
     wav = rng.random(n) < 0.004
     df = pd.DataFrame({
         "hvfhs_license_num": lic, "dispatching_base_num": np.where(lic == "HV0003", "B03404", "B03406"),
-        "originating_base_num": np.where(lic == "HV0003", "B03404", None),
+        "originating_base_num": np.where(lic == "HV0003", "B03404", None),  # type: ignore[call-overload]
         "request_datetime": request, "on_scene_datetime": on_scene.values, "pickup_datetime": pickup,
         "dropoff_datetime": pickup + pd.to_timedelta(trip_s, "s"),
         "PULocationID": pu.astype("int32"), "DOLocationID": do.astype("int32"),

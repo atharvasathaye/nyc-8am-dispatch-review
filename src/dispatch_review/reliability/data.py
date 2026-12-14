@@ -70,7 +70,7 @@ def cells(opt: Options = Options(), grain: str = "week", src: str | None = None,
         order by 1, 2, 3, 4
     """).df()
     df["period"] = pd.to_datetime(df["period"])
-    first, last = con.sql(f"select min(pickup_hour), max(pickup_hour) from {src} where pickup_hour is not null").fetchone()
+    first, last = con.sql(f"select min(pickup_hour), max(pickup_hour) from {src} where pickup_hour is not null").fetchone() or (None, None)
     first, last = pd.Timestamp(first), pd.Timestamp(last)
     if grain == "week":
         complete = (df["period"] >= first.normalize()) & (df["period"] + pd.Timedelta(days=7) <= last.normalize() + pd.Timedelta(days=1))

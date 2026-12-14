@@ -1,0 +1,43 @@
+name: full-run
+
+# The whole project from nothing: download the twelve TLC months, validate and aggregate them
+# from an empty snapshot, run the analysis and the report, then compare every value with the
+# committed results. Nothing is committed; the fresh results are uploaded as an artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      DR_DATA_DIR: ${{ github.workspace }}/data
+      DR_SNAPSHOT_DIR: ${{ github.workspace }}/data/snapshot
+      DR_DUCKDB_MEMORY: 5GB
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt -r requirements-geo.txt
+          pip install -e .
+      - name: Keep the committed results for comparison
+        run: cp reports/results/reliability/reliability.json "$RUNNER_TEMP/committed.json"
+      - name: Download, validate, aggregate, analyse, report
+        run: python -m dispatch_review.cli full
+      - name: Compare with the committed results
+        run: python scripts/compare_results.py "$RUNNER_TEMP/committed.json" reports/results/reliability/reliability.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-run-results
+          path: |
+            reports/results/reliability/*.json
+            reports/reliability.md
+            data/snapshot/manifest*.json

@@ -21,8 +21,10 @@ jobs:
           pip install -e .
       - name: Lint
         run: ruff check src tests app scripts --select E,F,W,I --ignore E501
-      - name: Unit, controlled-failure and end-to-end tests (synthetic fixture)
-        run: pytest -q
+      - name: Type check
+        run: mypy
+      - name: Unit, controlled-failure and end-to-end tests (synthetic fixture), with coverage
+        run: pytest -q --cov --cov-report=term --cov-fail-under=80
       - name: Build on the real-data snapshot and run agent evals (when the snapshot exists)
         run: |
           if git ls-remote --exit-code --heads origin data-snapshot >/dev/null; then

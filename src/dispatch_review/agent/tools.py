@@ -56,7 +56,7 @@ class ToolResult:
 
 
 def _jsonable(row: dict) -> dict:
-    out = {}
+    out: dict[str, Any] = {}
     for k, v in row.items():
         if isinstance(v, (dt.date, dt.datetime)):
             out[k] = v.isoformat()[:10]
@@ -106,12 +106,12 @@ class Toolbox:
     def __init__(self, con: duckdb.DuckDBPyConnection):
         self.con = con
         self.calls: list[ToolResult] = []
-        self._zones = None
+        self._zones: list[dict] | None = None
 
     # ---- helpers -------------------------------------------------------------------------
     def _q(self, sql: str, params: list | None = None) -> list[dict]:
         cur = self.con.execute(sql, params or [])
-        cols = [d[0] for d in cur.description]
+        cols = [d[0] for d in cur.description or []]
         return [dict(zip(cols, r)) for r in cur.fetchall()]
 
     def _record(self, tool: str, args: dict, rows: list[dict], note: str = "", **meta) -> ToolResult:
@@ -277,11 +277,12 @@ class Toolbox:
         spec = next((s for s in TOOL_SPECS if s["name"] == name), None)
         if spec is None:
             raise ToolError(f"unknown tool {name}")
-        props = spec["input_schema"]["properties"]
+        schema: dict[str, Any] = spec["input_schema"]  # type: ignore[assignment]
+        props = schema["properties"]
         extra = set(args) - set(props)
         if extra:
             raise ToolError(f"unexpected arguments: {', '.join(sorted(extra))}")
-        missing = [k for k in spec["input_schema"].get("required", []) if args.get(k) is None]
+        missing = [k for k in schema.get("required", []) if args.get(k) is None]
         if missing:
             raise ToolError(f"missing arguments: {', '.join(missing)}")
         for k, v in args.items():

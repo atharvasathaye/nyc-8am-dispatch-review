@@ -116,7 +116,7 @@ def compare(frame: pd.DataFrame, split: Split, eligible_col: str = "eligible", s
             rows.append({"model": k, "wmae_min": wmae(y, p, w), "coverage": float(covered.mean())})
         floor = noise_floor(part)
         results["windows"][name] = {"noise_floor_wmae_min": floor, "models": rows}
-    results["lightgbm_best_iteration"] = int(lgbm.best_iteration_ or 0)
+    results["lightgbm_best_iteration"] = int(lgbm.best_iteration_ or 0)  # type: ignore[assignment]
     imp = pd.Series(lgbm.booster_.feature_importance("gain"), index=lgbm.booster_.feature_name())
     results["lightgbm_top_features"] = (imp / imp.sum()).sort_values(ascending=False).head(10).round(4).to_dict()
     results["_models"] = {"lightgbm": lgbm, "ridge": ridge}

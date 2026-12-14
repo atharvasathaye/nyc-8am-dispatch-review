@@ -50,7 +50,7 @@ class Agent:
         self.con = sqlguard.agent_connection(self.path)
         self.provider = provider
         self.client = client
-        self._zone_names = None
+        self._zone_names: list[str] | None = None
         self.fallback_reason: str | None = None
 
     def zone_names(self) -> list[str]:

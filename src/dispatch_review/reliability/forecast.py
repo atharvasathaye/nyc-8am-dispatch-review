@@ -75,13 +75,13 @@ def panel(cells: pd.DataFrame, cand: pd.DataFrame) -> pd.DataFrame:
 
 def _lgbm(kind: str):
     import lightgbm as lgb
-    common = dict(learning_rate=0.03, num_leaves=15, min_child_samples=40, random_state=C.RANDOM_SEED,
-                  n_jobs=1, deterministic=True, verbose=-1)
     if kind == "ranker":
-        return lgb.LGBMRanker(n_estimators=200, **{**common, "learning_rate": 0.05, "min_child_samples": 20})
-    objective = "huber" if kind == "lgbm_huber" else "regression"
-    return lgb.LGBMRegressor(objective=objective, n_estimators=300, subsample=0.8, subsample_freq=1,
-                             colsample_bytree=0.8, **common)
+        return lgb.LGBMRanker(n_estimators=200, learning_rate=0.05, num_leaves=15, min_child_samples=20,
+                              random_state=C.RANDOM_SEED, n_jobs=1, deterministic=True, verbose=-1)
+    return lgb.LGBMRegressor(objective="huber" if kind == "lgbm_huber" else "regression", n_estimators=300,
+                             learning_rate=0.03, num_leaves=15, min_child_samples=40, subsample=0.8,
+                             subsample_freq=1, colsample_bytree=0.8, random_state=C.RANDOM_SEED, n_jobs=1,
+                             deterministic=True, verbose=-1)
 
 
 def _ridge():

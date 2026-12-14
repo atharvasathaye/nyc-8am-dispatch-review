@@ -90,7 +90,9 @@ def run(cells: pd.DataFrame, zone_info: pd.DataFrame, methods: list, capacities=
     ws = weeks(cells)
     decision_weeks = [w for w in ws[C.WEEKLY_BASELINE_WEEKS:] if w + pd.Timedelta(days=7) in set(ws)]
     boro = zone_info.set_index("zone")["borough"]
-    rows, picks_out, prev = [], [], {}
+    rows: list[dict] = []
+    picks_out: list[dict] = []
+    prev: dict[tuple, list] = {}
     for w in decision_weeks:
         c = cand[cand["week"] == w]
         o = outcomes(cells, w).set_index("zone")

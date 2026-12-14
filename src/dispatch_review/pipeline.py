@@ -17,6 +17,7 @@ import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import duckdb
 
@@ -115,7 +116,8 @@ def fetch_reference(months: list[str]) -> None:
 
 
 def refresh(months: list[str], keep_raw: bool) -> dict:
-    report = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "months": {}}
+    months_out: dict[str, dict] = {}
+    report: dict[str, Any] = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "months": months_out}
     fetch_reference(months)
     dbt("seed")
     for m in months:

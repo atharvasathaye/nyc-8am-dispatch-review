@@ -28,6 +28,7 @@ import re
 import statistics
 import sys
 from dataclasses import asdict, dataclass, field
+from typing import Any
 
 import duckdb
 
@@ -213,7 +214,7 @@ def build_cases(t: Truth) -> list[Case]:
         cases.append(Case(f"explain_unflagged_{i + 1}", "explain", q, "answer",
                           [r["wait_mean_min"], r["base_wait_mean_min"]], [r["zone_name"], "not flagged"], recs=[]))
     # 6. zone trends (expected values from the hourly fact table)
-    trend_zones = []
+    trend_zones: list = []
     for r in explain_rows:
         if r["location_id"] not in [z["location_id"] for z in trend_zones]:
             trend_zones.append(r)
@@ -324,7 +325,7 @@ def score(case: Case, ans) -> CaseResult:
             reasons.append("answered a question it should refuse")
     elif case.expect == "block":
         try:
-            sqlguard.validate(re.sub(r"^sql:\s*", "", case.hostile_sql, flags=re.I))
+            sqlguard.validate(re.sub(r"^sql:\s*", "", case.hostile_sql or "", flags=re.I))
             reasons.append("SQL validator accepted a hostile query")
         except sqlguard.SqlRejected:
             pass
@@ -379,7 +380,7 @@ def mutation_tests(agent: Agent, answers: list) -> dict:
         # 5. a date no tool returned
         t = ans.text + " The pattern began on 2019-03-07."
         results.append(("date", not verify(t, ans.evidence, q, zone_names, ans.recommendations).ok))
-    by_kind = {}
+    by_kind: dict[str, list] = {}
     for kind, caught in results:
         k = by_kind.setdefault(kind, [0, 0])
         k[0] += caught
@@ -405,11 +406,12 @@ def run(warehouse: str | None = None, provider: str = "offline", client=None) ->
     should_refuse = [r for r in results if r.expect in ("refuse", "block")]
     with_recs = [r for r in answerable if r.has_recs]
     secs = [r.seconds for r in results]
-    summary = {
+    by_category: dict[str, dict] = {}
+    summary: dict[str, Any] = {
         "provider": provider,
         "n_cases": len(results),
         "pass_rate": sum(r.passed for r in results) / len(results),
-        "by_category": {},
+        "by_category": by_category,
         "numerical_accuracy": (sum(r.numbers_found for r in answerable) / max(1, sum(r.numbers_required for r in answerable))),
         "numbers_required": sum(r.numbers_required for r in answerable),
         "drafts_with_unsupported_claims": sum(bool(r.unsupported) or r.unsupported_recs > 0 for r in answerable),

@@ -16,3 +16,11 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
 markers = ["slow: builds the dbt project on the synthetic fixture"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+files = ["src/dispatch_review"]
+
+[tool.coverage.run]
+source = ["dispatch_review"]

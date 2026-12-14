@@ -81,7 +81,7 @@ _LIST = re.compile(r"(?:(?<=: )|(?<=; )|^)\d{1,2}\. (?=[A-Z])", re.M)   # list m
 
 
 def _renderings(v: float) -> set[str]:
-    out = set()
+    out: set[str] = set()
     if v is None or (isinstance(v, float) and v != v):
         return out
     for x in (v, 100 * v):
@@ -200,7 +200,7 @@ class Results:
             if n in ql:
                 return names[n]
         toks = re.findall(r"[a-z][a-z'.]*", ql)
-        first = {}
+        first: dict[str, list] = {}
         for n, z in names.items():   # "LaGuardia" for "LaGuardia Airport", when only one zone starts so
             first.setdefault(re.split(r"[ /-]", n)[0], []).append(z)
         for t in toks:
@@ -371,7 +371,7 @@ class Assistant:
                                                       f"Draft: {template}"}])
             if resp.stop_reason != "end_turn":
                 return None
-            return "".join(b.text for b in resp.content if b.type == "text").strip() or None
+            return "".join(getattr(b, "text", "") for b in resp.content if b.type == "text").strip() or None
         except Exception:
             return None
 
