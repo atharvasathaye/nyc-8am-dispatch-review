@@ -18,3 +18,5 @@ logs/
 exports/
 data/snapshot.*/
 data/sample/
+.coverage
+.coverage.*
