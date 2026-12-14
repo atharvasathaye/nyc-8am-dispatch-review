@@ -74,6 +74,41 @@ def pct(x, d=1):
     return "n/a" if x is None or pd.isna(x) else f"{100 * x:.{d}f}%"
 
 
+def method_name(m: str) -> str:
+    """Readable name for a replay method, e.g. challenger(z=1.28,abstain=False,shrink=True)."""
+    if m == "oracle":
+        return "best possible five (hindsight)"
+    if m == "random":
+        return "random five"
+    if m.startswith("challenger("):
+        kv = dict(part.split("=") for part in m[len("challenger("):-1].split(","))
+        bits = [f"z {kv.get('z')}"]
+        if kv.get("shrink") == "True":
+            bits.append("shrunk")
+        if kv.get("abstain") == "True":
+            bits.append("may skip")
+        return f"mix-adjusted ({', '.join(bits)})"
+    return label(m)
+
+
+def holdout_table(rows) -> None:
+    """The replay's per-method summary with readable names, whole ride counts and percentages."""
+    t = pd.DataFrame(rows).copy()
+    t["method"] = t["method"].map(method_name)
+    for c_ in ("covered", "precision", "turnover", "capture"):
+        if c_ in t:
+            t[c_] = 100 * t[c_]
+    t = t.rename(columns={"captured": "extra late rides caught", "oracle": "best possible",
+                          "covered": "share of all extra late rides (%)", "precision": "picks that were material (%)",
+                          "wasted": "picks not material", "unused": "reviews left unused",
+                          "turnover": "week-to-week turnover (%)", "capture": "capture vs best (%)"})
+    t = t.sort_values("capture vs best (%)", ascending=False)
+    fmt = {"extra late rides caught": "%.0f", "best possible": "%.0f", "share of all extra late rides (%)": "%.1f",
+           "picks that were material (%)": "%.1f", "week-to-week turnover (%)": "%.1f", "capture vs best (%)": "%.1f"}
+    st.dataframe(t, hide_index=True, width="stretch",
+                 column_config={k: st.column_config.NumberColumn(format=v) for k, v in fmt.items() if k in t})
+
+
 def missing() -> bool:
     if load_json() is None:
         st.title("Late pickups")
@@ -267,26 +302,30 @@ def page_replay():
     st.title("Replay: would the Monday five have been right?")
     st.caption("Each decision uses only data up to that week. The outcome is the next week's late pickups above "
                "reference rates frozen at decision time.")
-    methods = sorted(picks["method"].unique(), key=lambda m: (m != R["chosen_on_dev"]["challenger"], m))
+    names = load("weekly_candidates")[["zone", "zone_name"]].drop_duplicates("zone").set_index("zone")["zone_name"]
+    rec = recommended(R)
+    methods = sorted(picks["method"].unique(), key=lambda m: (m != rec, m))
     a, b = st.columns([2, 3])
-    method = a.selectbox("Method", methods)
+    method = a.selectbox("Method", methods, format_func=lambda m: method_name(m) + (" (recommended)" if m == rec else ""))
     ws = sorted(picks["week"].unique())
     week = b.select_slider("As of week", options=ws, value=ws[-1], format_func=lambda w: f"{pd.Timestamp(w):%d %b %Y}")
     hold_start = pd.Timestamp(R["weeks"]["holdout"][0])
     st.caption("Holdout week (locked until the method was frozen)." if pd.Timestamp(week) >= hold_start else "Development week.")
-    p = picks[(picks["week"] == week) & (picks["method"] == method) & (picks["k"] == C.REVIEWS_PER_WEEK)]
+    p = picks[(picks["week"] == week) & (picks["method"] == method) & (picks["k"] == C.REVIEWS_PER_WEEK)].copy()
+    p["zone"] = p["zone"].map(lambda z: names.get(z, str(z)))
     key = f"reveal-{method}-{week}"
     st.dataframe(p[["rank", "zone", "borough"]], hide_index=True, width="stretch")
     if st.button("Reveal next week", key="btn-" + key):
         st.session_state[key] = True
     if st.session_state.get(key):
         st.dataframe(p[["rank", "zone", "next_excess", "material"]].rename(
-            columns={"next_excess": "extra late rides next week", "material": "material"}), hide_index=True, width="stretch")
+            columns={"next_excess": "extra late rides next week", "material": "material"}), hide_index=True, width="stretch",
+            column_config={"extra late rides next week": st.column_config.NumberColumn(format="%.0f")})
         w = weeks_[(weeks_["week"] == week) & (weeks_["method"] == method) & (weeks_["k"] == C.REVIEWS_PER_WEEK)].iloc[0]
         st.metric("Captured vs the best possible five", pct(w["capture"]))
     st.subheader("Holdout summary (final 12 weeks, five reviews)")
-    st.dataframe(pd.DataFrame(R["holdout"]), hide_index=True, width="stretch")
-    st.caption(f"Strongest credible baseline on the holdout: {R['strongest_credible_baseline_on_holdout']}. "
+    holdout_table(R["holdout"])
+    st.caption(f"Strongest credible baseline on the holdout: {method_name(R['strongest_credible_baseline_on_holdout'])}. "
                f"Challenger / strongest baseline: {R['holdout_ratio_challenger_vs_strongest']:.2f}x. "
                f"Best possible five / strongest baseline: {R['ceiling']['holdout_oracle_over_strongest_baseline']:.2f}x.")
 
@@ -298,18 +337,32 @@ def page_trust():
     R = load_json()
     st.title("Data trust")
     t = R["reconciliation_total"]
-    steps = [("Raw records", t["raw_records"]), ("Duplicates", -t["duplicate"]), ("No pickup time", -t["missing_pickup"]),
-             ("No request time", -t["missing_request"]), ("Unknown zone", -t["unknown_zone"]),
-             ("Clock-change ambiguous", -t["dst_ambiguous"]), ("Pickup before request", -t["negative_wait"])]
-    fig = go.Figure(go.Waterfall(x=[s[0] for s in steps] + ["Included"], y=[s[1] / 1e6 for s in steps] + [t["included"] / 1e6],
-                                 measure=["absolute"] + ["relative"] * (len(steps) - 1) + ["total"],
-                                 decreasing=dict(marker_color=ORANGE), totals=dict(marker_color=BLUE),
-                                 increasing=dict(marker_color=GRAY), hovertemplate="%{x}: %{y:.3f}M<extra></extra>"))
-    fig.update_layout(title="Every raw record, accounted for (millions)")
-    st.plotly_chart(style(fig, 320, legend=False), width="stretch")
-    st.dataframe(pd.DataFrame(R["reconciliation"]), hide_index=True, width="stretch")
+    excluded = t["raw_records"] - t["included"]
+    c = st.columns(3)
+    c[0].metric("Raw records", f"{int(t['raw_records']):,}")
+    c[1].metric("Included", f"{int(t['included']):,}")
+    c[2].metric("Excluded", f"{int(excluded):,} ({100 * excluded / t['raw_records']:.2f}%)")
+    steps = [("Duplicates", t["duplicate"]), ("No pickup time", t["missing_pickup"]),
+             ("No request time", t["missing_request"]), ("Unknown zone", t["unknown_zone"]),
+             ("Clock-change ambiguous", t["dst_ambiguous"]), ("Pickup before request", t["negative_wait"])]
+    steps = sorted(steps, key=lambda s_: s_[1])
+    fig = go.Figure(go.Bar(y=[s_[0] for s_ in steps], x=[s_[1] for s_ in steps], orientation="h", marker_color=ORANGE,
+                           text=[f"{int(s_[1]):,}" for s_ in steps], textposition="outside", cliponaxis=False,
+                           hovertemplate="%{y}: %{x:,} records<extra></extra>"))
+    fig.update_layout(title="Records excluded, by reason (raw = included + these, every month)")
+    fig.update_xaxes(showticklabels=False)
+    st.plotly_chart(style(fig, 300, legend=False), width="stretch")
+    rec = pd.DataFrame(R["reconciliation"])
+    st.dataframe(rec, hide_index=True, width="stretch",
+                 column_config={c_: st.column_config.NumberColumn(format="localized")
+                                for c_ in rec.columns if c_ != "source_month"})
     st.subheader("Sensitivity")
-    st.dataframe(pd.DataFrame(R["sensitivity"]), hide_index=True, width="stretch")
+    sens = pd.DataFrame(R["sensitivity"])
+    for c_ in ("late_share", "within_corr_with_primary", "top5_overlap_with_primary"):
+        if c_ in sens:
+            sens[c_] = sens[c_].round(3)
+    st.dataframe(sens, hide_index=True, width="stretch",
+                 column_config={c_: st.column_config.NumberColumn(format="localized") for c_ in ("rides", "late") if c_ in sens})
     st.subheader("Independent cross-check")
     st.json(R["sql_cross_check"])
     st.subheader("Approximation error of histogram percentiles")
@@ -341,7 +394,8 @@ def page_whatif():
     c[0].metric("Reviews assigned per week", f"{assigned / r['weeks']:.1f}")
     c[1].metric("Material findings per week", f"{(assigned - r['wasted']) / r['weeks']:.1f}")
     c[2].metric("Analyst hours per week", f"{minutes * assigned / r['weeks']:.0f}")
-    st.dataframe(rows, hide_index=True, width="stretch")
+    st.caption(f"Ranking used: {method_name(method)}, the one the decision recommends.")
+    holdout_table(rows.to_dict("records"))
 
 
 def page_ask():

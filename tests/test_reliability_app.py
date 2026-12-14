@@ -86,3 +86,14 @@ def test_results_have_cross_check_and_holdout(reliability_fixture):
     parts = ["duplicate", "missing_pickup", "missing_request", "unknown_zone", "dst_ambiguous", "negative_wait", "included"]
     assert sum(t[p] for p in parts) == t["raw_records"]
 
+
+
+def test_method_names_are_readable():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
+    import reliability_pages as rp
+
+    assert rp.method_name("oracle") == "best possible five (hindsight)"
+    assert rp.method_name("last_week_excess") == "last week's extra late rides"
+    assert rp.method_name("challenger(z=1.28,abstain=True,shrink=True)") == "mix-adjusted (z 1.28, shrunk, may skip)"

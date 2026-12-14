@@ -67,8 +67,17 @@ def main(argv=None) -> int:
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 for key in PAGES if not suffix else ["monday", "brief"]:
                     t0 = time.time()
-                    page.goto(f"{url}/{key}")
+                    page.goto(f"{url}/{'' if key == 'monday' else key}")
                     settle(page)
+                    if page.get_by_text("Page not found").count():
+                        errors.append(f"page {key} not found")
+                    if key == "challenge":
+                        page.get_by_text("Hold the ride mix constant").click()
+                        settle(page)
+                    if key == "ask-review":
+                        page.get_by_text("(type your own)").click()
+                        page.get_by_role("option", name="Why is number 1 on the list?").click()
+                        settle(page)
                     exc = page.locator('[data-testid="stException"]').all_inner_texts()
                     page.screenshot(path=str(a.out / f"{key}{suffix}.png"), full_page=True)
                     report["pages"][key + suffix] = {"seconds_to_settle": round(time.time() - t0, 1),
