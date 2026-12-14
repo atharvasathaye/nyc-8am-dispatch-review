@@ -262,7 +262,7 @@ class Assistant:
         if ans.unsupported:   # the template itself must never fail; if it does, show nothing unchecked
             ans.text = "I couldn't back every number with the results, so I'm not showing the answer."
         if ev:
-            ans.text += "\n\nSources: " + ", ".join(e.source_id for e in ev)
+            ans.text += "\n\nSources: " + ", ".join(dict.fromkeys(e.source_id for e in ev))
         return ans
 
     def _template(self, q: str):

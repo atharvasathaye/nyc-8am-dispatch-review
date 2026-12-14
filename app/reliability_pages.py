@@ -176,12 +176,13 @@ def page_monday():
                          "rides": int(z["n1"]), "late share": 100 * z["share1"],
                          "raw change (pts)": 100 * z["raw_change"], "mix (pts)": 100 * z["mix"],
                          "comparable hours (pts)": 100 * z["within"],
-                         "extra late rides": z["excess_late"],
+                         "extra late rides": round(float(z["excess_late"])),
                          "action": challenge.verdict(100 * z["raw_change"], 100 * z["within"], 100 * lo)["action"]})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
                      column_config={k: st.column_config.NumberColumn(format="%.1f") for k in
                                     ["late share", "raw change (pts)", "mix (pts)", "comparable hours (pts)"]}
-                     | {"extra late rides": st.column_config.NumberColumn(format="%.0f")})
+                     | {"extra late rides": st.column_config.NumberColumn(format="localized"),
+                        "rides": st.column_config.NumberColumn(format="localized")})
     st.caption(f"Ranking: {label(chosen)}, the one the locked holdout supports (see Replay). The split columns "
                "check each pick. Open Challenge this alert to test any of them.")
     t = days.copy()
@@ -350,7 +351,7 @@ def page_trust():
                            text=[f"{int(s_[1]):,}" for s_ in steps], textposition="outside", cliponaxis=False,
                            hovertemplate="%{y}: %{x:,} records<extra></extra>"))
     fig.update_layout(title="Records excluded, by reason (raw = included + these, every month)")
-    fig.update_xaxes(showticklabels=False)
+    fig.update_xaxes(showticklabels=False, range=[0, 1.2 * max(s_[1] for s_ in steps)])
     st.plotly_chart(style(fig, 300, legend=False), width="stretch")
     rec = pd.DataFrame(R["reconciliation"])
     st.dataframe(rec, hide_index=True, width="stretch",
