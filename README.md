@@ -63,7 +63,7 @@ on the published real-data results without downloading anything:
 | Fault fixtures | 10 planted data faults caught | [fault fixtures](docs/fault_fixtures.md) |
 | Power BI | CSV kit, relationships, DAX; no .pbix | [kit](docs/powerbi-late-pickups.md) |
 | Full rebuild from raw files | `cli full` on an empty disk downloaded all 12 months and matched the published results with 0 differences (Dec 14, 33 min on a GitHub runner) | `.github/workflows/full-run.yml` |
-| Checks on every push | 142 tests, type check clean, coverage gate at 80% (83% now), lint | `.github/workflows/ci.yml` |
+| Checks on every push | 269 tests, type check clean, coverage gate at 97% (98% now), lint | `.github/workflows/ci.yml` |
 | Screenshots, print test of the brief | Every page opened in Chromium at desktop and phone width with no errors; the brief prints on one Letter page | [screenshots](#screenshots), `scripts/screenshots.py` |
 | Claude-backed assistant | Tested with stub clients only; not scored with a real key | `tests/test_assistant.py` |
 

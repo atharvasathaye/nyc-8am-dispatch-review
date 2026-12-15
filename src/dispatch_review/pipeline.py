@@ -261,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         months = args.months or cfg.settings()["months"]
         report = refresh(months, keep_raw=args.keep_raw)
         out = Path(_env()["DR_SNAPSHOT_DIR"]) / "refresh_report.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2))
         print(json.dumps(report, indent=2))
         return 3 if report["failed"] else 0

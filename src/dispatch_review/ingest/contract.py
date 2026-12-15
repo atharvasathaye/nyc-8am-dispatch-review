@@ -6,6 +6,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 import pyarrow.types as pat
 
@@ -43,9 +44,10 @@ class ContractResult:
     type_changes: dict[str, str] = field(default_factory=dict)
     missing_optional: list[str] = field(default_factory=list)
     unexpected: list[str] = field(default_factory=list)
+    unreadable: str | None = None
 
     def summary(self) -> str:
-        bits = []
+        bits = [f"not a readable parquet file ({self.unreadable})"] if self.unreadable else []
         if self.missing_required:
             bits.append(f"missing required {self.missing_required}")
         if self.type_changes:
@@ -59,7 +61,12 @@ class ContractResult:
 
 def check_parquet(path: Path, contract: dict | None = None) -> ContractResult:
     contract = contract or schema_contract()
-    meta = pq.read_metadata(path)
+    try:
+        meta = pq.read_metadata(path)
+    except (pa.ArrowException, OSError) as exc:
+        # e.g. an HTML error page served with status 200: a contract failure, not a crash
+        return ContractResult(path=str(path), ok=False, rows=0, schema_hash="", columns={},
+                              unreadable=str(exc).splitlines()[0][:200])
     schema = meta.schema.to_arrow_schema()
     cols = {f.name: _family(f.type) for f in schema}
     required, optional = contract["required"], contract.get("optional", {}) or {}
