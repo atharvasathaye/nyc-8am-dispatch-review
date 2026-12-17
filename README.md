@@ -100,7 +100,7 @@ Taken by `scripts/screenshots.py` in the `screenshots` workflow, on the publishe
 - [Late-pickup report](reports/reliability.md) and [one-page ops brief](reports/ops-brief.html)
 - [Metric contract](docs/metric_contract.md), [requirements and traceability](docs/requirements.md), [claims ledger](docs/claims.md)
 - [Source ledger](docs/source_ledger.md), [sources and terms](docs/sources.md), [fault fixtures](docs/fault_fixtures.md)
-- [Three review passes](docs/reviews.md), [decisions](docs/decisions.md), [engineering log](docs/engineering-log.md)
+- [Decisions](docs/decisions.md), [engineering log](docs/engineering-log.md)
 - [Power BI kit](docs/powerbi-late-pickups.md), [walkthrough script](docs/walkthrough.md), [sample issue](docs/sample_issue.md)
 
 ---
