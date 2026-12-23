@@ -311,4 +311,4 @@ docs/          methodology, sources, data dictionary, Power BI model, decisions,
 
 ## Licence
 
-Code: MIT. Data: see [docs/sources.md](docs/sources.md) for each source's terms.
+Code: [MIT](LICENSE). Data: see [docs/sources.md](docs/sources.md) for each source's terms.
